@@ -1,0 +1,124 @@
+"""Local vision-language model engine: Qwen2.5-VL reads the LR and answers in JSON.
+
+Open weights, runs on the user's own GPU (Colab T4 with 4-bit quantisation), so no
+data leaves the Google account. Same prompt and output schema as the (unused)
+Claude engine: the model is asked for the issuing transporter, its Latin spelling,
+LR number, consignor / consignee and the letterhead lines.
+
+pip install "transformers>=4.49" accelerate bitsandbytes qwen-vl-utils
+"""
+from __future__ import annotations
+
+import json
+import logging
+import re
+from pathlib import Path
+from typing import Any
+
+from ..config import Settings
+from ..schemas import Extraction, OCRLine
+from .base import OCREngine
+from .claude_engine import _SYSTEM_PROMPT, _USER_PROMPT
+from .preprocess import load_image
+
+log = logging.getLogger(__name__)
+
+
+class QwenVLEngine(OCREngine):
+    name = "qwen_vl"
+
+    def __init__(self, settings: Settings):
+        self.model_name = settings.get("ocr.qwen_vl.model", "Qwen/Qwen2.5-VL-7B-Instruct")
+        self.load_in_4bit = bool(settings.get("ocr.qwen_vl.load_in_4bit", True))
+        self.max_new_tokens = int(settings.get("ocr.qwen_vl.max_new_tokens", 400))
+        self.max_side = int(settings.get("ocr.qwen_vl.max_image_side_px", 1280))
+        self.max_pixels = int(settings.get("ocr.qwen_vl.max_pixels", 1280 * 28 * 28))
+        self._model = None
+        self._processor = None
+
+    def _load(self):
+        if self._model is not None:
+            return
+        import torch
+        from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
+
+        kwargs: dict[str, Any] = {"device_map": "auto"}
+        if torch.cuda.is_available():
+            kwargs["torch_dtype"] = torch.float16
+            if self.load_in_4bit:
+                from transformers import BitsAndBytesConfig
+                kwargs["quantization_config"] = BitsAndBytesConfig(
+                    load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16, bnb_4bit_quant_type="nf4")
+        else:
+            log.warning("qwen_vl: no CUDA device, this will be extremely slow")
+        log.info("loading %s (4bit=%s)", self.model_name, self.load_in_4bit)
+        self._model = Qwen2_5_VLForConditionalGeneration.from_pretrained(self.model_name, **kwargs).eval()
+        self._processor = AutoProcessor.from_pretrained(self.model_name, max_pixels=self.max_pixels)
+
+    @staticmethod
+    def _parse_json(text: str) -> dict[str, Any]:
+        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip(), flags=re.S)
+        try:
+            return json.loads(text)
+        except json.JSONDecodeError:
+            m = re.search(r"\{.*\}", text, flags=re.S)
+            if not m:
+                raise
+            return json.loads(m.group(0))
+
+    def _ask(self, pil_image, prompt: str) -> str:
+        import torch
+        from qwen_vl_utils import process_vision_info
+
+        messages = [{"role": "system", "content": _SYSTEM_PROMPT},
+                    {"role": "user", "content": [{"type": "image", "image": pil_image},
+                                                 {"type": "text", "text": prompt}]}]
+        text = self._processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        image_inputs, video_inputs = process_vision_info(messages)
+        inputs = self._processor(text=[text], images=image_inputs, videos=video_inputs,
+                                 padding=True, return_tensors="pt").to(self._model.device)
+        with torch.inference_mode():
+            out = self._model.generate(**inputs, max_new_tokens=self.max_new_tokens, do_sample=False)
+        trimmed = out[:, inputs["input_ids"].shape[1]:]
+        return self._processor.batch_decode(trimmed, skip_special_tokens=True)[0]
+
+    def extract(self, image_path: Path, hints: dict[str, Any] | None = None) -> Extraction:
+        from PIL import Image
+
+        self._load()
+        hints = hints or {}
+        img, _ = load_image(image_path, self.max_side, enhance=False)
+        pil = Image.fromarray(img[:, :, ::-1])
+        hint_txt = ""
+        if hints.get("system_name"):
+            hint_txt = (f"\nContext (do not let it bias your reading; report what is printed): "
+                        f"the system expects transporter '{hints['system_name']}'.")
+        raw = self._ask(pil, _USER_PROMPT % hint_txt)
+        try:
+            data = self._parse_json(raw)
+        except Exception:  # noqa: BLE001
+            return Extraction(engine=self.name, image_path=str(image_path),
+                              error=f"model did not return JSON: {raw[:200]!r}")
+
+        lines = [OCRLine(text=str(t), confidence=0.9) for t in (data.get("text_lines") or []) if t]
+        for extra in (data.get("other_company_names") or []):
+            if extra:
+                lines.append(OCRLine(text=str(extra), confidence=0.5))
+        name = data.get("transporter_name_as_printed") or None
+        candidates = []
+        if name:
+            candidates.append({"text": name, "score": round(100 * float(data.get("confidence") or 0), 1),
+                               "reasons": [data.get("evidence") or "qwen_vl"]})
+        return Extraction(
+            engine=self.name, image_path=str(image_path), lines=lines,
+            transporter_name=name,
+            transporter_name_latin=data.get("transporter_name_latin") or None,
+            candidates=candidates,
+            lr_number=data.get("lr_number") or None,
+            script=data.get("script"),
+            confidence=float(data.get("confidence") or 0.0),
+            image_w=int(pil.width), image_h=int(pil.height),
+            meta={"model": self.model_name, "is_handwritten": bool(data.get("is_handwritten", False)),
+                  "consignor": data.get("consignor"), "consignee": data.get("consignee"),
+                  "evidence": data.get("evidence")},
+        )

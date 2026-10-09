@@ -161,7 +161,7 @@ def build_parser() -> argparse.ArgumentParser:
     src.add_argument("--input", help="csv/xlsx export of the merged query")
     src.add_argument("--from-bq", action="store_true")
     r.add_argument("--lookback-days", type=int)
-    r.add_argument("--engine", choices=["easyocr", "claude", "cascade"])
+    r.add_argument("--engine", choices=["easyocr", "surya", "paddle", "qwen_vl", "claude", "cascade"])
     r.add_argument("--limit", type=int)
     r.add_argument("--only-mode", nargs="*", help="e.g. --only-mode 'Part Load'")
     r.add_argument("--no-cache", action="store_true", help="ignore cached OCR results")
@@ -188,7 +188,7 @@ def build_parser() -> argparse.ArgumentParser:
     o.add_argument("image")
     o.add_argument("--state", help="2-letter state code to pick OCR languages")
     o.add_argument("--system", help="system transporter name to compare against")
-    o.add_argument("--engine", choices=["easyocr", "claude", "cascade"])
+    o.add_argument("--engine", choices=["easyocr", "surya", "paddle", "qwen_vl", "claude", "cascade"])
     o.add_argument("--no-cache", action="store_true")
     o.set_defaults(func=cmd_ocr)
 

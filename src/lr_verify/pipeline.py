@@ -33,6 +33,8 @@ _INVOICE_MARKER = re.compile(
     r"\birn no|bill to|ship to|order number|order date|invoice number|invoice date|"
     r"warehouse plot|licen[cs]e no|place of supply|agro ?star", re.I)
 _INVOICE_MIN_HITS = 3
+# engines that return raw text lines with boxes; the letterhead heuristics run on top
+LINE_ENGINES = {"easyocr", "surya", "paddle"}
 
 
 def _discard(image_path: Path) -> None:
@@ -119,7 +121,9 @@ class VerificationPipeline:
         self.memory = TransporterMemory(settings.path("paths.knowledge_dir") / "transporter_memory.json")
         # images are only needed until their OCR result is cached; by default they are
         # deleted right after (the cache JSON, ~10 KB, is what every later step uses)
-        self.keep_images = bool(settings.get("storage.keep_images", False))
+        import os
+        self.keep_images = bool(settings.get("storage.keep_images", False)) or \
+            os.getenv("LR_KEEP_IMAGES", "").lower() in {"1", "true", "yes"}
         self.split_by = settings.get("output.split_by") or None       # e.g. "fc" or "state"
         self._engines: dict[str, Any] = {}
 
@@ -145,7 +149,7 @@ class VerificationPipeline:
         if ext is None:
             ext = self._engine(engine).safe_extract(image_path, hints)
             cpath.write_text(json.dumps(ext.to_dict(), ensure_ascii=False, indent=1), encoding="utf-8")
-        if ext.error is None and engine == "easyocr":
+        if ext.error is None and engine in LINE_ENGINES:
             # heuristics are cheap: always recompute them on the cached raw lines so
             # extractor improvements apply without re-running OCR
             ext.transporter_name = ext.transporter_name_latin = None
