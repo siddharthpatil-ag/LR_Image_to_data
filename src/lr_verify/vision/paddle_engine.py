@@ -17,10 +17,12 @@ from .preprocess import load_image, rotate
 
 log = logging.getLogger(__name__)
 
-# PaddleOCR language packs: one script per model
-_LANG_BY_STATE = {"MH": "devanagari", "MP": "devanagari", "UP": "devanagari", "RJ": "devanagari",
-                  "BR": "devanagari", "HR": "devanagari", "CG": "devanagari", "PB": "devanagari",
-                  "AP": "te", "TS": "te", "KA": "ka", "TN": "ta", "GJ": "en"}
+# PaddleOCR language packs: one script per model. In paddleocr 3.x the Indic
+# recognisers ("hi" = Devanagari, "te", "ka", "ta") only exist in the PP-OCRv3
+# generation; "en" uses the current one. There is no Gujarati pack.
+_LANG_BY_STATE = {"MH": "hi", "MP": "hi", "UP": "hi", "RJ": "hi", "BR": "hi", "HR": "hi", "CG": "hi",
+                  "PB": "hi", "AP": "te", "TS": "te", "KA": "ka", "TN": "ta", "GJ": "en"}
+_V3_LANGS = {"hi", "te", "ka", "ta"}
 
 
 class PaddleEngine(OCREngine):
@@ -40,9 +42,22 @@ class PaddleEngine(OCREngine):
         if lang not in self._readers:
             from paddleocr import PaddleOCR  # lazy, heavy
 
+            device = "cpu"
+            try:
+                import paddle
+                if paddle.is_compiled_with_cuda() and paddle.device.cuda.device_count() > 0:
+                    device = "gpu:0"
+            except Exception:  # noqa: BLE001
+                pass
+            # enable_mkldnn=False: paddlepaddle 3.x's oneDNN path crashes on the OCR graphs
+            # ("ConvertPirAttribute2RuntimeAttribute not support ..."), verified 2026-10-10
+            kwargs: dict[str, Any] = dict(lang=lang, device=device, enable_mkldnn=False,
+                                          use_doc_orientation_classify=False, use_doc_unwarping=False,
+                                          use_textline_orientation=True)
+            if lang in _V3_LANGS:
+                kwargs["ocr_version"] = "PP-OCRv3"
             try:        # 3.x
-                self._readers[lang] = PaddleOCR(lang=lang, use_doc_orientation_classify=False,
-                                                use_doc_unwarping=False, use_textline_orientation=True)
+                self._readers[lang] = PaddleOCR(**kwargs)
             except TypeError:   # 2.x
                 self._readers[lang] = PaddleOCR(lang=lang, use_angle_cls=True, show_log=False)
             log.info("paddleocr reader loaded for %s", lang)
