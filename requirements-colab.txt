@@ -1,0 +1,8 @@
+# Colab already ships torch (CUDA), numpy, pandas, pillow, opencv, requests, tqdm, pyyaml.
+# This is the extra set the pipeline needs there; BigQuery and Anthropic clients are not
+# installed on Colab (the notebook only ever reads a CSV from Drive).
+python-dotenv>=1.0
+openpyxl>=3.1
+easyocr>=1.7.2
+indic-transliteration>=2.3
+rapidfuzz>=3.9

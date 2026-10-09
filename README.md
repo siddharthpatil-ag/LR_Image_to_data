@@ -1,0 +1,269 @@
+# LR Image → Transporter-name verification
+
+Reads the transport company name printed on a Lorry Receipt (LR) photo and checks it
+against the transporter name the logistics team entered in the system.
+
+```
+BigQuery (merged query)  ─►  download LR image  ─►  OCR / vision model  ─►  pick letterhead
+        │                                                                        │
+        └──── system transporter name ──────────────►  fuzzy match  ◄───────────┘
+                                                            │
+                                               report: MATCH / REVIEW / MISMATCH
+```
+
+## Repository layout
+
+```
+LR_Image_to_data/
+├── config/settings.yaml          thresholds, engines, OCR languages per state, paths
+├── sql/
+│   ├── LR_image_link.sql         original Query 1 (image link)
+│   ├── Transporter_name.sql      original Query 2 (system transporter name)
+│   └── lr_transporter_merged.sql merged query used by the pipeline (@lookback_days)
+├── src/lr_verify/
+│   ├── config.py                 settings + .env loading
+│   ├── schemas.py                OCRLine / Extraction / MatchResult dataclasses
+│   ├── data/                     BigQuery client, CSV/XLSX loader, column standardisation
+│   ├── ingest/downloader.py      parallel image download, retries, de-dup by image path
+│   ├── vision/                   OCR engines behind one interface
+│   │   ├── easyocr_engine.py     local, free, CPU: English + one Indic script per state
+│   │   ├── claude_engine.py      Claude vision, structured JSON (needs ANTHROPIC_API_KEY)
+│   │   └── preprocess.py         resize, CLAHE contrast, rotation helpers
+│   ├── extract/transporter.py    letterhead heuristics (size, position, keywords, "For <name>")
+│   ├── match/                    normalisation (transliteration, phonetic folding) + fuzzy scoring
+│   ├── learn/                    feedback parsing, transporter memory, threshold tuning
+│   ├── pipeline.py               orchestration, OCR cache, cascade, report writer
+│   ├── maintenance.py            `lr-verify clean`: drop photos that are already read
+│   └── cli.py                    `lr-verify` commands
+├── scripts/setup.ps1, run_pipeline.ps1, learn_from_reviews.ps1, clean_images.ps1
+├── notebooks/LR_verify_colab.ipynb   same pipeline on a free Colab GPU, data in Google Drive
+├── tests/                        unit tests (pytest)
+├── data/knowledge/               transporter_memory.json + learned.yaml  = the trained state (git tracked)
+├── data/feedback/                labels_master.csv + learned_workbooks.txt (git tracked);
+│                                 reviewed *.xlsx workbooks (NOT tracked, they live in Drive)
+└── data/{raw,images,cache,output,models}   git-ignored artefacts
+```
+
+Nothing secret is in the repository: there is no `.env`, no API key and no service-account
+file (see `.gitignore`); the pipeline never calls an external AI API.
+
+## Where is "the model"?
+
+There is no weight file being trained. The system is three parts:
+
+| part | what it is | where | learns? |
+|------|-----------|-------|---------|
+| OCR | EasyOCR, pre-trained weights (~330 MB) | `data/models/` (downloaded on first run) | no, frozen |
+| matcher | normalisation + fuzzy scoring rules | `src/lr_verify/match/` | no, code |
+| **learned state** | transporter memory (aliases, GST numbers, phone numbers, confirmed wrong pairs) and the tuned MATCH / REVIEW thresholds | `data/knowledge/transporter_memory.json`, `data/knowledge/learned.yaml`, plus the label history in `data/feedback/labels_master.csv` | **yes, from every reviewed workbook** |
+
+`lr-verify learn` reads reviewed workbooks and updates the learned state; the pipeline
+consults it before the fuzzy score (`pipeline._apply_memory`). The learned state is small
+text, so it is committed to git as a backup and, when a data root is configured (below),
+shared through Google Drive between the laptop and Colab.
+
+## Setup (Windows, PowerShell)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
+.\.venv\Scripts\lr-verify.exe --help
+```
+
+Everything runs on this machine: no cloud API and no BigQuery credentials are used.
+The only input is a CSV exported from the BigQuery console:
+
+1. paste `sql/lr_transporter_merged_console.sql` into the console (change `INTERVAL 1 DAY` for more days) and run it;
+2. **Save results -> CSV (local file)**;
+3. drop the file into `dataaw\incoming\`.
+
+(`sql/lr_transporter_merged.sql` is the same query in parameterised form, kept for a future
+service-account setup; `.env` is only needed if that day ever comes.)
+
+## Usage
+
+```powershell
+$env:PYTHONUTF8 = "1"
+# daily: verify a stratified sample of the newest CSV in dataaw\incoming (150 rows, cap 500)
+powershell -ExecutionPolicy Bypass -File scripts/run_pipeline.ps1
+powershell -ExecutionPolicy Bypass -File scripts/run_pipeline.ps1 -Sample 0        # every row
+lr-verify run --input dataaw\sample_batch_2026-10-09.csv                          # a specific file
+
+# after the team has filled "Human Verdict" and saved the workbook into dataeedback
+powershell -ExecutionPolicy Bypass -File scripts\learn_from_reviews.ps1
+
+# debug one image / score two strings
+lr-verify ocr data\images\<file>.jpg --state MP --system "OM TRANSPORT JBL-101756"
+lr-verify match --system "SHRI MAHAVEER ROAD LINES-5341" --ocr "Mahavir Roadlines"
+```
+
+Reports land in `data/output/lr_verification_<timestamp>.csv|.xlsx` with one row per
+package: identifiers, dates, system name, name read from the LR, score, verdict, the OCR
+line that matched best, and the candidate list. Set `output.split_by: fc` (or `state`) in
+`config/settings.yaml` to additionally get one workbook per FC under `data/output/fc/<FC>/`.
+
+## Disk space: photos are not kept
+
+An LR photo is only needed until it has been read. Its OCR result is cached as a small
+JSON file (`data/cache/easyocr/<id>.json`, ~10 KB) and that cache is what re-runs, the
+matcher and the learning loop use. So, with `storage.keep_images: false` (the default),
+every photo is **deleted right after OCR**; a batch of 500 images never occupies more than
+its transient download. Leftovers from older or aborted runs are removed with
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\clean_images.ps1            # photos that have a cache entry
+powershell -ExecutionPolicy Bypass -File scripts\clean_images.ps1 -All       # every photo
+powershell -ExecutionPolicy Bypass -File scripts\clean_images.ps1 -OutputsOlderThan 30
+```
+
+(VS Code task "LR: 3. clean up downloaded photos"). If an image is ever needed again
+(`--no-cache`, `lr-verify ocr`), the downloader fetches it again from the agroex server.
+
+## Data root: local folder or Google Drive
+
+Everything under `data/` can live somewhere else, for example in a Google Drive folder
+that the laptop (via Google Drive for desktop) and Colab both see:
+
+```
+LR_verify/                 <- data root
+├── raw/incoming/          drop BigQuery CSV exports here
+├── raw/processed/         CSVs are moved here after a successful run
+├── output/                review workbooks  (optionally output/fc/<FC>/ or output/state/<state>/)
+├── feedback/              reviewed workbooks + labels_master.csv + learned_workbooks.txt
+├── knowledge/             transporter_memory.json + learned.yaml   (the trained state)
+├── cache/easyocr/         OCR results per image
+└── models/                EasyOCR weights
+```
+
+Pick the root with any of: `paths.data_root` in `config/settings.yaml`, the environment
+variable `LR_DATA_ROOT`, or the `-DataRoot` switch of the PowerShell scripts.
+`LR_PATH_<KEY>` overrides a single entry (e.g. `LR_PATH_IMAGES_DIR` keeps the disposable
+photos on fast local disk while the rest sits in Drive). Logs always stay next to the code.
+
+## Running on Google Colab (free GPU)
+
+`notebooks/LR_verify_colab.ipynb` runs the identical pipeline with EasyOCR on the Colab
+GPU: 1-3 s per image instead of 30-60 s, so a 500-row batch is read in minutes (downloads
+from the agroex server remain the slow part, ~5-8 images/min). Data goes to the Drive
+layout above; the notebook seeds `knowledge/` and `feedback/` from the repository on the
+first run, learns from new reviewed workbooks, verifies the newest CSV and writes the
+workbook into Drive. Honest expectations:
+
+* the GPU speeds up **reading**; the model **improves only from reviewed workbooks**.
+  Faster reading just lets the team review more rows per day.
+* Colab free sessions are not a scheduler: a run must be started by hand, the tab must
+  stay open, and GPU time is capped per day. Scheduled runs need Colab Pro or another host.
+* Colab needs a GitHub token (repository is private) stored in Colab **Secrets** as
+  `GITHUB_TOKEN`, never in the notebook.
+
+Open it with *File -> Open notebook -> GitHub* in Colab, pointing at this repository.
+
+## Engines
+
+| engine    | cost | strengths | limits |
+|-----------|------|-----------|--------|
+| `easyocr` | free, CPU (~5–15 s/image) | printed English, Hindi/Marathi, Telugu, Kannada, Tamil letterheads | no Gujarati model, weak on handwriting and heavily skewed photos |
+| `claude`  | API call per image | all scripts, handwriting, clutter | **not used**: no external API is allowed on this data; kept behind a flag only |
+| `cascade` | — | `easyocr` first, Claude for the rest | not used, same reason |
+
+The engine is chosen with `--engine` or `ocr.engine` in `config/settings.yaml`. OCR
+results are cached per image in `data/cache/<engine>/` so re-runs are instant; `--no-cache`
+forces a re-read.
+
+## How the matching works
+
+1. **Clean the system name** – drop prefixes like `B2B-` and trailing codes
+   (`Nitin Road Lines -43978` → `Nitin Road Lines`).
+2. **Normalise both sides** – transliterate Devanagari / Gujarati / Telugu / Kannada to
+   Latin, fold spellings phonetically (`Shubham`=`Subham`, `Mahaveer`=`Mahavir`,
+   `w`=`v`), drop digits and punctuation.
+3. **Three views are scored** with RapidFuzz and combined (weights in settings):
+   * *core* – identity words only (`transport`, `roadlines`, `pvt ltd`, `shree` … removed);
+     token-set ratio so `Grandhi Transport` = `Transport Grandhi`;
+   * *skeleton* – consonant skeleton, tolerant to transliteration vowels;
+   * *full* – the whole normalised strings.
+   Short names (`OM`, `NSR`) must appear as a whole token; acronyms are matched against initials.
+4. The system name is compared with the extracted letterhead **and** with every OCR line
+   (plus pairs of adjacent lines), so a letterhead split across two boxes still matches.
+   Lines that belong to the consignor/consignee or to AgroStar's own invoice (which prints
+   the system transporter name) are excluded, and a fragment must cover most of the system
+   name's characters before it can score as a match.
+5. Verdict: `MATCH ≥ 85`, `REVIEW ≥ 60`, otherwise `MISMATCH`. `NOT_AN_LR` (a photo of
+   the tax invoice instead of the LR), `NO_TEXT`, `ERROR` and `NO_SYSTEM_NAME` cover the
+   failure modes. Everything except `MATCH` is meant for a human to look at.
+
+## Tests and evaluation
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q                       # unit tests (normalisation, matching, extraction)
+.\.venv\Scripts\python.exe -m lr_verify.evaluate data\output\<report>.csv tests\fixtures\labels.csv
+```
+
+`tests/fixtures/labels.csv` holds hand-labelled ground truth (transporter printed on the LR
+and the expected verdict) for the 32-row sample batch in `data/raw/sample_batch_2026-10-09.csv`.
+Add rows to it whenever a human reviews a report; it is the regression set for the model.
+
+Result of the local `easyocr` engine on that set (2026-10-09):
+
+| metric | value |
+|--------|-------|
+| rows | 32 (10 states, 5 scripts, 6 sideways photos, 2 non-LR photos) |
+| transporter name read correctly | 21 / 32 |
+| verdict exactly as labelled | 26 / 32 |
+| verdict acceptable (non-MATCH rows all routed to review) | 28 / 32 |
+| false MATCH | 0 |
+| missed MATCH (true match sent to REVIEW/MISMATCH) | 4: stylised font, Gujarati letterhead, two rotated photos |
+
+The four misses are handled by the learning loop below: once a reviewer confirms a transporter,
+its letterhead aliases, GST and phone numbers are remembered and recognised on the next LR.
+
+## Daily workflow with human feedback (the learning loop)
+
+```
+   BigQuery console export (CSV) ──► data/raw/incoming ──► lr-verify run --daily-sample ──► data/output/<workbook>.xlsx
+                                                            │  ops team fills "Human Verdict"
+                                                            ▼
+   data/knowledge/transporter_memory.json ◄── lr-verify learn ◄── data/feedback/<workbook>.xlsx
+   data/knowledge/learned.yaml (thresholds)  data/feedback/labels_master.csv
+```
+
+1. **Run** a stratified daily sample (default 150 rows, hard cap 500, spread across FCs,
+   private vehicles excluded): `scripts\run_pipeline.ps1 -Input data\raw\today.csv`.
+2. **Review**: in the workbook's `Packages` sheet the team sets `Human Verdict`
+   (dropdown: Match / Not Match / Not an LR / No name on LR / Private vehicle) and, when the
+   model read the name wrongly, `Correct Transporter Name`. Rows left untouched with the
+   model's "Matched" / "Not Matched" remark count as agreement; untouched "Need Human Review"
+   rows are ignored. Save the file into `data/feedback/`.
+3. **Learn**: `scripts\learn_from_reviews.ps1` (= `lr-verify learn`, which picks up every
+   workbook in the feedback folder not yet listed in `learned_workbooks.txt`). This
+   * appends the verdicts to `data/feedback/labels_master.csv` (the regression set);
+   * updates the **transporter memory**: for every confirmed match it stores the letterhead
+     names (aliases), GST numbers and phone numbers found outside the consignor/consignee
+     boxes; for every confirmed non-match it stores the wrong pair as a negative;
+   * re-tunes the MATCH / REVIEW thresholds precision-first into `data/knowledge/learned.yaml`
+     once at least 50 scored labels exist (below that it only prints a suggestion).
+4. **Next run** uses the memory before the fuzzy score: a GST/phone number seen on two or
+   more confirmed LRs of a transporter settles the verdict either way; a number seen only
+   once can lift a REVIEW to MATCH but never force a MISMATCH; a confirmed alias gives MATCH;
+   a confirmed wrong pair gives MISMATCH. The reason is written to the `Learned From Reviews`
+   column so reviewers can see why.
+
+The memory and labels are plain files under `data/knowledge` and `data/feedback` and are
+meant to be committed: they *are* the trained part of the model. (The reviewed `.xlsx`
+workbooks themselves are not committed; they stay in the feedback folder / Drive.)
+
+## Roadmap for real training
+
+Once a few thousand reviewed rows exist, the `Correct Transporter Name` labels together
+with the cached OCR boxes are enough to fine-tune EasyOCR's recogniser on AgroStar's
+letterhead fonts and scripts (Gujarati included). That is the step where a GPU is needed
+for training itself; it is not built yet.
+
+## Known behaviours worth reviewing in the report
+
+* The same LR photo is attached to every package in a manifest; it is downloaded and
+  read once, and each package row gets its own verdict.
+* When the tracking table has no transporter but the ops team typed one into the LR number
+  field, that text is used and flagged in `transport_name_source = lr_number`.
+* A `MISMATCH` is not always an entry error: a transporter may issue the LR of a partner
+  company (e.g. *Siddhivinayak Transport* LR for a *Shree Samartha Logistics* booking).
+  These rows are exactly what the report is meant to surface.

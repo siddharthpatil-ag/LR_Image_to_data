@@ -1,0 +1,104 @@
+# ---------------------------------------------------------------------------
+# lr-verify configuration
+# Paths are relative to the project root unless absolute.
+# ---------------------------------------------------------------------------
+
+bigquery:
+  project_id: agrostar-data            # overridden by BQ_PROJECT_ID env if set
+  location: null                       # e.g. "asia-south1"; null = default
+  merged_query_sql: sql/lr_transporter_merged.sql
+  lookback_days: 3                     # window on manifest (LR) updated_on
+
+paths:
+  # Where the data tree lives. null = <project>/data. Point it at a Google Drive folder
+  # to share incoming CSVs, reports, feedback and the learned memory between machines
+  # (laptop + Colab). The environment variable LR_DATA_ROOT overrides this value, and
+  # LR_PATH_<KEY> (e.g. LR_PATH_IMAGES_DIR) overrides a single entry.
+  data_root: null
+  raw_dir: data/raw                    # BigQuery extracts (csv)
+  images_dir: data/images              # downloaded LR images
+  cache_dir: data/cache                # OCR results cached per image+engine
+  output_dir: data/output              # verification reports
+  models_dir: data/models              # EasyOCR weights
+  logs_dir: logs
+  feedback_dir: data/feedback          # reviewed workbooks + labels_master.csv (git tracked)
+  knowledge_dir: data/knowledge        # transporter_memory.json + learned.yaml (the trained state)
+
+storage:
+  # LR photos are only needed until their OCR result is cached (data/cache). With
+  # keep_images: false each photo is deleted right after it is read; `lr-verify clean`
+  # removes leftovers. Set true only when debugging OCR on the raw pixels.
+  keep_images: false
+
+output:
+  # null = one workbook per run. "fc" or "state" additionally writes one workbook per
+  # FC / state into output/<fc>/<FC name>/ so each team only sees its own rows.
+  split_by: null
+
+sampling:
+  # daily verification works on a sample; the ops team reviews that sample and the
+  # model learns from it (`lr-verify learn`). Hard cap on any batch is 500.
+  default_size: 150
+  max_size: 500
+  stratify_by: fc
+
+download:
+  # the agroex endpoint serves one image in 5-12 s and stalls under parallel load,
+  # so keep workers low and the timeout generous. Expect ~5-8 images/minute.
+  connect_timeout_sec: 15
+  timeout_sec: 90
+  retries: 4
+  backoff_sec: 5                       # 5, 10, 20 s between retries (+ jitter)
+  max_workers: 2
+  max_consecutive_failures: 10         # abort the run when the server stops answering
+  # the API serves the image by manifestId; identical lr_image_path across
+  # packages means the same photo -> we download/ocr it once.
+  dedupe_on: lr_image_path
+
+ocr:
+  engine: easyocr                      # easyocr | claude | both
+  max_side_px: 1800                    # resize before OCR (speed vs. accuracy)
+  enhance_contrast: true
+  try_rotations: [0, 90, 270]        # extra angles only tried when the upright read is poor
+  rotation_min_quality: 250            # sum(conf*chars) below which other angles are tried
+  easyocr:
+    gpu: auto                          # auto = CUDA when available (Colab), else CPU
+    default_languages: [en, hi]
+    # EasyOCR can combine 'en' with ONE Indic script family per reader.
+    languages_by_state:
+      MH: [en, mr, hi]
+      MP: [en, hi]
+      UP: [en, hi]
+      RJ: [en, hi]
+      BR: [en, hi]
+      HR: [en, hi]
+      CG: [en, hi]
+      GJ: [en, gu]
+      AP: [en, te]
+      TS: [en, te]
+      KA: [en, kn]
+      TN: [en, ta]
+      PB: [en, hi]
+    min_confidence: 0.20
+  claude:
+    model: claude-sonnet-5             # claude-fable-5-1 for hardest images
+    max_tokens: 1024
+    temperature: 0
+    max_image_side_px: 1600
+
+extraction:
+  # heuristics for picking the transporter letterhead among OCR lines
+  top_region_frac: 0.35                # lines in top 35% of image get a bonus
+  min_chars: 3
+  max_chars: 70
+  top_k: 5
+
+matching:
+  # thresholds are overridden by <knowledge_dir>/learned.yaml once enough reviews exist
+  thresholds:
+    match: 85                          # >= -> MATCH
+    review: 60                         # >= -> REVIEW, below -> MISMATCH
+  weights:
+    core: 0.55                         # business name without generic words
+    skeleton: 0.25                     # consonant skeleton (transliteration-tolerant)
+    full: 0.20                         # full normalised string

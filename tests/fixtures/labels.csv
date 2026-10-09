@@ -1,0 +1,33 @@
+manifest_id,true_transporter_on_lr,script,expected_verdict,note
+2465574,NITIN ROAD LINES,latin,MATCH,printed pink bilty Jabalpur
+2465331,OM TRANSPORT,devanagari,MATCH,letterhead is the Om ligature + transport in Hindi
+2465424,SHRI SHUBHAM CARGO MOVERS,devanagari,MATCH,Hindi letterhead
+2465441,SHRI MAHAVEER ROAD LINES,latin,MATCH,
+2465436,NEW JAIN TRANSPORT COMPANY,devanagari,MATCH,Hindi letterhead
+2465429,SHREE GURUNANAK TRANSPORT,latin,MATCH,
+2465318,AHUJA ROAD LINES,latin,MATCH,heavy stylised font
+2465210,SIDDHIVINAYAK TRANSPORT,devanagari,MISMATCH,system says Shree Samartha Logistics; LR issued by Siddhivinayak
+2462980,NSR DAILY PARCEL SERVICES,latin,MISMATCH,system says New Vijayajanaki Daily Parcel; name only in logo
+2463522,NSR DAILY PARCEL SERVICES,latin,MISMATCH,same photo as 2462980
+2465391,NSR DAILY PARCEL SERVICES,latin,MISMATCH,system says Kranthi Road Transport
+2464868,ISANI TRANSPORT CO,gujarati,MATCH,Gujarati letterhead; EasyOCR cannot read it
+2464001,BHAVNAGAR ROAD CARGO SERVICE,latin,MATCH,
+2466647,SRI RADHAKRISHNA LOGISTICS,latin,NO_SYSTEM_NAME,system has only an LR number
+2457843,ALLIED CARRYING CORPORATION,latin,MISMATCH,system says All Bihar Express Cargo Movers
+2462005,SANTOSHI LOGISTICS,latin,MATCH,system says Santoshi Transport
+2457825,MAHARAJ MINI TRANSPORT,latin,MATCH,system says Maharaj Transport
+2457872,GLOBE EXPRESS TRANSPORT CORPORATION,latin,MATCH,
+2422589,,none,MISMATCH,not an LR: screenshot of a spreadsheet row
+2464907,SRI RADHAKRISHNA LOGISTICS,latin,MISMATCH,system says Satish Roadlines
+2459471,SREE RAMANJANEYA DAILY PARCEL SERVICE,latin,MISMATCH,system says New Vijayajanaki Daily Parcel
+2460261,BADRI NATH GOODS CARRIER,latin,MISMATCH,system says The Public Goods Carriers; sister concern Maruti Motor Transport printed too
+2457319,SWAGAT ROAD WAYS,latin,MATCH,photo rotated 90 degrees; system says SWAGATH
+2463908,KRISHNA PALAN ROAD LINES,devanagari,MATCH,rotated 90; Hindi; system says Shree Krishna Road Lines B2B loha mandi
+2464025,VIJAY CARGO MOVERS,devanagari,MATCH,Hindi letterhead
+2456688,PURVANCHAL LOGISTIC SOLUTION,latin,MISMATCH,rotated 90; system says B2B-Karwi-Banda Transport
+2456751,NATIONAL TRANSPORT COMPANY,latin,MISMATCH,rotated 90; system says Raja Transport Company
+2456762,NATIONAL TRANSPORT COMPANY,latin,MISMATCH,rotated 90; system says Raja Transport Company
+2385837,SHREE SAMARTH LOGISTICS,latin,MISMATCH,system name is a route code 'PUN ROUTE 5'
+2450727,,none,NOT_AN_LR,photo of the AgroStar tax invoice (Transporter: Gudda Matador Transport) not an LR
+2465170,BATHINA DAILY PARCEL SERVICE,latin,MISMATCH,system says New Vijayajanaki Daily Parcel
+2462879,ARAVIND METPALLY TRANSPORT,latin,MATCH,rotated 90

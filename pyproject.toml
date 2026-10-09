@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lr-verify"
+version = "0.1.0"
+description = "Extract the transporter name from Lorry Receipt (LR) images and verify it against the name entered in the system."
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = []  # see requirements.txt (pinned per environment)
+
+[project.scripts]
+lr-verify = "lr_verify.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

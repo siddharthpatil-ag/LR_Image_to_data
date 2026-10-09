@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "env": { "PYTHONUTF8": "1" },
+    "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"] }
+  },
+  "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+  "tasks": [
+    {
+      "label": "LR: 1. verify newest CSV (daily sample)",
+      "type": "shell",
+      "command": "& ./scripts/run_pipeline.ps1",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "LR: 1b. verify newest CSV (ALL rows, cap 500)",
+      "type": "shell",
+      "command": "& ./scripts/run_pipeline.ps1 -Sample 0",
+      "problemMatcher": []
+    },
+    {
+      "label": "LR: 2. learn from reviewed workbooks in data/feedback",
+      "type": "shell",
+      "command": "& ./scripts/learn_from_reviews.ps1",
+      "problemMatcher": []
+    },
+    {
+      "label": "LR: 3. clean up downloaded photos (free disk)",
+      "type": "shell",
+      "command": "& ./scripts/clean_images.ps1",
+      "problemMatcher": []
+    },
+    {
+      "label": "LR: open output folder",
+      "type": "shell",
+      "command": "Invoke-Item (Resolve-Path ./data/output)",
+      "problemMatcher": []
+    },
+    {
+      "label": "LR: run unit tests",
+      "type": "shell",
+      "command": "& ./.venv/Scripts/python.exe -m pytest -q",
+      "problemMatcher": []
+    }
+  ]
+}

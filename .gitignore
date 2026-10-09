@@ -1,0 +1,53 @@
+# ---- secrets / environments (never committed) ----
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.json.key
+service_account*.json
+*credentials*.json
+token.json
+.colab_secrets
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# ---- data & artefacts: folder structure is kept (.gitkeep), contents are not ----
+# raw exports, downloaded photos, OCR cache, reports, model weights, logs
+data/raw/*
+data/images/*
+data/cache/*
+data/output/*
+data/models/*
+logs/*
+# reviewed workbooks hold row-level business data: they live in the shared Drive
+# folder, only the distilled label list and the ledger are tracked
+data/feedback/*.xlsx
+data/feedback/~$*
+!**/.gitkeep
+
+# the learned state of the model IS tracked (small text files):
+#   data/knowledge/transporter_memory.json, data/knowledge/learned.yaml
+#   data/feedback/labels_master.csv, data/feedback/learned_workbooks.txt
+# old location of the tuned thresholds (now data/knowledge/learned.yaml)
+config/learned.yaml
+
+# ---- notebooks ----
+notebooks/.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ---- editors / os ----
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+.idea/
+Thumbs.db
+.DS_Store

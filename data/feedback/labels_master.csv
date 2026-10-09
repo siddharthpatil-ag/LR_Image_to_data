@@ -1,0 +1,173 @@
+﻿reviewed_on,workbook,package_code,manifest_id,image_id,system_name,human_verdict,correct_name,model_verdict,model_score,model_read_name,note
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPA2-27-5734,2453523,7b38d23153705bcc,B2B-Khatushyam Transport,Match,Khatushyam Transport,REVIEW,65.5,Transport Commission,Need Human Review
+2026-10-09,lr_verification_20261009_180801.xlsx,UIGJA2-27-13217,2461971,ad986ae7761f2e9a,Om Ravi Transport,Match,OM Ravi Transport,REVIEW,78.0,ORavi,Need Human Review
+2026-10-09,lr_verification_20261009_180801.xlsx,UIKAB1-27-4376,2464905,c419576dd0c951d6,LIFE TRANSPORT,Match,,REVIEW,64.2,[ssentlal Goods Service,Need Human Review
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPI2-27-12123,2465090,2b4e0bd6ecead203,SHREE DEVNARAYAN ROAD LINES B2B,Match,,REVIEW,90.4,SHREE DEVNARAYGN ROAD LINES,Need Human Review
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPI2-27-12126,2465172,ef47de4f2a29ed4b,TARANA GOLDEN B2B,Match,,REVIEW,84.0,tarAnA golDan TrAnsaporT qampanI,Need Human Review
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPL2-27-10006,2456493,64fdd36d0556d0b0,B2B-Lucknow Sonauli Road Career,Not Match,,REVIEW,84.0,HINDUSTAN ROAD LINES,Need Human Review
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHP2-27-7006,2464232,e891031e578120bb,Bajrangbali Roadlines,Match,,REVIEW,83.8,byajajArangabalI roDalAIns,Need Human Review
+2026-10-09,lr_verification_20261009_180801.xlsx,UIRJJ3-27-12952,2465026,f38f31945aefcf01,Lal Golden Tranansport company,Match,,REVIEW,68.1,LALGOLDEN,Need Human Review
+2026-10-09,lr_verification_20261009_180801.xlsx,UIRJJ3-27-12954,2465093,6ebe3910c5758e28,Jaipur Kota Transport,Match,,REVIEW,64.8,SK FERTILIZERS,Need Human Review
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPA2-27-5138,2422843,074f8f1e7de06697,B2B-Meena Enterprises,Not Match,,MISMATCH,48.1,KHATU SHYAM TRANSPORT,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPA2-27-5187,2425489,4ec072846a8a5d50,B2B-Meena Enterprises,Not Match,,MISMATCH,34.5,Shri Balaii Beei Bhanda,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPA2-27-5333,2431546,5cd772a40329728d,B2B-Meena Enterprises,Not Match,,MISMATCH,25.6,DAROGA JI TRADERS,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPA2-27-5490,2439844,6e4e408fa41c0e3a,B2B-Meena Enterprises,Not Match,,MISMATCH,25.6,Kushwah Beei Bhandar,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPA2-27-5664,2449115,f0022b87deb4af8a,B2B-Meena Enterprises,Not Match,,MISMATCH,8.5,,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPA2-27-5785,2456269,9dbd133e7f6891eb,B2B-Meena Enterprises,Not Match,,MISMATCH,34.6,NARAYAN BEEZ AGENCY,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPA2-27-5864,2462328,427c629862a5a218,B2B-Meena Enterprises,Not Match,,MISMATCH,52.4,KHATU SHYAIY TRANSPORT,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPA2-27-5880,2464320,094a114fabd59bda,B2B-Meena Enterprises,Not Match,,MISMATCH,39.8,Transport Commission Agency (reg ),Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIGJA2-27-13079,2458480,8745a83b3076073a,Sai Krupa Transport,Not Match,,MISMATCH,59.0,Skt SAIKRUPA,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIGJA2-27-13214,2461955,8fc7c0408cb12c54,Patel Roadways,Not Match,,MISMATCH,48.8,jla,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIGJA2-27-13233,2462166,b54ca2ef89e18156,Patel Roadways,Not Match,,MISMATCH,42.7,Asdoll?,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIGJA2-27-13240,2462608,0566bb75e869b98c,Noghanvadar Transport,Not Match,,MISMATCH,41.7,Giebceg,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIGJA2-27-13252,2463107,4fa8a574d4456108,Milan Transport,Not Match,,MISMATCH,51.1,,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIGJA2-27-8063,2333635,c7f971351e4c77d3,Commercial Roadways,Not Match,,MISMATCH,29.5,Missing order,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHA4-27-19642,2454095,5f6b20ed409a4154,Super Transport,Not Match,,MISMATCH,58.6,Wro NENNAJAY TRANSPORT,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHA4-27-20346,2465281,43ab170f83f0dcf6,Super Transport,Not Match,,MISMATCH,36.8,NEW AJAY TRANSPORT SERVICE,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIKAB1-27-4358,2463709,cf3094795415fd9d,SATISH ROADLINES,Not Match,,MISMATCH,53.3,Transport ID : 29CCOPN9989F1ZG,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIKAB1-27-4375,2464903,17b6d1bdacb0ffb6,SATISH ROADLINES,Not Match,,MISMATCH,56.4,Davanallary,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIKAB1-27-4378,2464910,d0cbc2c731eb76ac,SATISH ROADLINES,Not Match,,MISMATCH,51.8,Sri Radhakrishna Logistics,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIKAB1-27-4397,2466560,1c2236668ee9a33b,VEERABHDRESHWARA PARCEL CARRIER,Not Match,,MISMATCH,50.6,Radhakrishna Logistics,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIKAB1-27-4403,2466647,0959ade32b740f52,SATISH ROADLINES,Not Match,,MISMATCH,56.4,RADHAKRISHNA,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIADR1-27-3445,2460508,a9f9151ebfc1c37d,DURGA PARCEL,Not Match,,MISMATCH,45.8,SAHT - AGENCIES,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIADR1-27-3480,2463529,88eb9f898cd7f6e0,Grandhi Transport,Not Match,,MISMATCH,38.2,DailI pAlsil sarvIs,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIADR1-27-3496,2463823,5a592df262e804ee,MINI MARUTHI DAILY PARCEL,Not Match,,MISMATCH,42.5,BATHINADAILYPARCFISERVICE,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIADR1-27-3501,2463900,72de8ab078ea5bee,New Vijayajanaki Daily Parcel,Not Match,,MISMATCH,52.5,770ayBillRo,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIADR1-27-3507,2464023,ede8b39c0efaa8ba,SURAJ LOGISTICS,Not Match,,MISMATCH,34.3,VIJAYA LAKSHMI DAILY LORRY TRANSPORT,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIADR1-27-3509,2464546,d449cd5be56f9ece,Grandhi Transport,Not Match,,MISMATCH,42.3,Name & Place of the Dealer,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIADR1-27-3512,2465169,293037a85749b7c8,New Vijayajanaki Daily Parcel,Not Match,,MISMATCH,35.4,NSrnso,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIADR1-27-3516,2465393,64fc15387beb2179,New Vijayajanaki Daily Parcel,Not Match,,MISMATCH,55.1,Transport (PVT) LimitedT2,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIHRH1-27-1907,2460861,eda66d1a89026504,The Public Goods Carriers,Not Match,,MISMATCH,44.2,Maruti Motor Transport co. Pvt. Ltd,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIHRH1-27-1908,2462258,ba074bc8d238f509,The Public Goods Carriers,Not Match,,MISMATCH,41.9,Maruti Motor Transport co. Pvt. Ltd,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UITLH1-27-5349,2457356,484a962f33be7240,Kranti Transport,Not Match,,MISMATCH,58.0,Sri,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UITLH1-27-5427,2459895,9849b30215b73ddf,SWAGATH,Not Match,Bhadrakali Transport,MISMATCH,57.8,BHGbRGKGLI TRGNSPORT,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UITLH1-27-5461,2462759,66caa7c2e85f76ff,SRI MAHALAXMI,Not Match,,MISMATCH,47.1,Grovind Metpally Transport,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UITLH1-27-5471,2462791,ecbfb0a0f4b856ae,Kranti Transport,Not Match,,MISMATCH,58.0,(AMI),Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UITLH1-27-5478,2462851,bff858e66364d5a7,Kranti Transport,Not Match,,MISMATCH,50.5,SWHGసT,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UITLH1-27-5499,2462890,de1ff0fce95b4d48,KURUMURTHY,Not Match,,MISMATCH,45.0,TRANSPORT CONTRATORS ఒ REGULAB PutCNaganwlderabad-7o,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UITLH1-27-5506,2462927,db23e61b5daae7ab,SWAGATH,Not Match,,MISMATCH,55.2,గ4SHIWA,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UITLH1-27-5523,2464465,ca02f15edf72501c,MARUTHI,Not Match,,MISMATCH,45.8,Cosignor: MISLINK,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UITLH1-27-5532,2464557,eb222d5e158fe558,SADA SHIVA,Not Match,,MISMATCH,49.6,Gravind Metpdlly Tronspork,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UITLH1-27-5545,2464738,f523c055f491b590,SADA SHIVA,Not Match,,MISMATCH,47.5,leratransport,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPI2-27-12028,2462848,725978282a85c9a6,Parik transport B2B,Not Match,,MISMATCH,46.8,Kaaryaonad,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPL2-27-10099,2457712,0f12c0b5e8e81864,B2B-Karwi-Banda Transport,Not Match,,MISMATCH,53.8,O9NIDPSA GINIZD,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPL2-27-10168,2459484,41bdb7eba333d01f,Raja Transport Company,Not Match,,MISMATCH,48.5,NATIONAL TRANSPORT COMFANY,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPL2-27-10212,2461407,8e50c9cc2c81d5d9,B2B-Hindustan Roadlines Route No 1,Not Match,,MISMATCH,53.0,PURVANCHAL LOGISTIC SOLUTION,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPL2-27-10215,2461648,4c072fc76e063611,B2B-Hindustan Roadlines Route 3,Not Match,,MISMATCH,45.3,SNLOGSTIC,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPL2-27-10221,2461787,63471c8af0ff7920,Raja Transport Company,Not Match,,MISMATCH,43.6,NATIONAL TRANSPORT COMPANY,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPL2-27-9231,2433605,f5b2d624ccc588c5,B2B-Hindustan Roadlines Route No 1,Not Match,,MISMATCH,29.5,DELIVERED,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPL2-27-9281,2435408,0e9a3619f1c773a2,B2B-Mahadev Goods Carrier Route 6,Not Match,,MISMATCH,44.8,PATEL BEEJ BHANDAR,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPL2-27-9304,2436102,10e364afb10a1667,B2B-Karwi-Banda Transport,Not Match,,MISMATCH,47.5,DELIVERED,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPL2-27-9648,2446994,47fed364959cd4a6,Raja Transport Company,Not Match,,MISMATCH,44.8,"Itawa, Full Load Service Available",Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPL2-27-9710,2449664,724c9fa7662ef677,Raja Transport Company,Not Match,,MISMATCH,44.6,RANSPORT COMPANY,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPL2-27-9804,2453879,715f09909933aa5b,Raja Transport Company,Not Match,,MISMATCH,43.6,NATIONAL TRANSPORT COMPANY,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIBHP1-27-2046,2457862,6a27b4b08c9c5a05,ALL BIHAR EXPRESS CARGO MOVERS,Not Match,,MISMATCH,40.0,ALLIED CARRYING CORPORATION,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIBHP1-27-2075,2459824,65893ec995bd9336,Luv Kush Transport,Not Match,,MISMATCH,58.7,CHAMPARAN ROAD WAYS,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIBHP1-27-2086,2461268,5d6fa656da1a43b1,ALL BIHAR EXPRESS CARGO MOVERS,Not Match,,MISMATCH,49.0,MITHLANCHAL TRANSPORT,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIBHP1-27-2087,2461487,432f7e8f960f718a,ALL BIHAR EXPRESS CARGO MOVERS,Not Match,,MISMATCH,38.5,MAA JAGADAMBA CARRIERS,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIBHP1-27-2090,2461926,0871b1217d78dbfa,ALL BIHAR EXPRESS CARGO MOVERS,Not Match,,MISMATCH,45.3,ROHTAS CARRIERS,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIBHP1-27-2093,2462107,70b15f22db0d2b9a,ALL BIHAR EXPRESS CARGO MOVERS,Not Match,,MISMATCH,38.2,MAA JAGDAMBA CARRIERS,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIBHP1-27-2100,2463620,5057b79327868eab,ALL BIHAR EXPRESS CARGO MOVERS,Not Match,,MISMATCH,48.8,GAYA,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIBHP1-27-2101,2463767,1e9d39873a63d327,Allied Carrying,Not Match,,MISMATCH,50.1,Ms SSFCeSUSHIL FRIEGHT CARRIER,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHP2-27-6265,2445507,d1cdb3e245074dfa,Shree Samartha Logistics,Not Match,,MISMATCH,45.5,PART LOAD,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHP2-27-6938,2462403,c9976da24e86b5be,Four Ways Transport,Not Match,,MISMATCH,3.8,IPT,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHP2-27-6976,2463219,0a14ad819f64b6b2,Four Ways Transport,Not Match,,MISMATCH,53.1,ICONSIGNOR,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIRJJ3-27-12723,2459022,6d522bc277fa3c8a,Lal Golden Tranansport company,Match,Lal Golden Logistics,MISMATCH,43.1,Iob,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIRJJ3-27-12838,2462322,a61f20ed25669939,Globe express transport corporation,Not Match,,MISMATCH,32.0,AInAthA,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIRJJ3-27-12846,2462674,4aae678ca9f99a04,Lal Golden Tranansport company,Match,Lal Golden Logistics,MISMATCH,59.1,LALGOLDEN,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UICTR1-27-4184,2461193,a2df6d281325d88a,GUDDA MATADOR TRANSPORT,Not Match,,MISMATCH,58.0,gerej,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UICTR1-27-4197,2462715,4975b09e1b539769,KARAN TRANSPORT,Not Match,,MISMATCH,53.9,nAm bhejane vAlA kA,Not Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UICTR1-27-4226,2465303,7493cee88df2fff4,Parakh Goods Transport,Match,Parakh Goods Transport,MISMATCH,38.9,guDas,Name is in hindi
+2026-10-09,lr_verification_20261009_180801.xlsx,UIUPA2-27-5891,2465405,7abc34abf1d6cd32,B2B-Khatushyam Transport,Match,,MATCH,94.0,KHATU SHYAM TRANSPORT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIGJA2-27-13201,2461647,fbd1e7310b1c601f,Patel Roadways,Match,,MATCH,90.8,PATEL TRANSPORT SERVICE,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIGJA2-27-13230,2462131,b650e031f81882d9,Manan Transport,Match,,MATCH,100.0,Service Tax,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIGJA2-27-13260,2463154,c2972bba3555c6e9,Shivam Cargo,Match,,MATCH,98.2,Transport ID : 24APTPC8390M1Z7 Help Line,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIGJA2-27-13269,2463191,58ef56397da1e4d8,Bhavnagar Road cargo,Match,,MATCH,100.0,(Transport Contractor),Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIGJA2-27-13276,2463279,5447ab2162c8da1e,Jamnagar Transport Company,Match,,MATCH,100.0,AMBIKA ROADWAYS,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIGJA2-27-13309,2464523,5b7b77070600cdf9,Om Ravi Transport,Match,,MATCH,87.6,ORavi,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHA4-27-19769,2454734,6bb2a0da0bd0e2eb,Maharaj Transport,Match,,MATCH,100.0,MAHARAJ MINI TRANSPORT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHA4-27-19783,2454758,bdb632a10bdf27a0,Maharaj Transport,Match,,MATCH,100.0,MAHARAJ,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHA4-27-20088,2460949,49ac9ee10ddf60f5,Maharaj Transport,Match,,MATCH,100.0,MAHARAJ MINI TRANSPORT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHA4-27-20096,2460982,dbcc0b2c9214da7a,Maharaj Transport,Match,,MATCH,100.0,MAHARAJ MINI TRANSPORT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHA4-27-20110,2461035,0e32b62eb11cedbc,Maharaj Transport,Match,,MATCH,100.0,MAHARAJ MINI TRANSPORT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHA4-27-20175,2461682,700cdae45b04738c,Maharaj Transport,Match,,MATCH,100.0,MAHARAJ MINI TRANSPORT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHA4-27-20183,2461952,7eb7156435a17927,Maharaj Transport,Match,,MATCH,100.0,MAHARAJ MINI TRANSPORT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHA4-27-20245,2462989,52e7d56e7d0f2d91,Maharaj Transport,Match,,MATCH,100.0,MAHARAJ MINI TRANSPORT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIKAB1-27-4353,2463653,936724ef271e5e99,SATISH ROADLINES,Match,,MATCH,100.0,SATISH ROADLINES,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIKAB1-27-4388,2466383,def1b13289e5517c,SRI RADHAKRISHNA LOGISTICS,Match,,MATCH,87.8,SSRI RADHAIRISHNA LoGIsTIcs,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIKAB1-27-4393,2466445,b58528d39452996b,SATISH ROADLINES,Match,,MATCH,100.0,"NCM Hosur Main Road, HUBBALLI 29",Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIADR1-27-3473,2462919,ab783da789b5b7ba,MINI MARUTHI DAILY PARCEL,Match,,MATCH,100.0,mAruti mini ATo DailI pArsil sarvIs,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIHRH1-27-1909,2462615,ca12503ed9ed5bb2,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIHRH1-27-1910,2463228,4305f3c00790cf40,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIHRH1-27-1912,2463951,36a11266c074269e,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UITLH1-27-5441,2462686,acf295340c620900,SADA SHIVA,Match,,MATCH,85.8,SADASHIVA TRANSPORT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UITLH1-27-5485,2462864,51271d53cd34cd9b,ARAVIND METPALLY TRANSPORT,Match,,MATCH,100.0,AMI),Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UITLH1-27-5502,2462899,76bc914008e25ce6,SADA SHIVA,Match,,MATCH,85.8,SADASHIVA TRANSPORT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UITLH1-27-5551,2465287,a9ad92d91a839635,ARAVIND METPALLY TRANSPORT,Match,,MATCH,100.0,@rdVttz Metpolly Tronspory,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPI2-27-12032,2462892,63bb69153f4fc87d,Jay mata di transport B2B,Match,,MATCH,93.8,JAI MATADI,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPI2-27-12077,2463715,12250fafd127b5d8,Shivani Logistics B2B,Match,,MATCH,100.0,SHIVANI,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPI2-27-12095,2464117,fc59baf472db21dc,SAHAJ TRANSPORT B2B,Match,,MATCH,100.0,seUlaNA,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPI2-27-12115,2464873,7c5a49f4c096b7b2,HIMANSHU ROADLINES B2B,Match,,MATCH,100.0,Himanshu Roadlines,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPI2-27-12117,2464885,865fc3ab8d5804ab,MATA SHREE TRANSPORT B2B,Match,,MATCH,100.0,Delivery Issv,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPI2-27-12137,2465470,5494b2ae61eeaae2,Maa Bijasan Transport Co B2B,Match,,MATCH,100.0,bijAsan,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPI2-27-12177,2466683,01c36e5c2bad307b,Agrawal TRANSPORT B2B,Match,,MATCH,91.6,ROADLINES ANDORE),Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPJ2-27-10250,2462336,8ed49708fef89a4f,AHUJA ROAD LINES,Match,,MATCH,95.0,Sanjay,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPJ2-27-10258,2462677,f2a1a17eb82577b8,VIJAY CARGO MOVERS,Match,,MATCH,95.6,vijy,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPJ2-27-10268,2463335,73202fa32daa64c6,SHRI SHUBHAM CARGO MOVERS,Match,,MATCH,90.0,jabalapur se,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPJ2-27-10301,2464029,9685a1283e85c6a2,AHUJA ROAD LINES,Match,,MATCH,90.0,AHUA ROADLINES,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPJ2-27-10302,2464036,e3def9cdc6187229,AHUJA ROAD LINES,Match,,MATCH,96.3,तHUG ROक LINES,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPJ2-27-10308,2464052,18fd8caae2bdb273,Bandi Chod Self Service,Match,,MATCH,96.2,bandI Choi selph sarvis,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPJ2-27-10316,2464069,7afb00e61ffd2d1f,AHUJA ROAD LINES,Match,,MATCH,96.3,GHUJG ROGD LINES,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPJ2-27-10327,2464659,2fd69f4654fbcf25,VIJAY CARGO MOVERS,Match,,MATCH,97.8,vijay kArgo mUvars,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMPJ2-27-10329,2464687,4e29cc5fc6fef5ee,AHUJA ROAD LINES,Match,,MATCH,95.1,AHUJA ROADLINES,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIBHP1-27-2107,2464882,1718f6d01424eeaa,Allied Carrying,Match,,MATCH,100.0,ALLIED CARRYING CORPORATION,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHP2-27-6931,2462370,52a4d345af7a8cd2,Four Ways Transport,Match,,MATCH,93.5,FOUR WAY TRANSPORT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHP2-27-6941,2462413,0e36e9de8d0e0dc6,Four Ways Transport,Match,,MATCH,93.5,FOUR WAY TRANSPORT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHP2-27-6954,2462627,2205c5a140552caf,Four Ways Transport,Match,,MATCH,100.0,FOUR WAY TRANSPORT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHP2-27-6967,2462801,4cd6ac909e66867d,Four Ways Transport,Match,,MATCH,93.5,FOUR WAY TRANSPORT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHP2-27-7020,2464633,8dc6ecfe13d07e54,Bajrangbali Roadlines,Match,,MATCH,87.1,bajaraNabalI roDalAIns,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIMHP2-27-7025,2465147,9775c16f1f562252,Bajrangbali Roadlines,Match,,MATCH,92.2,bajarangabalI roDalAIns,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIRJJ3-27-12851,2462886,b8cdd893072c4d7b,Aainath Freight Carrier,Match,,MATCH,95.3,AInAth phraT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIRJJ3-27-12877,2463717,8911f6c2b58facca,Aainath Freight Carrier,Match,,MATCH,94.1,AInAth phrach,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIRJJ3-27-12899,2464046,5f36dc8182dbea2a,Shankar golden transport company,Match,,MATCH,88.4,SHANKER GOLDEN,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIRJJ3-27-12904,2464071,5e2fd069b84294eb,Satguru Transport Carrier,Match,,MATCH,93.1,ISATGURU],Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIRJJ3-27-12908,2464094,5955800a1ee50960,KR Golden Logistics,Match,,MATCH,100.0,Cot2en,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIRJJ3-27-12914,2464114,b4d7c9a42807a4f9,New India Transline PVT LTD,Match,,MATCH,98.5,New India Transline Pvt. LIc,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UIRJJ3-27-12962,2465227,906aef771b3b7d40,Aainath Freight Carrier,Match,,MATCH,96.5,AInAth phreT keriyar,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UICTR1-27-4173,2460569,1f3a3aa092cbf218,KGN TRANSPORT,Match,,MATCH,96.2,KGN guis,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UICTR1-27-4182,2461191,c0862dd928703933,Parakh Goods Transport,Match,,MATCH,99.0,pArakh guDas,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UICTR1-27-4204,2463410,27174d3967a570ed,Shri Rani Sati transport,Match,,MATCH,99.6,shrI rANI satI TrAnsaporT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UICTR1-27-4205,2463413,a9e9acea6716179e,Shri Rani Sati transport,Match,,MATCH,97.4,shrI rANI santI,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UICTR1-27-4212,2463480,d17983b5bc934764,MAA GANGAI TRANSPORT,Match,,MATCH,100.0,TrAsaporT,Matched
+2026-10-09,lr_verification_20261009_180801.xlsx,UICTR1-27-4222,2465245,4e7cbf105b2c72b5,Shri Rani Sati transport,Match,,MATCH,98.0,satI TrAnsaporT,Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UITLH1-27-5337,2457319,f484cd6faa65ff4b,SWAGATH,Match,,REVIEW,61.3,ROFD WFVS,Transporter name is match
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIMPI2-27-12090,2463908,f8b667044a0a3809,Shree Krishna Road Lines B2B loha mandi,Match,,REVIEW,60.2,kriShN pAlan roD lAIns,Transporter name is match
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIBHP1-27-2042,2457843,35283e84145109ed,ALL BIHAR EXPRESS CARGO MOVERS,Not Match,,REVIEW,68.0,ALLIED CARRYING CORPORATION,This is not a match . Mis match LR uploaded by team
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIMHP2-27-4208,2385837,6ce8521aff485e8d,PUN ROUTE 5,Not Match,,REVIEW,61.3,GHREE,This is not a match . Mis match LR uploaded by team
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UICTR1-27-3896,2450727,bc080c8bd49346b6,GUDDA MATADOR TRANSPORT,Private vehicle,,NOT_AN_LR,48.8,TOR TRANSPORTER,"image is not an LR , this was private vehicle receipt"
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIUPA2-27-5132,2422589,55b0171a47d80c3f,B2B-Meena Enterprises,Not Match,,MISMATCH,25.6,Shri Balaii Beei Bhandar,Not Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIGJA2-27-13320,2464868,419d2f4d3bda91cd,Isani Transport,Match,,MISMATCH,45.1,Transport ID,"Not Matched , yes the transportname is match but language is gugarati"
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIKAB1-27-4377,2464907,7d15ff3748a35525,SATISH ROADLINES,Not Match,,MISMATCH,51.8,Sri Radhakrishna Logistics,Not Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIADR1-27-3413,2459471,5cb1fb87beee166e,New Vijayajanaki Daily Parcel,Not Match,,MISMATCH,41.4,SREE RAMANJANEYA DAIIY PARCEL SERVICE; los Guntursz?,Not Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIADR1-27-3476,2462980,2a8ed403cf444d6a,New Vijayajanaki Daily Parcel,No name on LR,,MISMATCH,35.4,Condition of the Goods,image doesn’t have name so not a model mistake
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIADR1-27-3478,2463522,2a8ed403cf444d6a,New Vijayajanaki Daily Parcel,No name on LR,,MISMATCH,35.4,Condition of the Goods,image doesn’t have name so not a model mistake
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIADR1-27-3513,2465170,b41db26a22acedae,New Vijayajanaki Daily Parcel,Not Match,,MISMATCH,38.9,dlN BATHIINA DAIIY PARCEL SERVICE,Not Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIADR1-27-3515,2465391,9c61b75431d7a7a3,KRANTHI ROAD TRANSPORT,Not Match,,MISMATCH,52.1,[mARCEus,Not Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIHRH1-27-1903,2460261,acb316ba66d7b191,The Public Goods Carriers,Not Match,,MISMATCH,43.0,Maruti Motor Transport co. Pvt Ltd,Not Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIMPJ2-27-10333,2465318,42e348b57d6184ca,AHUJA ROAD LINES-661185,Match,,MISMATCH,50.6,GHUA ROक LINES,"It’s a match , its AHUJA ROAD LINES"
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIUPL2-27-10020,2456688,ac92b4d4e9fed3ae,B2B-Karwi-Banda Transport,Not Match,,MISMATCH,43.7,PURIIIIOIIIL,Not Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIUPL2-27-10026,2456751,0377f74802c723ae,Raja Transport Company,Not Match,,MISMATCH,43.6,NATIONAL TRANSPORT COMMPANY,Not Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIUPL2-27-10027,2456762,ebcee04400f00927,Raja Transport Company,Not Match,,MISMATCH,43.6,National Transport Company,Not Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIMHP2-27-7027,2465210,6d3b81d33b1a5db0,Shree Samartha Logistics,Not Match,,MISMATCH,55.1,SIDDHIVINAYAK TRANSPORT,Not Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIGJA2-27-13223,2462005,4234370d69ab8598,Santoshi Transport,Match,,MATCH,91.8,santoShi Logistics,Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIGJA2-27-13299,2464001,f271b5e6165b7bb7,Bhavnagar Road cargo,Match,,MATCH,100.0,BHAVNAGAR ROAD CARGO SERVICE,Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIMHA4-27-19924,2457825,d3e7307d2fbd1191,Maharaj Transport,Match,,MATCH,100.0,MAHARAJ MINI TRANSPORT,Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UITLH1-27-5492,2462879,06cb5ca0a9550919,ARAVIND METPALLY TRANSPORT,Match,,MATCH,100.0,Gravind Metpolly Tronsport,Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIMPJ2-27-10299,2464025,a1b405ade6e7c5fc,VIJAY CARGO MOVERS,Match,,MATCH,97.8,vijay kArgo mUvars,Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIMPJ2-27-10335,2465331,86b5790745857d05,OM TRANSPORT JBL-101756,Match,,MATCH,92.8,om sarasaparI,Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIMPJ2-27-10336,2465424,c4763eea4012b78e,SHRI SHUBHAM CARGO MOVERS-14625,Match,,MATCH,100.0,shrI shubham kArgo,Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIMPJ2-27-10337,2465429,bcecb471063210f2,SHREE GURUNANAK TRANSPORT-460124,Match,,MATCH,93.9,SHRI GURU NANAK TRANSPORT,Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIMPJ2-27-10338,2465436,45b3daf0c7fd9207,NEW JAIN TRANSPORT COMPANY-22273,Match,,MATCH,94.7,nyU jain drasipaurT kampanI,Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIMPJ2-27-10339,2465441,ba65565a433ede63,SHRI MAHAVEER ROAD LINES-5341,Match,,MATCH,100.0,SHRI MAHAVEER ROAD LINES,Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIMPJ2-27-10346,2465574,922db33aba26d2a6,Nitin Road Lines -43978,Match,,MATCH,100.0,Nitin Road Lines,Matched
+2026-10-09,reviewed_2026-10-09_batch1.xlsx,UIRJJ3-27-12684,2457872,02d4f4c877c4f53c,Globe express transport corporation,Match,,MATCH,97.4,GIOBघ xpress Transport Corporation,Matched
