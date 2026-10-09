@@ -18,10 +18,48 @@ from typing import Any
 from ..config import Settings
 from ..schemas import Extraction, OCRLine
 from .base import OCREngine
-from .claude_engine import _SYSTEM_PROMPT, _USER_PROMPT
+from .claude_engine import _SYSTEM_PROMPT
 from .preprocess import load_image
 
 log = logging.getLogger(__name__)
+
+# Same schema as the Claude engine but with a short line list: a 7B model on a T4
+# generates ~15 tokens/s, so every extra line costs a second per image.
+_USER_PROMPT = """Read this Lorry Receipt photo and return a JSON object with exactly these keys:
+{
+  "transporter_name_as_printed": string|null,   // the transport company name exactly as printed, in its original script
+  "transporter_name_latin": string|null,        // the same name in English letters (transliterate if needed)
+  "script": "latin"|"devanagari"|"gujarati"|"telugu"|"kannada"|"tamil"|"other"|null,
+  "is_handwritten": boolean,                    // true if the transporter name itself is handwritten
+  "lr_number": string|null,                     // LR / bilty / GC / waybill number if visible
+  "gstin": string|null,                         // the TRANSPORTER's GST number if printed on its letterhead
+  "phone": string|null,                         // one phone number printed on the transporter letterhead
+  "consignor": string|null,
+  "consignee": string|null,
+  "other_company_names": [string],              // other business names visible (max 3)
+  "text_lines": [string],                       // the letterhead lines only, top to bottom (max 5)
+  "confidence": number,                         // 0..1 that transporter_name_as_printed is the issuing transporter
+  "evidence": string                            // max 12 words: why you chose it
+}
+Keep every string short. No markdown, JSON only.%s"""
+
+_FIELD = {k: re.compile(r'"%s"\s*:\s*(null|"((?:[^"\\]|\\.)*)")' % k) for k in
+          ("transporter_name_as_printed", "transporter_name_latin", "script", "lr_number", "gstin", "phone",
+           "consignor", "consignee", "evidence")}
+
+
+def _salvage(text: str) -> dict[str, Any] | None:
+    """Pull the scalar fields out of a truncated / malformed JSON answer."""
+    data: dict[str, Any] = {}
+    for key, rx in _FIELD.items():
+        m = rx.search(text)
+        if m:
+            data[key] = None if m.group(1) == "null" else bytes(m.group(2), "utf-8").decode("unicode_escape", "ignore")
+    if not data.get("transporter_name_as_printed") and not data.get("transporter_name_latin"):
+        return None
+    data["confidence"] = 0.6
+    data["truncated"] = True
+    return data
 
 
 class QwenVLEngine(OCREngine):
@@ -97,13 +135,21 @@ class QwenVLEngine(OCREngine):
         try:
             data = self._parse_json(raw)
         except Exception:  # noqa: BLE001
-            return Extraction(engine=self.name, image_path=str(image_path),
-                              error=f"model did not return JSON: {raw[:200]!r}")
+            data = _salvage(raw)
+            if data is None:
+                return Extraction(engine=self.name, image_path=str(image_path),
+                                  error=f"model did not return JSON: {raw[:200]!r}")
+            log.warning("qwen_vl: answer truncated, salvaged name %r", data.get("transporter_name_as_printed"))
 
         lines = [OCRLine(text=str(t), confidence=0.9) for t in (data.get("text_lines") or []) if t]
         for extra in (data.get("other_company_names") or []):
             if extra:
                 lines.append(OCRLine(text=str(extra), confidence=0.5))
+        # the transporter's own GST / phone go in as lines so the learning loop can
+        # fingerprint them exactly like it does for OCR engines
+        for key, label in (("gstin", "GSTIN"), ("phone", "Mob")):
+            if data.get(key):
+                lines.append(OCRLine(text=f"{label} {data[key]}", confidence=0.8))
         name = data.get("transporter_name_as_printed") or None
         candidates = []
         if name:
@@ -120,5 +166,5 @@ class QwenVLEngine(OCREngine):
             image_w=int(pil.width), image_h=int(pil.height),
             meta={"model": self.model_name, "is_handwritten": bool(data.get("is_handwritten", False)),
                   "consignor": data.get("consignor"), "consignee": data.get("consignee"),
-                  "evidence": data.get("evidence")},
+                  "evidence": data.get("evidence"), "truncated": bool(data.get("truncated", False))},
         )

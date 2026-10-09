@@ -144,6 +144,8 @@ class VerificationPipeline:
         if use_cache and cpath.exists():
             try:
                 ext = Extraction.from_dict(json.loads(cpath.read_text(encoding="utf-8")))
+                if ext.error:                       # a failed read is not worth caching
+                    ext = None
             except Exception:  # noqa: BLE001  (corrupt cache -> recompute)
                 ext = None
         if ext is None:

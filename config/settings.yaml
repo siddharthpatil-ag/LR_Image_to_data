@@ -89,7 +89,7 @@ ocr:
   qwen_vl:                             # local vision-language model, open weights
     model: Qwen/Qwen2.5-VL-7B-Instruct
     load_in_4bit: true                 # fits a 16 GB T4
-    max_new_tokens: 400
+    max_new_tokens: 700
     max_image_side_px: 1280
     max_pixels: 1003520                # 1280*28*28 vision tokens budget
   claude:
