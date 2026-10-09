@@ -251,6 +251,24 @@ The memory and labels are plain files under `data/knowledge` and `data/feedback`
 meant to be committed: they *are* the trained part of the model. (The reviewed `.xlsx`
 workbooks themselves are not committed; they stay in the feedback folder / Drive.)
 
+## Engine choice (decision 2026-10-10)
+
+EasyOCR stays the production engine. A comparison of alternatives was started on Colab
+(branch `engine-comparison`: Surya, PaddleOCR and a local Qwen2.5-VL engine, a labelled
+172-row evaluation set in `experiments/engine_comparison/`, and a scoring script) and was
+stopped on cost/time grounds before the other engines produced full results. What was
+measured, with the transporter memory switched off:
+
+| engine | name read correctly | verdict acceptable | false MATCH | status |
+|--------|--------------------|--------------------|-------------|--------|
+| EasyOCR (GPU) | 51% (88 of 172 rows with a known name) | 90% | 0 | complete |
+| Surya 0.14 | - | - | - | library API changed twice between releases; fixed, not re-run |
+| PaddleOCR 3.x | - | - | - | needs PP-OCRv3 Indic packs and oneDNN off; fixed, not re-run |
+| Qwen2.5-VL 7B (4-bit, T4) | - | - | - | reads letterheads well but 20-30 s per image; stopped |
+
+With the memory on, the same EasyOCR pipeline reached 0 false MATCH on the 32-row labelled
+sample (see above). The branch is kept as the starting point if the question comes back.
+
 ## Roadmap for real training
 
 Once a few thousand reviewed rows exist, the `Correct Transporter Name` labels together

@@ -38,6 +38,16 @@
 3. review -> save into `feedback/`
 4. task "LR: 2. learn from reviewed workbooks" (or Colab cell 5)
 
+## Engine comparison (2026-10-10) - stopped, EasyOCR stays
+- Branch `engine-comparison` on GitHub holds Surya / PaddleOCR / Qwen2.5-VL engines, the
+  172-row labelled eval set and `experiments/engine_comparison/run_comparison.py`.
+- EasyOCR baseline on that set (memory off): name read 51%, verdict acceptable 90%, 0 false MATCH.
+- Surya: only `surya-ocr==0.14.*` has the classic OCR API (0.15+ is a VLM via llama.cpp).
+  Paddle 3.x: lang codes hi/te/ka/ta need `ocr_version="PP-OCRv3"` and `enable_mkldnn=False`.
+  Qwen 7B 4-bit on a T4: 20-30 s/image; prompt shortened + truncated-JSON salvage added.
+- Drive: `LR_verify/experiments/<stamp>/` has the partial result CSVs; `LR_verify/images`
+  holds the 171 eval images; notebooks `Engine_comparison_colab*.ipynb` in `LR_verify/`.
+
 ## Open items
 - Push to GitHub: `gh auth login` must be done by the user, then
   `gh repo create <owner>/LR_Image_to_data --private --source . --push`.
