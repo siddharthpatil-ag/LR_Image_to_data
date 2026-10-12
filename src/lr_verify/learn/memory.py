@@ -107,12 +107,77 @@ def memory_key(system_name: str) -> str:
     return normalize_name(clean_system_name(system_name))
 
 
+MEMORY_VERSION = 2
+_LEGACY_B2B = re.compile(r"^(b2[bc] )|( b2[bc]\b.*$)")
+_LEGACY_ROUTE = re.compile(r" r[ou]+te( no)?$")
+
+
+def _legacy_rekey(key: str) -> str:
+    """Version-1 key (already normalised) -> version-2 key, for keys that have no
+    original system name stored next to them (negatives, reviewed images).
+    v2 dropped 'B2B' + the branch after it and 'Route N' from system names."""
+    k = key
+    had_b2b = bool(_LEGACY_B2B.search(k))
+    k = _LEGACY_B2B.sub("", k).strip()
+    k = _LEGACY_ROUTE.sub("", k).strip()
+    if had_b2b:
+        from ..match.normalize import _drop_trailing_qualifier
+        k = _drop_trailing_qualifier(k)
+    return k or key
+
+
 class TransporterMemory:
     def __init__(self, path: Path):
         self.path = Path(path)
-        self.data: dict[str, Any] = {"version": 1, "transporters": {}, "negatives": {}, "reviewed_images": {}}
+        self.data: dict[str, Any] = {"version": MEMORY_VERSION, "transporters": {}, "negatives": {},
+                                     "reviewed_images": {}}
         if self.path.exists():
             self.data = json.loads(self.path.read_text(encoding="utf-8"))
+            if int(self.data.get("version", 1)) < MEMORY_VERSION:
+                self._migrate_keys()
+
+    def _migrate_keys(self) -> None:
+        """Re-key the memory after a change to clean_system_name, merging entries that
+        now share a key ('B2B-Hindustan Roadlines Route 3' and '... Route No 1' are one
+        transporter). Runs in memory on load; written to disk by the next save()."""
+        mapping: dict[str, str] = {}
+        merged: dict[str, dict[str, Any]] = {}
+        for key, e in self.data.get("transporters", {}).items():
+            source = (e.get("system_names") or [None])[0] or e.get("display_name") or key
+            new = memory_key(source) or key
+            mapping[key] = new
+            if new not in merged:
+                e["display_name"] = clean_system_name(source) or e.get("display_name")
+                merged[new] = e
+                continue
+            t = merged[new]
+            for name in e.get("system_names", []):
+                if name not in t["system_names"]:
+                    t["system_names"].append(name)
+            for alias in e.get("aliases", []):
+                if alias not in t["aliases"]:
+                    t["aliases"].append(alias)
+            for kind in ("gstins", "phones", "tokens"):
+                for value, n in e.get(kind, {}).items():
+                    t[kind][value] = t[kind].get(value, 0) + n
+            t["confirmed"] = t.get("confirmed", 0) + e.get("confirmed", 0)
+            t["last_confirmed"] = max(filter(None, [t.get("last_confirmed"), e.get("last_confirmed")]),
+                                      default=None)
+        self.data["transporters"] = merged
+
+        def rekey(k: str) -> str:
+            return mapping.get(k) or _legacy_rekey(k)
+
+        negatives: dict[str, dict[str, int]] = {}
+        for key, names in self.data.get("negatives", {}).items():
+            tgt = negatives.setdefault(rekey(key), {})
+            for name, n in names.items():
+                tgt[name] = tgt.get(name, 0) + n
+        self.data["negatives"] = negatives
+        for rec in self.data.get("reviewed_images", {}).values():
+            if rec.get("transporter"):
+                rec["transporter"] = rekey(rec["transporter"])
+        self.data["version"] = MEMORY_VERSION
 
     # ---- persistence ------------------------------------------------------
     def save(self) -> None:

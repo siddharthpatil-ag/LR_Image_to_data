@@ -121,18 +121,54 @@ HONORIFICS = {"shree", "shri", "sri", "sree", "shre", "new", "jai", "jay", "maa"
 # ' -43978', ' JBL-101756', ' (14625)'
 _CODE_SUFFIX = re.compile(r"[\s\-_/#:]*\(?\b[A-Za-z]{0,4}[\-\s]?\d{2,}\)?\s*$")
 _PREFIX = re.compile(r"^\s*(b2b|b2c|ms|m/s|m\.s\.|messrs)[\s\-:._]+", re.I)
+_B2B_PREFIX = re.compile(r"^\s*b2[bc](?![A-Za-z0-9])", re.I)
+# 'SAHAJ TRANSPORT B2B', 'Maa rewa Transport co.B2B', 'Sainath Transport B2B loha mandi':
+# the B2B marker and anything after it (a branch / market name) is not on the letterhead
+_B2B_MARK = re.compile(r"(?<![A-Za-z0-9])b2[bc](?![A-Za-z0-9])", re.I)
+# 'Hindustan Roadlines Route 3', 'Route No 1', 'Route-6': one transporter split into routes
+_ROUTE = re.compile(r"[\s\-_/(]*\broute\s*(?:no\.?|number|#)?\s*[-:.]?\s*\d+\)?", re.I)
+
+
+def _drop_trailing_qualifier(s: str) -> str:
+    """'Ganesh Transport Loha Mandi' -> 'Ganesh Transport'.
+
+    On the B2B list the ops team appends the market / branch after the company name.
+    Everything after the last business word ('transport', 'road lines', 'carrier' ...) is
+    dropped, provided an identity word stays in front of it ('TARANA GOLDEN' has no
+    business word and stays as it is)."""
+    toks = s.split()
+    last = -1
+    for i, tok in enumerate(toks):
+        norm = normalize_name(tok).split()
+        if norm and all(is_generic_token(t) for t in norm):
+            last = i
+    if last < 0 or last == len(toks) - 1:
+        return s
+    head = " ".join(toks[: last + 1])
+    identity = [t for t in normalize_name(head).split()
+                if not is_generic_token(t) and t not in _FOLDED_HONORIFICS]
+    return head if identity else s
 
 
 def clean_system_name(name: str | None) -> str:
-    """Strip the bits the ops team appends to transporter names in the system."""
+    """Strip the bits the ops team appends to transporter names in the system:
+    'B2B-' prefix, ' B2B' marker and the branch after it, 'Route 3', trailing codes."""
     if not name or not isinstance(name, str):
         return ""
     s = unicodedata.normalize("NFKC", name).strip()
+    b2b = bool(_B2B_PREFIX.match(s))
     s = _PREFIX.sub("", s)
+    mark = _B2B_MARK.search(s)
+    if mark and mark.start() > 0:
+        b2b = True
+        s = s[: mark.start()]
+    s = re.sub(r"\s+", " ", _ROUTE.sub(" ", s)).strip()
     prev = None
     while prev != s:               # repeatedly strip trailing codes like '-43978'
         prev = s
         s = _CODE_SUFFIX.sub("", s).strip(" -_/.,:")
+    if b2b:
+        s = _drop_trailing_qualifier(s)
     return s.strip()
 
 

@@ -65,7 +65,7 @@ REPORT_COLUMNS = [
     "dispatch_on", "lr_update_date", "transport_name", "lr_number", "mode",
     "delivery_status", "lr_transporter_name", "lr_transporter_name_latin",
     "match_score", "verdict", "remarks", "learned_reason", "best_ocr_line", "best_ocr_line_score",
-    "lr_image_link", "engine", "lr_number_on_image", "candidates", "ocr_confidence",
+    "second_opinion", "lr_image_link", "engine", "lr_number_on_image", "candidates", "ocr_confidence",
     "image_path", "ocr_error", "download_error",
 ]
 
@@ -92,7 +92,7 @@ EXCEL_HEADERS = {
     "lr_number": "LR Number (System)", "mode": "Mode", "delivery_status": "Delivery Status",
     "lr_transporter_name": "Transporter on LR Image", "lr_transporter_name_latin": "Transporter on LR (English)",
     "match_score": "Match Score", "verdict": "Verdict", "remarks": "Remarks",
-    "learned_reason": "Learned From Reviews",
+    "learned_reason": "Learned From Reviews", "second_opinion": "Second Reader (Qwen)",
     "best_ocr_line": "Evidence (text found on LR)", "best_ocr_line_score": "Evidence Score",
     "lr_image_link": "LR Image Link", "engine": "Engine", "lr_number_on_image": "LR Number on Image",
     "candidates": "Other Names Seen", "ocr_confidence": "OCR Confidence", "image_path": "Local Image",
@@ -122,6 +122,32 @@ class VerificationPipeline:
         self.keep_images = bool(settings.get("storage.keep_images", False))
         self.split_by = settings.get("output.split_by") or None       # e.g. "fc" or "state"
         self._engines: dict[str, Any] = {}
+        self.second_engine = self._second_pass_engine(settings)
+        sp = settings.get("ocr.second_pass") or {}
+        self.second_apply_to = {v.upper() for v in sp.get("apply_to", ["REVIEW", "MISMATCH", "NO_TEXT"])}
+        self.second_min_conf = float(sp.get("min_confidence_to_overrule", 0.85))
+        self.second_stats = {"images": 0, "changed": 0, "seconds": 0.0}
+        self._second_seen: set[str] = set()
+
+    @staticmethod
+    def _second_pass_engine(settings: Settings) -> str | None:
+        """Engine that re-reads the photos the first engine could not settle.
+        LR_SECOND_PASS=off|qwen_vl overrides ocr.second_pass.engine; with
+        only_with_gpu (default) it is skipped on a machine without CUDA."""
+        import os
+        sp = settings.get("ocr.second_pass") or {}
+        name = (os.getenv("LR_SECOND_PASS") or sp.get("engine") or "").strip().lower()
+        if name in {"", "off", "none", "false", "0"}:
+            return None
+        if sp.get("only_with_gpu", True):
+            try:
+                import torch
+                if not torch.cuda.is_available():
+                    log.info("second pass (%s) skipped: no GPU on this machine", name)
+                    return None
+            except ImportError:
+                return None
+        return name
 
     # ---- engines + cache ------------------------------------------------------
     def _engine(self, name: str):
@@ -140,6 +166,8 @@ class VerificationPipeline:
         if use_cache and cpath.exists():
             try:
                 ext = Extraction.from_dict(json.loads(cpath.read_text(encoding="utf-8")))
+                if ext.error and engine != "easyocr":   # e.g. a GPU hiccup: try again
+                    ext = None
             except Exception:  # noqa: BLE001  (corrupt cache -> recompute)
                 ext = None
         if ext is None:
@@ -171,7 +199,42 @@ class VerificationPipeline:
                 return ext, res
             return ext2, self._match(ext2, system_name, store)
         ext = self._ocr(self.engine_name, image_path, hints, use_cache)
-        return ext, self._match(ext, system_name, store)
+        res = self._match(ext, system_name, store)
+        if (self.second_engine and self.second_engine != self.engine_name
+                and res.verdict in self.second_apply_to and system_name):
+            ext2 = self._ocr(self.second_engine, image_path, hints, use_cache)
+            ext, res = self._combine(ext, res, ext2, system_name, store)
+        return ext, res
+
+    def _combine(self, ext: Extraction, res: MatchResult, ext2: Extraction, system_name: str,
+                 store: str | None) -> tuple[Extraction, MatchResult]:
+        """Second reader (Qwen) vs first reader (EasyOCR). Qwen is never told the
+        expected name, so its MATCH is independent evidence and wins. It can also turn
+        an unclear first read into a clear one; otherwise the first result stands."""
+        if ext2.image_path not in self._second_seen:      # several packages share one photo
+            self._second_seen.add(ext2.image_path)
+            self.second_stats["images"] += 1
+            self.second_stats["seconds"] += float(ext2.meta.get("seconds") or 0)
+        if ext2.error:
+            res.details["second_pass"] = f"{ext2.engine} failed: {ext2.error[:120]}"
+            return ext, res
+        res2 = self._match(ext2, system_name, store)
+        read = ext2.transporter_name_latin or ext2.transporter_name or "no name"
+        note = f"{ext2.engine} read '{read}' -> {res2.verdict} {res2.score:.0f}"
+        take_second = (
+            res2.verdict == "MATCH"
+            or (res.verdict == "NO_TEXT" and res2.verdict not in {"ERROR", "NO_TEXT"})
+            or (res.verdict == "MISMATCH" and res2.verdict == "REVIEW")
+            or (res.verdict == "REVIEW" and res2.verdict == "MISMATCH"
+                and bool(ext2.transporter_name) and (ext2.confidence or 0) >= self.second_min_conf)
+        )
+        if take_second:
+            if res2.verdict != res.verdict:
+                self.second_stats["changed"] += 1
+            res2.details["second_pass"] = f"{note} (used; first read {res.verdict} {res.score:.0f})"
+            return ext2, res2
+        res.details["second_pass"] = f"{note} (first read kept)"
+        return ext, res
 
     def _match(self, ext: Extraction, system_name: str, store_name: str | None = None) -> MatchResult:
         if ext.error:
@@ -275,6 +338,11 @@ class VerificationPipeline:
             if not self.keep_images and ext is not None and not ext.error:
                 _discard(Path(image_path))
 
+        if self.second_stats["images"]:
+            st = self.second_stats
+            log.info("second pass (%s): re-read %d images, changed %d verdicts, %.0f s model time (%.1f s/image)",
+                     self.second_engine, st["images"], st["changed"], st["seconds"],
+                     st["seconds"] / max(st["images"], 1))
         report = pd.DataFrame.from_records(records)
         report["remarks"] = report["verdict"].map(REMARKS).fillna("Need Human Review")
         report = report[[c for c in REPORT_COLUMNS if c in report.columns]]
@@ -295,6 +363,7 @@ class VerificationPipeline:
             "best_ocr_line": res.best_ocr_line,
             "best_ocr_line_score": res.best_ocr_line_score,
             "learned_reason": res.details.get("learned"),
+            "second_opinion": res.details.get("second_pass"),
             "candidates": json.dumps([c.get("text") for c in ext.candidates], ensure_ascii=False) if ext else None,
             "ocr_confidence": ext.confidence if ext else None,
             "ocr_error": ext.error if ext else None,
@@ -337,7 +406,7 @@ class VerificationPipeline:
         front = ["package_code", "order_code", "manifest_id", "fc", "state", "store_name", "dispatch_on",
                  "lr_update_date", "transport_name", "lr_number", "lr_transporter_name",
                  "lr_transporter_name_latin", "match_score", "remarks"]
-        back = ["learned_reason", "best_ocr_line", "lr_image_link", "mode", "delivery_status", "verdict",
+        back = ["learned_reason", "second_opinion", "best_ocr_line", "lr_image_link", "mode", "delivery_status", "verdict",
                 "candidates", "engine", "image_path"]
         sheet = sheet[[c for c in front + back if c in sheet.columns]].rename(columns=EXCEL_HEADERS)
         pos = list(sheet.columns).index("Remarks") + 1

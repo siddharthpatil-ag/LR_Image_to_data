@@ -80,6 +80,20 @@ ocr:
       TN: [en, ta]
       PB: [en, hi]
     min_confidence: 0.20
+  # --- second reader: re-reads only the photos EasyOCR could not settle -------------
+  second_pass:
+    engine: qwen_vl                    # qwen_vl | off   (env LR_SECOND_PASS overrides)
+    only_with_gpu: true                # skipped on the CPU laptop (minutes per image there)
+    apply_to: [REVIEW, MISMATCH, NO_TEXT]
+    # Qwen's MATCH always wins (it is never told the expected name). Its MISMATCH only
+    # overrules an EasyOCR REVIEW when Qwen is at least this sure of the name it read.
+    min_confidence_to_overrule: 0.85
+  qwen_vl:                             # local vision-language model, open weights
+    model: Qwen/Qwen2.5-VL-3B-Instruct # ~7.5 GB, cached in Drive (models/hf) after the first run
+    load_in_4bit: false                # fp16 fits a 16 GB T4; true only for the 7B model
+    max_new_tokens: 400
+    max_image_side_px: 1280
+    max_pixels: 1003520                # 1280*28*28 vision tokens budget
   claude:
     model: claude-sonnet-5             # claude-fable-5-1 for hardest images
     max_tokens: 1024

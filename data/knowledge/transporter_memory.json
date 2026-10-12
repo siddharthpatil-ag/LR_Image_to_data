@@ -28,12 +28,10 @@
   "guda matador transport": {
    "gerej": 1
   },
-  "hindustan roadlines rote": {
-   "snlogstik": 1
-  },
-  "hindustan roadlines rote no": {
+  "hindustan roadlines": {
    "delivered": 1,
-   "purvankal logistik solution": 1
+   "purvankal logistik solution": 1,
+   "snlogstik": 1
   },
   "karan transport": {
    "nam bejane vala ka": 1
@@ -63,7 +61,7 @@
   "luv kus transport": {
    "kamparan road vays": 1
   },
-  "mahadev guds karier rote": {
+  "mahadev guds karier": {
    "patel bij bandar": 1
   },
   "maruti": {
@@ -92,14 +90,14 @@
   "noganvadar transport": {
    "giebkeg": 1
   },
-  "parik transport b2b": {
+  "parik transport": {
    "karyaonad": 1
   },
   "patel roadvays": {
    "asdol": 1,
    "jla": 1
   },
-  "pun rote": {
+  "pun": {
    "gri": 3
   },
   "raja transport kompany": {
@@ -149,7 +147,7 @@
  },
  "reviewed_images": {
   "01c36e5c2bad307b": {
-   "transporter": "agraval transport b2b",
+   "transporter": "agraval transport",
    "verdict": "Match"
   },
   "02d4f4c877c4f53c": {
@@ -197,7 +195,7 @@
    "verdict": "Match"
   },
   "0e9a3619f1c773a2": {
-   "transporter": "mahadev guds karier rote",
+   "transporter": "mahadev guds karier",
    "verdict": "Not Match"
   },
   "0f12c0b5e8e81864": {
@@ -209,7 +207,7 @@
    "verdict": "Not Match"
   },
   "12250fafd127b5d8": {
-   "transporter": "sivani logistiks b2b",
+   "transporter": "sivani logistiks",
    "verdict": "Match"
   },
   "1718f6d01424eeaa": {
@@ -252,7 +250,7 @@
    "verdict": "No name on LR"
   },
   "2b4e0bd6ecead203": {
-   "transporter": "sri devnarayan road lines b2b",
+   "transporter": "sri devnarayan road lines",
    "verdict": "Match"
   },
   "2fd69f4654fbcf25": {
@@ -324,7 +322,7 @@
    "verdict": "Match"
   },
   "4c072fc76e063611": {
-   "transporter": "hindustan roadlines rote",
+   "transporter": "hindustan roadlines",
    "verdict": "Not Match"
   },
   "4cd6ac909e66867d": {
@@ -368,7 +366,7 @@
    "verdict": "Match"
   },
   "5494b2ae61eeaae2": {
-   "transporter": "ma bijasan transport ko b2b",
+   "transporter": "ma bijasan transport ko",
    "verdict": "Match"
   },
   "55b0171a47d80c3f": {
@@ -420,7 +418,7 @@
    "verdict": "Not Match"
   },
   "63bb69153f4fc87d": {
-   "transporter": "jay mata di transport b2b",
+   "transporter": "jay mata di transport",
    "verdict": "Match"
   },
   "64fc15387beb2179": {
@@ -448,7 +446,7 @@
    "verdict": "Match"
   },
   "6ce8521aff485e8d": {
-   "transporter": "pun rote",
+   "transporter": "pun",
    "verdict": "Not Match"
   },
   "6d3b81d33b1a5db0": {
@@ -484,7 +482,7 @@
    "verdict": "Not Match"
   },
   "725978282a85c9a6": {
-   "transporter": "parik transport b2b",
+   "transporter": "parik transport",
    "verdict": "Not Match"
   },
   "72de8ab078ea5bee": {
@@ -516,7 +514,7 @@
    "verdict": "Match"
   },
   "7c5a49f4c096b7b2": {
-   "transporter": "himansu roadlines b2b",
+   "transporter": "himansu roadlines",
    "verdict": "Match"
   },
   "7d15ff3748a35525": {
@@ -528,7 +526,7 @@
    "verdict": "Match"
   },
   "865fc3ab8d5804ab": {
-   "transporter": "mata sri transport b2b",
+   "transporter": "mata sri transport",
    "verdict": "Match"
   },
   "86b5790745857d05": {
@@ -552,7 +550,7 @@
    "verdict": "Match"
   },
   "8e50c9cc2c81d5d9": {
-   "transporter": "hindustan roadlines rote no",
+   "transporter": "hindustan roadlines",
    "verdict": "Not Match"
   },
   "8ed49708fef89a4f": {
@@ -787,7 +785,7 @@
    "verdict": "Not Match"
   },
   "ef47de4f2a29ed4b": {
-   "transporter": "tarana golden b2b",
+   "transporter": "tarana golden",
    "verdict": "Match"
   },
   "f0022b87deb4af8a": {
@@ -815,11 +813,11 @@
    "verdict": "Not Match"
   },
   "f5b2d624ccc588c5": {
-   "transporter": "hindustan roadlines rote no",
+   "transporter": "hindustan roadlines",
    "verdict": "Not Match"
   },
   "f8b667044a0a3809": {
-   "transporter": "sri krisna road lines b2b loha mandi",
+   "transporter": "sri krisna road lines",
    "verdict": "Match"
   },
   "fbd1e7310b1c601f": {
@@ -827,17 +825,17 @@
    "verdict": "Match"
   },
   "fc59baf472db21dc": {
-   "transporter": "sahaj transport b2b",
+   "transporter": "sahaj transport",
    "verdict": "Match"
   }
  },
  "transporters": {
-  "agraval transport b2b": {
+  "agraval transport": {
    "aliases": [
     "ROADLINES ANDORE)"
    ],
    "confirmed": 1,
-   "display_name": "Agrawal TRANSPORT B2B",
+   "display_name": "Agrawal TRANSPORT",
    "gstins": {},
    "last_confirmed": "2026-10-09",
    "phones": {},
@@ -1093,12 +1091,12 @@
     "kspres": 3
    }
   },
-  "himansu roadlines b2b": {
+  "himansu roadlines": {
    "aliases": [
     "Himanshu Roadlines"
    ],
    "confirmed": 1,
-   "display_name": "HIMANSHU ROADLINES B2B",
+   "display_name": "HIMANSHU ROADLINES",
    "gstins": {
     "23ALPPP5426M1ZL": 1
    },
@@ -1148,12 +1146,12 @@
     "roadvays": 1
    }
   },
-  "jay mata di transport b2b": {
+  "jay mata di transport": {
    "aliases": [
     "JAI MATADI"
    ],
    "confirmed": 1,
-   "display_name": "Jay mata di transport B2B",
+   "display_name": "Jay mata di transport",
    "gstins": {},
    "last_confirmed": "2026-10-09",
    "phones": {},
@@ -1289,12 +1287,12 @@
     "servike": 1
    }
   },
-  "ma bijasan transport ko b2b": {
+  "ma bijasan transport ko": {
    "aliases": [
     "bijAsan"
    ],
    "confirmed": 1,
-   "display_name": "Maa Bijasan Transport Co B2B",
+   "display_name": "Maa Bijasan Transport Co",
    "gstins": {},
    "last_confirmed": "2026-10-09",
    "phones": {
@@ -1364,12 +1362,12 @@
     "taks": 1
    }
   },
-  "mata sri transport b2b": {
+  "mata sri transport": {
    "aliases": [
     "Delivery Issv"
    ],
    "confirmed": 1,
-   "display_name": "MATA SHREE TRANSPORT B2B",
+   "display_name": "MATA SHREE TRANSPORT",
    "gstins": {},
    "last_confirmed": "2026-10-09",
    "phones": {},
@@ -1577,12 +1575,12 @@
     "sadasiva": 2
    }
   },
-  "sahaj transport b2b": {
+  "sahaj transport": {
    "aliases": [
     "seUlaNA"
    ],
    "confirmed": 1,
-   "display_name": "SAHAJ TRANSPORT B2B",
+   "display_name": "SAHAJ TRANSPORT",
    "gstins": {},
    "last_confirmed": "2026-10-09",
    "phones": {
@@ -1692,12 +1690,12 @@
     "line": 1
    }
   },
-  "sivani logistiks b2b": {
+  "sivani logistiks": {
    "aliases": [
     "SHIVANI"
    ],
    "confirmed": 1,
-   "display_name": "Shivani Logistics B2B",
+   "display_name": "Shivani Logistics",
    "gstins": {},
    "last_confirmed": "2026-10-09",
    "phones": {
@@ -1711,12 +1709,12 @@
     "sivani": 1
    }
   },
-  "sri devnarayan road lines b2b": {
+  "sri devnarayan road lines": {
    "aliases": [
     "SHREE DEVNARAYGN ROAD LINES"
    ],
    "confirmed": 1,
-   "display_name": "SHREE DEVNARAYAN ROAD LINES B2B",
+   "display_name": "SHREE DEVNARAYAN ROAD LINES",
    "gstins": {},
    "last_confirmed": "2026-10-09",
    "phones": {
@@ -1754,12 +1752,12 @@
     "nanak": 2
    }
   },
-  "sri krisna road lines b2b loha mandi": {
+  "sri krisna road lines": {
    "aliases": [
     "kriShN pAlan roD lAIns"
    ],
    "confirmed": 2,
-   "display_name": "Shree Krishna Road Lines B2B loha mandi",
+   "display_name": "Shree Krishna Road Lines",
    "gstins": {},
    "last_confirmed": "2026-10-09",
    "phones": {
@@ -1883,12 +1881,12 @@
     "vfvs": 2
    }
   },
-  "tarana golden b2b": {
+  "tarana golden": {
    "aliases": [
     "tarAnA golDan TrAnsaporT qampanI"
    ],
    "confirmed": 1,
-   "display_name": "TARANA GOLDEN B2B",
+   "display_name": "TARANA GOLDEN",
    "gstins": {},
    "last_confirmed": "2026-10-09",
    "phones": {
@@ -1949,5 +1947,5 @@
    }
   }
  },
- "version": 1
+ "version": 2
 }
