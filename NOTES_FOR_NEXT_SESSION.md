@@ -1,3 +1,19 @@
+# Update 2026-10-12 - Qwen second reader + B2B name fix (branch `qwen-second-pass`)
+- `clean_system_name` drops `Route N`, the `B2B` marker and the branch after it; memory keys
+  migrate to version 2 on load and are saved once. 62 unit tests pass; replaying the 169
+  labels from cache gives the same result (73 of 89 matches found, 0 false MATCH).
+- In the 2026-10-11 Drive report, B2B rows like `B2B-Hindustan Roadlines Route 3` /
+  `B2B-Mahadev Goods Carrier Route 7` were REVIEW while EasyOCR read the right name; they
+  now score MATCH.
+- `ocr.second_pass` = Qwen2.5-VL-3B (fp16) re-reads REVIEW / MISMATCH / NO_TEXT photos on
+  the Colab GPU, without the expected name in the prompt. Weights are in Drive
+  `LR_verify/models/Qwen2.5-VL-3B-Instruct` (downloaded 2026-10-12, 61 s, 7.1 GB).
+  Tested on Colab T4 on 25 rows: model load 32 s, 7.4 s per photo.
+- Merge to `main` was NOT done: the push to main was blocked by the permission check and
+  needs the user's go-ahead. After the merge, the Drive copy of the notebook has to be
+  replaced with `notebooks/LR_verify_colab.ipynb` (adds USE_QWEN + the model cell), then the
+  428-row CSV `job_D-joS5uT0OdaXZq7vlI-_7Nku9qU.csv` in Drive raw/incoming still needs its run.
+
 # Session notes (2026-10-09, late) - state of the project at hand-off
 
 ## Where things stand

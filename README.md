@@ -27,6 +27,7 @@ LR_Image_to_data/
 │   ├── ingest/downloader.py      parallel image download, retries, de-dup by image path
 │   ├── vision/                   OCR engines behind one interface
 │   │   ├── easyocr_engine.py     local, free, CPU: English + one Indic script per state
+│   │   ├── qwen_vl_engine.py     Qwen2.5-VL-3B second reader, open weights, Colab GPU
 │   │   ├── claude_engine.py      Claude vision, structured JSON (needs ANTHROPIC_API_KEY)
 │   │   └── preprocess.py         resize, CLAHE contrast, rotation helpers
 │   ├── extract/transporter.py    letterhead heuristics (size, position, keywords, "For <name>")
@@ -74,7 +75,8 @@ The only input is a CSV exported from the BigQuery console:
 
 1. paste `sql/lr_transporter_merged_console.sql` into the console (change `INTERVAL 1 DAY` for more days) and run it;
 2. **Save results -> CSV (local file)**;
-3. drop the file into `dataaw\incoming\`.
+3. drop the file into `data
+aw\incoming\`.
 
 (`sql/lr_transporter_merged.sql` is the same query in parameterised form, kept for a future
 service-account setup; `.env` is only needed if that day ever comes.)
@@ -83,10 +85,12 @@ service-account setup; `.env` is only needed if that day ever comes.)
 
 ```powershell
 $env:PYTHONUTF8 = "1"
-# daily: verify a stratified sample of the newest CSV in dataaw\incoming (150 rows, cap 500)
+# daily: verify a stratified sample of the newest CSV in data
+aw\incoming (150 rows, cap 500)
 powershell -ExecutionPolicy Bypass -File scripts/run_pipeline.ps1
 powershell -ExecutionPolicy Bypass -File scripts/run_pipeline.ps1 -Sample 0        # every row
-lr-verify run --input dataaw\sample_batch_2026-10-09.csv                          # a specific file
+lr-verify run --input data
+aw\sample_batch_2026-10-09.csv                          # a specific file
 
 # after the team has filled "Human Verdict" and saved the workbook into dataeedback
 powershell -ExecutionPolicy Bypass -File scripts\learn_from_reviews.ps1
@@ -157,11 +161,42 @@ workbook into Drive. Honest expectations:
 
 Open it with *File -> Open notebook -> GitHub* in Colab, pointing at this repository.
 
+### Second reader: Qwen2.5-VL on the Colab GPU
+
+EasyOCR reads every photo. The photos it cannot settle (`REVIEW`, `MISMATCH`, `NO_TEXT`)
+are read a second time by **Qwen2.5-VL-3B-Instruct**, an open-weights vision-language model
+running on the Colab T4, so no data leaves the Google account (`ocr.second_pass` in
+`config/settings.yaml`, switch `USE_QWEN` in the notebook).
+
+* Qwen is **not told which transporter the system expects**; it reports what is printed.
+  A `MATCH` from Qwen is therefore independent evidence and wins. Qwen's `MISMATCH` only
+  overrules an EasyOCR `REVIEW` when Qwen is at least 85% sure of the name it read; an
+  EasyOCR `MISMATCH` that Qwen finds partly similar goes up to `REVIEW`. In every other
+  case EasyOCR's verdict stays.
+* Qwen's reading is in the report column **Second Reader (Qwen)**, e.g.
+  `qwen_vl read 'MEENA ENTERPRISES' -> MATCH 100 (used; first read REVIEW 66)`.
+* The model is downloaded **once** into `MyDrive/LR_verify/models/Qwen2.5-VL-3B-Instruct`
+  (plain files: Drive cannot hold the symlinks of the Hugging Face cache) and later
+  sessions load it from there (`LR_QWEN_MODEL`). The Python packages are reinstalled in
+  every Colab session because Colab starts from a clean machine each time.
+* On the laptop the second pass is skipped (`only_with_gpu: true`): without a GPU the
+  model needs minutes per image.
+
+Measured on Colab (T4), 2026-10-12:
+
+| step | time |
+|------|------|
+| `pip install` of the Qwen packages (every session) | ~20 s |
+| first download of the 3B model into Drive (once) | 61 s, 7.1 GB |
+| loading the model from Drive onto the GPU (every session) | 32 s |
+| Qwen read per unclear photo | ~7.4 s |
+
 ## Engines
 
 | engine    | cost | strengths | limits |
 |-----------|------|-----------|--------|
 | `easyocr` | free, CPU (~5–15 s/image) | printed English, Hindi/Marathi, Telugu, Kannada, Tamil letterheads | no Gujarati model, weak on handwriting and heavily skewed photos |
+| `qwen_vl` | free, Colab GPU (~7 s/image) | second reader for unclear photos; reads Gujarati, Hindi letterheads and layout | needs a GPU; 7.5 GB of weights |
 | `claude`  | API call per image | all scripts, handwriting, clutter | **not used**: no external API is allowed on this data; kept behind a flag only |
 | `cascade` | — | `easyocr` first, Claude for the rest | not used, same reason |
 
@@ -172,7 +207,13 @@ forces a re-read.
 ## How the matching works
 
 1. **Clean the system name** – drop prefixes like `B2B-` and trailing codes
-   (`Nitin Road Lines -43978` → `Nitin Road Lines`).
+   (`Nitin Road Lines -43978` → `Nitin Road Lines`), the `Route 3` / `Route No 1` suffix,
+   and the `B2B` marker with the branch written after it
+   (`B2B-Hindustan Roadlines Route 3` → `Hindustan Roadlines`,
+   `Shree Krishna Road Lines B2B loha mandi` → `Shree Krishna Road Lines`,
+   `Ganesh Transport Loha Mandi B2B` → `Ganesh Transport`). Before this, such rows went to
+   human review even when the photo clearly read the right name. Learned memory keys are
+   migrated automatically (memory file `version: 2`).
 2. **Normalise both sides** – transliterate Devanagari / Gujarati / Telugu / Kannada to
    Latin, fold spellings phonetically (`Shubham`=`Subham`, `Mahaveer`=`Mahavir`,
    `w`=`v`), drop digits and punctuation.
@@ -268,6 +309,11 @@ measured, with the transporter memory switched off:
 
 With the memory on, the same EasyOCR pipeline reached 0 false MATCH on the 32-row labelled
 sample (see above). The branch is kept as the starting point if the question comes back.
+
+**Update 2026-10-12:** Qwen2.5-VL comes back, but only as the *second* reader of the photos
+EasyOCR cannot settle, using the 3B model in fp16 (about 7 s per photo on the T4 instead of
+20-30 s for the 7B model in 4-bit), and without the expected name in the prompt. EasyOCR
+stays the first reader for every photo.
 
 ## Roadmap for real training
 
