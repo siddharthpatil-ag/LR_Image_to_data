@@ -191,6 +191,23 @@ Measured on Colab (T4), 2026-10-12:
 | loading the model from Drive onto the GPU (every session) | 32 s |
 | Qwen read per unclear photo | ~7.4 s |
 
+First production run with both readers (2026-10-12, 428 rows, `job_D-joS5uT0OdaXZq7vlI-_7Nku9qU.csv`):
+
+| result | rows |
+|--------|------|
+| Matched | 321 (75%) |
+| Need Human Review | 38 + 2 not an LR |
+| Not Matched | 67 |
+| B2B rows matched | 126 of 176 |
+
+Qwen re-read 115 unclear photos. It turned 10 of them into a match (8 from review, 2 from
+not matched), moved 20 from review to not matched and 1 from not matched to review, and
+left 61 as EasyOCR read them. Three of the review-to-not-matched moves were wrong: Qwen had
+named the consignor (AgroStar / ULink Agritech) as the transporter; such a reading can no
+longer overrule a review. On 23 photos Qwen answered only `!!!!` (a known fp16 overflow of
+Qwen2.5-VL on the T4); those keep the EasyOCR verdict. Fixing that (e.g. bfloat16 / float32
+for the vision tower, or a smaller retry image) is the next step for the second reader.
+
 ## Engines
 
 | engine    | cost | strengths | limits |

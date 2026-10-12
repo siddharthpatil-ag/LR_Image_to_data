@@ -118,3 +118,12 @@ def test_second_pass_is_off_without_gpu_or_when_disabled(tmp_path, monkeypatch):
     monkeypatch.setenv("LR_SECOND_PASS", "off")
     raw = {"ocr": {"second_pass": {"engine": "qwen_vl"}}}
     assert VerificationPipeline._second_pass_engine(Settings(raw=raw, root=tmp_path)) is None
+
+
+def test_second_reader_naming_the_consignor_does_not_overrule_review(tmp_path):
+    p = _pipeline(tmp_path)
+    for read in ("AgroStar", "Ulink Agritech Pvt Ltd"):
+        first = MatchResult("KP Roadline", "KP", 70.0, "REVIEW")
+        ext, res = p._combine(_ext("easyocr", "KP"), first, _ext("qwen_vl", read, conf=0.95),
+                              "KP Roadline B2B", None)
+        assert res.verdict == "REVIEW" and ext.engine == "easyocr"

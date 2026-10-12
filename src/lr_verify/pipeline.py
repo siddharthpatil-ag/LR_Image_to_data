@@ -226,7 +226,11 @@ class VerificationPipeline:
             or (res.verdict == "NO_TEXT" and res2.verdict not in {"ERROR", "NO_TEXT"})
             or (res.verdict == "MISMATCH" and res2.verdict == "REVIEW")
             or (res.verdict == "REVIEW" and res2.verdict == "MISMATCH"
-                and bool(ext2.transporter_name) and (ext2.confidence or 0) >= self.second_min_conf)
+                and bool(ext2.transporter_name) and (ext2.confidence or 0) >= self.second_min_conf
+                # Qwen sometimes names the consignor (AgroStar / ULink Agritech) as the
+                # transporter; that is not evidence against the system transporter
+                and not any(self.extractor.is_foreign_line(n) for n in
+                            (ext2.transporter_name, ext2.transporter_name_latin) if n))
         )
         if take_second:
             if res2.verdict != res.verdict:

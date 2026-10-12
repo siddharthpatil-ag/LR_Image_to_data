@@ -9,10 +9,11 @@
   the Colab GPU, without the expected name in the prompt. Weights are in Drive
   `LR_verify/models/Qwen2.5-VL-3B-Instruct` (downloaded 2026-10-12, 61 s, 7.1 GB).
   Tested on Colab T4 on 25 rows: model load 32 s, 7.4 s per photo.
-- Merge to `main` was NOT done: the push to main was blocked by the permission check and
-  needs the user's go-ahead. After the merge, the Drive copy of the notebook has to be
-  replaced with `notebooks/LR_verify_colab.ipynb` (adds USE_QWEN + the model cell), then the
-  428-row CSV `job_D-joS5uT0OdaXZq7vlI-_7Nku9qU.csv` in Drive raw/incoming still needs its run.
+- Merged to `main` with the user's approval; the user replaced the Drive notebook and ran the
+  428-row CSV successfully (report `output/lr_verification_20261012_074114.xlsx`): 321 MATCH,
+  38 REVIEW, 67 MISMATCH, 2 NOT_AN_LR. Qwen re-read 115 photos, changed 31 verdicts.
+- Open: 23 Qwen answers were all '!' (fp16 overflow on T4) -> try bf16/fp32 vision tower or a
+  smaller retry image. Fixed after the run: Qwen naming AgroStar/ULink can't overrule REVIEW.
 
 # Session notes (2026-10-09, late) - state of the project at hand-off
 
