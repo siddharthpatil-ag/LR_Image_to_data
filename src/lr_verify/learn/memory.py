@@ -135,6 +135,10 @@ class TransporterMemory:
             self.data = json.loads(self.path.read_text(encoding="utf-8"))
             if int(self.data.get("version", 1)) < MEMORY_VERSION:
                 self._migrate_keys()
+                try:                     # persist once, so backups / other readers see v2
+                    self.save()
+                except OSError as exc:   # read-only location: keep the migrated copy in memory
+                    log.warning("could not save migrated memory %s: %s", self.path, exc)
 
     def _migrate_keys(self) -> None:
         """Re-key the memory after a change to clean_system_name, merging entries that
