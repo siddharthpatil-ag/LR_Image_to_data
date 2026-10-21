@@ -63,9 +63,24 @@ def _col(df: pd.DataFrame, *names: str) -> str | None:
     return None
 
 
-def parse_feedback_workbook(path: str | Path, sheet: str = "Packages") -> list[Feedback]:
+def _read_review_rows(path: Path, sheet: str | None) -> pd.DataFrame:
+    """All package rows of a review workbook: the state sheets of a current workbook
+    (everything except Summary) or the single 'Packages' sheet of an older one."""
+    if path.suffix.lower() not in {".xlsx", ".xls"}:
+        return pd.read_csv(path)
+    if sheet:
+        return pd.read_excel(path, sheet_name=sheet)
+    sheets = pd.read_excel(path, sheet_name=None)
+    parts = [df for name, df in sheets.items()
+             if name.strip().lower() != "summary" and _col(df, "Package Code", "package_code")]
+    if not parts:
+        raise ValueError(f"{path.name}: no sheet with a 'Package Code' column")
+    return pd.concat(parts, ignore_index=True)
+
+
+def parse_feedback_workbook(path: str | Path, sheet: str | None = None) -> list[Feedback]:
     path = Path(path)
-    df = pd.read_excel(path, sheet_name=sheet) if path.suffix.lower() in {".xlsx", ".xls"} else pd.read_csv(path)
+    df = _read_review_rows(path, sheet)
     c_pkg = _col(df, "Package Code", "package_code")
     c_man = _col(df, "Manifest ID", "manifest_id")
     c_sys = _col(df, "Transporter (System)", "transport_name")

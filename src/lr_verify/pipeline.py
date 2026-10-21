@@ -307,9 +307,16 @@ class VerificationPipeline:
 
     # ---- batch -------------------------------------------------------------------
     def run(self, df: pd.DataFrame, limit: int | None = None, use_cache: bool = True,
-            write_report: bool = True, sample: int | None = None) -> pd.DataFrame:
+            write_report: bool = True, sample: int | None = None,
+            all_rows: bool | None = None) -> pd.DataFrame:
         max_size = int(self.settings.get("sampling.max_size", 500))
-        if not sample and len(df) > max_size:
+        if all_rows is None:
+            all_rows = bool(self.settings.get("sampling.all_rows", False))
+        if all_rows:
+            # every row of the CSV, no sampling and no 500 cap (sampling.all_rows / --all)
+            log.info("all_rows on - verifying all %d rows of the CSV (no sample, no cap)", len(df))
+            sample = None
+        elif not sample and len(df) > max_size:
             # "all rows" still means the hard cap: a stratified batch of max_size, not head()
             log.warning("%d rows exceed the hard cap of %d - verifying a stratified batch of %d "
                         "(run again tomorrow with a fresh export for the rest)", len(df), max_size, max_size)
@@ -399,12 +406,15 @@ class VerificationPipeline:
 
     @staticmethod
     def write_excel(report: pd.DataFrame, path: Path) -> Path:
-        """Ops-friendly workbook: summary sheet + one row per package, review rows first."""
+        """Ops-friendly workbook: a Summary sheet (states x remarks) and one sheet per
+        state with one row per package, review rows first."""
         from openpyxl.styles import Alignment, Font, PatternFill
         from openpyxl.utils import get_column_letter
+        from openpyxl.worksheet.datavalidation import DataValidation
 
         order = {"Need Human Review": 0, "Not Matched": 1, "Matched": 2}
         sheet = report.copy()
+        sheet["state"] = sheet["state"].map(_text).replace("", "Unknown") if "state" in sheet else "Unknown"
         sheet["_o"] = sheet["remarks"].str.split(" - ").str[0].map(order).fillna(0)
         sheet = sheet.sort_values(["_o", "fc", "package_code"]).drop(columns="_o")
         front = ["package_code", "order_code", "manifest_id", "fc", "state", "store_name", "dispatch_on",
@@ -417,41 +427,74 @@ class VerificationPipeline:
         for i, col in enumerate(REVIEW_COLUMNS):          # empty review columns right after Remarks
             sheet.insert(pos + i, col, "")
 
-        summary = (report["remarks"].str.split(" - ").str[0].value_counts()
-                   .rename_axis("Remarks").reset_index(name="Packages"))
-        summary["Share"] = (summary["Packages"] / summary["Packages"].sum()).round(3)
+        # Summary: one row per state, one column per remark (Matched, Not Matched, ...)
+        remark_order = [r for r in dict.fromkeys(REMARKS.values()) if r in set(sheet["Remarks"])]
+        remark_order += sorted(set(sheet["Remarks"].dropna()) - set(remark_order))
+        summary = (pd.crosstab(sheet["State"], sheet["Remarks"])
+                   .reindex(columns=remark_order, fill_value=0))
+        summary["Total"] = summary.sum(axis=1)
+        summary = summary.sort_values("Total", ascending=False)
+        summary.loc["Grand Total"] = summary.sum()
+        summary["Matched %"] = (summary.get("Matched", 0) / summary["Total"]).round(3)
+        summary = summary.rename_axis("State").reset_index()
+        summary.columns.name = None
+
+        # sheet names: max 31 chars, no []:*?/\ , unique, never "Summary"
+        tabs: dict[str, pd.DataFrame] = {}
+        for state in summary["State"][:-1]:
+            name = re.sub(r"[\[\]:*?/\\]", "-", str(state)).strip()[:31] or "Unknown"
+            base, n = name, 2
+            while name.lower() in {t.lower() for t in tabs} | {"summary"}:
+                name = f"{base[:28]} {n}"
+                n += 1
+            tabs[name] = sheet[sheet["State"] == state]
 
         fills = {"Matched": "C6EFCE", "Not Matched": "FFC7CE", "Need Human Review": "FFEB9C"}
+        cols = list(sheet.columns)
+        rem_col = cols.index("Remarks") + 1
+        hv_col = get_column_letter(cols.index("Human Verdict") + 1)
+
+        def _style(ws) -> None:
+            for cell in ws[1]:
+                cell.font = Font(bold=True)
+                cell.alignment = Alignment(vertical="center", wrap_text=True)
+            ws.freeze_panes = "B2" if ws.title == "Summary" else "A2"
+            for i, col in enumerate(ws.iter_cols(min_row=1, max_row=min(ws.max_row, 200)), start=1):
+                width = max(len(str(c.value)) if c.value is not None else 0 for c in col)
+                ws.column_dimensions[get_column_letter(i)].width = min(max(10, width + 2), 60)
+
         with pd.ExcelWriter(path, engine="openpyxl") as xw:
             summary.to_excel(xw, sheet_name="Summary", index=False)
-            sheet.to_excel(xw, sheet_name="Packages", index=False)
-            for ws in (xw.sheets["Summary"], xw.sheets["Packages"]):
-                for cell in ws[1]:
-                    cell.font = Font(bold=True)
-                    cell.alignment = Alignment(vertical="center", wrap_text=True)
-                ws.freeze_panes = "A2"
-                for i, col in enumerate(ws.iter_cols(min_row=1, max_row=min(ws.max_row, 200)), start=1):
-                    width = max(len(str(c.value)) if c.value is not None else 0 for c in col)
-                    ws.column_dimensions[get_column_letter(i)].width = min(max(10, width + 2), 60)
-            ws = xw.sheets["Packages"]
-            cols = list(sheet.columns)
-            rem_col = cols.index("Remarks") + 1
-            for row in range(2, ws.max_row + 1):
-                cell = ws.cell(row=row, column=rem_col)
-                key = str(cell.value).split(" - ")[0]
+            ws = xw.sheets["Summary"]
+            _style(ws)
+            for i, name in enumerate(summary.columns, start=1):
+                key = str(name).split(" - ")[0]
                 if key in fills:
-                    cell.fill = PatternFill("solid", fgColor=fills[key])
-            # dropdown for the reviewer's verdict + highlighted review columns
-            from openpyxl.worksheet.datavalidation import DataValidation
-            hv_col = cols.index("Human Verdict") + 1
-            dv = DataValidation(type="list", formula1='"' + ",".join(HUMAN_VERDICTS) + '"', allow_blank=True,
-                                showErrorMessage=True, errorTitle="Human Verdict",
-                                error="Pick one of: " + ", ".join(HUMAN_VERDICTS))
-            ws.add_data_validation(dv)
-            dv.add(f"{get_column_letter(hv_col)}2:{get_column_letter(hv_col)}{max(ws.max_row, 2)}")
-            for name in REVIEW_COLUMNS:
-                c = cols.index(name) + 1
-                ws.cell(row=1, column=c).fill = PatternFill("solid", fgColor="DDEBF7")
-                ws.column_dimensions[get_column_letter(c)].width = 24
-            ws.auto_filter.ref = ws.dimensions
+                    ws.cell(row=1, column=i).fill = PatternFill("solid", fgColor=fills[key])
+                if name == "Matched %":
+                    for row in range(2, ws.max_row + 1):
+                        ws.cell(row=row, column=i).number_format = "0.0%"
+            for cell in ws[ws.max_row]:                  # Grand Total row
+                cell.font = Font(bold=True)
+
+            for name, part in tabs.items():
+                part.to_excel(xw, sheet_name=name, index=False)
+                ws = xw.sheets[name]
+                _style(ws)
+                for row in range(2, ws.max_row + 1):
+                    cell = ws.cell(row=row, column=rem_col)
+                    key = str(cell.value).split(" - ")[0]
+                    if key in fills:
+                        cell.fill = PatternFill("solid", fgColor=fills[key])
+                # dropdown for the reviewer's verdict + highlighted review columns
+                dv = DataValidation(type="list", formula1='"' + ",".join(HUMAN_VERDICTS) + '"', allow_blank=True,
+                                    showErrorMessage=True, errorTitle="Human Verdict",
+                                    error="Pick one of: " + ", ".join(HUMAN_VERDICTS))
+                ws.add_data_validation(dv)
+                dv.add(f"{hv_col}2:{hv_col}{max(ws.max_row, 2)}")
+                for col_name in REVIEW_COLUMNS:
+                    c = cols.index(col_name) + 1
+                    ws.cell(row=1, column=c).fill = PatternFill("solid", fgColor="DDEBF7")
+                    ws.column_dimensions[get_column_letter(c)].width = 24
+                ws.auto_filter.ref = ws.dimensions
         return path

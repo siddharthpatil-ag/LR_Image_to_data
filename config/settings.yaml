@@ -31,13 +31,17 @@ storage:
   keep_images: false
 
 output:
-  # null = one workbook per run. "fc" or "state" additionally writes one workbook per
+  # Every run writes ONE workbook: a Summary sheet (states in rows, remarks in columns)
+  # and one sheet per state. "fc" or "state" here additionally writes one workbook per
   # FC / state into output/<fc>/<FC name>/ so each team only sees its own rows.
   split_by: null
 
 sampling:
   # daily verification works on a sample; the ops team reviews that sample and the
   # model learns from it (`lr-verify learn`). Hard cap on any batch is 500.
+  # all_rows: true = verify EVERY row of the CSV (no sample, no 500 cap); same as
+  # `lr-verify run --all`, `run_pipeline.ps1 -All` or ALL_ROWS = True in the Colab notebook.
+  all_rows: false
   default_size: 150
   max_size: 500
   stratify_by: fc

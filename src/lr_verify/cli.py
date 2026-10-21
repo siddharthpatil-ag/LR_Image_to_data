@@ -76,7 +76,8 @@ def cmd_run(args, settings) -> int:
         int(settings.get("sampling.default_size", 150)) if args.daily_sample else None)
     from .ingest.downloader import ImageServerDown
     try:
-        report = pipe.run(df, limit=args.limit, use_cache=not args.no_cache, sample=sample)
+        report = pipe.run(df, limit=args.limit, use_cache=not args.no_cache, sample=sample,
+                          all_rows=args.all_rows)
     except ImageServerDown as exc:
         logging.getLogger(__name__).error("%s", exc)
         return 3
@@ -167,6 +168,8 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--no-cache", action="store_true", help="ignore cached OCR results")
     r.add_argument("--sample", type=int, help="verify a stratified sample of N rows (hard cap 500)")
     r.add_argument("--daily-sample", action="store_true", help="use sampling.default_size from settings")
+    r.add_argument("--all", dest="all_rows", action="store_true", default=None,
+                   help="verify EVERY row of the CSV: no sample, no 500 cap (sampling.all_rows)")
     r.add_argument("--archive", action="store_true",
                    help="after a successful run move the CSV from raw/incoming to raw/processed")
     r.set_defaults(func=cmd_run)

@@ -33,7 +33,13 @@ read, matched, and the report is written. The CSV is then moved to `data\raw\pro
 Options:
 - every row instead of a sample: `scripts\run_pipeline.ps1 -Sample 0`  (max 500 rows; a bigger export is
   cut down to a stratified batch of 500)
+- EVERY row of the CSV, no cap:  `scripts\run_pipeline.ps1 -All`  (same as `lr-verify run --all`,
+  `sampling.all_rows: true` in config/settings.yaml, or `ALL_ROWS = True` in the Colab notebook)
 - a specific sample size:        `scripts\run_pipeline.ps1 -Sample 300`
+
+The report workbook has a **Summary** sheet (states in rows; Matched / Not Matched / Need Human
+Review ... in columns, with Total and Matched %) and **one sheet per state**. Reviewers fill the
+Human Verdict column on their state's sheet; `lr-verify learn` reads every state sheet.
 - a specific file:               `scripts\run_pipeline.ps1 -Input data\raw\myfile.csv`
 
 Speed: about 30-60 seconds per image on this laptop, so 150 rows take roughly 1-2 hours.

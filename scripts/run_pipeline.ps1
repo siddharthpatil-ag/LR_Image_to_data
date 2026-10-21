@@ -4,11 +4,13 @@
 #      or the Google Drive folder when LR_DATA_ROOT is set, see README)
 #   3. powershell -ExecutionPolicy Bypass -File scripts\run_pipeline.ps1
 # The newest CSV in raw\incoming is verified as a stratified sample (default 150 rows,
-# hard cap 500) and then moved to raw\processed. Use -Sample 0 to verify every row,
+# hard cap 500) and then moved to raw\processed. Use -Sample 0 for a 500-row batch,
+# -All to verify EVERY row of the CSV (no sample, no 500 cap),
 # -Input <file> to pick a specific CSV, -DataRoot <folder> to use another data folder.
 param(
   [string]$Input = "",
   [int]$Sample = -1,
+  [switch]$All,
   [string]$DataRoot = "",
   [ValidateSet("easyocr","cascade")] [string]$Engine = "easyocr"
 )
@@ -19,6 +21,7 @@ $py = ".\.venv\Scripts\python.exe"
 $sampleArgs = @("--daily-sample")
 if ($Sample -gt 0) { $sampleArgs = @("--sample", $Sample) }
 if ($Sample -eq 0) { $sampleArgs = @() }
+if ($All) { $sampleArgs = @("--all") }
 $inputArgs = @()
 if ($Input -ne "") { $inputArgs = @("--input", $Input) }
 # --archive: the CSV is moved from raw\incoming to raw\processed after a successful run
