@@ -925,9 +925,6 @@
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMHA4-27-21131,2481297,520483b94e36f29a,Jay Hanuman Transport,Not an LR,,MISMATCH,13.4,DLD Vertual Order,Not Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMHP2-27-7139,2470596,39306ce6cce934d2,Siddhivinayak Logistics,Not an LR,,MISMATCH,24.2,[Transporter Name],Not Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMHP2-27-7201,2473564,223603eaf058726b,Four Ways Transport,Not an LR,,MISMATCH,20.9,[Transporter Name],Not Matched
-2026-10-22,lr_verification_20261021_094403.xlsx,UIMHA4-27-20800,2474103,295440db1807f47a,Jay Hanuman Transport,Match,,MATCH,100.0,jay hanumAn,Matched
-2026-10-22,lr_verification_20261021_094403.xlsx,UIMHA4-27-20821,2475040,27d2c2167f5bb675,Jay Hanuman Transport,Match,,MATCH,99.5,hanumAn TrAnsaporT,Matched
-2026-10-22,lr_verification_20261021_094403.xlsx,UIMHA4-27-20824,2475053,fd3bd03f0b6f3e2b,Jay Hanuman Transport,Match,,MATCH,100.0,jay hanumAn,Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMHA4-27-20826,2475292,dbb78a3c8ba94c8d,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMHA4-27-20830,2475352,1e75de7c8d2ae7ea,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMHA4-27-20841,2475619,63a4ea698da3932f,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
@@ -1042,17 +1039,13 @@
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12607,2478398,e1a6a8f5668ff556,Gurukripa transport B2B,Match,,REVIEW,50.6,dinAnk %8,Need Human Review
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12619,2478634,16d82b4db3107d41,Shree niramal Logistics B2B,Not Match,,REVIEW,49.7,golt,Need Human Review
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12625,2478889,1eec5b1444061a7e,TARANA GOLDEN B2B,Not an LR,,NOT_AN_LR,41.4,SUrPLIER,Need Human Review - image is not an LR
-2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12628,2478943,7757293c9b8fe688,Manju shree transport B2B,Not Match,,REVIEW,60.0,MANEESHA ROAD TRANSPORT,Need Human Review
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12629,2478965,817d69e84069472d,Shree niramal Logistics B2B,Not Match,,REVIEW,49.7,dेsddla,Need Human Review
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12638,2479025,b1a784dbb269ea9a,Shree niramal Logistics B2B,Not Match,,REVIEW,53.0,bhejane vAlA,Need Human Review
-2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12642,2479045,b0435a06d57a00e2,Manju shree transport B2B,Not Match,,REVIEW,60.0,MANEESHA ROAD TRANSPORT,Need Human Review
-2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12645,2479051,a411602f7ff7b0c5,Manju shree transport B2B,Not Match,,REVIEW,60.0,MANEESHA ROAD TRANSPORT,Need Human Review
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12689,2480090,d9a3659569a37bec,TARANA GOLDEN B2B,Not an LR,,NOT_AN_LR,45.6,GSTINUIN: २३AABCUO395G1ZJ,Need Human Review - image is not an LR
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPJ2-27-10742,2479624,f2a0abb7bc8c5457,PATEL TRANSPORT JABALPUR,Match,,REVIEW,69.3,paTel TrAnsaporT,Need Human Review
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPJ2-27-10789,2480181,aee0a536f98eedb8,Jabalpur Sagar Roadways,Not Match,,REVIEW,74.4,SATNA TRANSPORT SERVICE,Need Human Review
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12434,2473735,ed1788987a129823,Harda indor roadways B2B,Not Match,,MISMATCH,41.5,Dinesh Agwai,Not Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12492,2475826,149370fad9d3c698,Shri Medatwal Transport Loha Mandi B2B,Match,,MISMATCH,30.0,gajan pAlA,Not Matched
-2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12580,2477908,1bef4883391ddfb3,NEW RAM SINGH CHAIN SINGH & COMPANY B2B Loha Mandi,Not Match,,MISMATCH,33.6,Patidarexpress,Not Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12596,2478248,b7676d7bb90ded3d,Harda indor roadways B2B,Not Match,,MISMATCH,44.8,Dinesh Agrawal,Not Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12621,2478658,2b1284bab181cd8b,Jay Lodheshwar Transport B2B,Not Match,,MISMATCH,37.8,KAILASH ROAD LINES,Not Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12631,2478994,faa1ef0131f1674b,Shivani Logistics B2B,Not Match,,MISMATCH,43.6,5 himAnshu roDalAis,Not Matched
@@ -1109,7 +1102,6 @@
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12646,2479137,1913d63886d8e45d,HIMANSHU ROADLINES B2B,Match,,MATCH,100.0,himAnthu,Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12648,2479142,f714f037d5b493c8,HIMANSHU ROADLINES B2B,Match,,MATCH,100.0,5 himAnthu =,Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12652,2479261,f549131724dd11e1,HIMANSHU ROADLINES B2B,Match,,MATCH,100.0,Himanshu Roadlines,Matched
-2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12655,2479300,306141e497ead763,Maneesha Road TRANSPORT B2B,Match,,MATCH,100.0,MANEESHA ROAD TRANSPORT,Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12659,2479332,56892c9cb5053a84,TARANA GOLDEN B2B,Match,,MATCH,95.0,golDan,Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12667,2479486,a3d0180fb326fe6c,TARANA GOLDEN B2B,Match,,MATCH,95.0,golDan,Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPI2-27-12668,2479543,a5d05ee8445079fd,SAHAJ TRANSPORT B2B,Match,,MATCH,95.0,Vahana Transport,Matched
@@ -1125,3 +1117,503 @@
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPJ2-27-10701,2477308,2fea8be65d97443a,VIJAY CARGO MOVERS,Match,,MATCH,97.8,vijay kArgo mUvars,Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPJ2-27-10702,2477347,ffa750ca6115e808,OM TRANSPORT JBL,Match,,MATCH,95.0,om grAsapArT,Matched
 2026-10-22,lr_verification_20261021_094403.xlsx,UIMPJ2-27-10703,2477420,a65d1806446ae5e1,VIJAY CARGO MOVERS,Match,,MATCH,97.8,vijay kArgo mUvars,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20888,2476472,adf8dcdc63ae4226,Sai baba transport AMRAVATI,Private vehicle,,MISMATCH,19.9,PVT Vehicle,We have dispatched order using PVT vehicle considring the costing
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20889,2476477,22f302466162ec1e,Sai baba transport AMRAVATI,Private vehicle,,MISMATCH,19.9,PVT Vehicle,We have dispatched order using PVT vehicle considring the costing
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20890,2476484,46f51d6c03f51c67,Sai baba transport AMRAVATI,Private vehicle,,MISMATCH,19.9,PVT Vehicle,We have dispatched order using PVT vehicle considring the costing
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20892,2476501,58467c758db83618,Sai baba transport AMRAVATI,Private vehicle,,MISMATCH,19.9,PVT Vehicle,We have dispatched order using PVT vehicle considring the costing
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20907,2476847,c4c67870f68fb2aa,Maharaj Transport,Private vehicle,,MISMATCH,17.0,PVT Vehicle,We have dispatched order using PVT vehicle considring the costing
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21000,2478922,3af6cdbe38aa83b8,VA transport,Not Match,,MISMATCH,20.0,NIKOSHE TRANSPORT AKOLA,Need to make changes in sysytem
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21002,2478926,848eaa0193e937cc,Nikoshe Transport .,Not Match,,MISMATCH,14.2,DLD Primary Order Rabbi २०२६,Lr Not Updated by LMD
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21015,2479187,c6476a04a9b173dd,VA transport,Not Match,,MISMATCH,20.0,NIKOSHE TRANSPORT AKOLA,Need to make changes in sysytem
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21016,2479207,53a3f162a69747d3,VA transport,Not Match,,MISMATCH,20.0,NIKOSHE TRANSPORT AKOLA,Need to make changes in sysytem
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21055,2479580,e02f84efcc584219,VA transport,Not Match,,MISMATCH,20.0,NIKOSHE TRANSPORT AKOLA,Need to make changes in sysytem
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21090,2480328,72e9a50259e4c2f1,VA transport,Not Match,,MISMATCH,20.0,NIKOSHE TRANSPORT AKOLA,Need to make changes in sysytem
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21094,2480381,939b58d88761ce2d,VA transport,Not Match,,MISMATCH,20.0,NIKOSHE TRANSPORT AKOLA,Need to make changes in sysytem
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21138,2481431,16e85cf6d4a6d6dd,VA transport,Not Match,,MISMATCH,20.0,NIKOSHE TRANSPORT AKOLA,Need to make changes in sysytem
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21145,2481799,a394362308b10e9e,VA transport,Not Match,,MISMATCH,20.0,NIKOSHE TRANSPORT AKOLA,Need to make changes in sysytem
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21147,2481823,350b038ef9c260e9,VA transport,Not Match,,MISMATCH,20.0,NIKOSHE TRANSPORT AKOLA,Need to make changes in sysytem
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21152,2482074,4980ca15f1879ac8,VA transport,Not Match,,MISMATCH,20.0,NIKOSHE TRANSPORT AKOLA,Need to make changes in sysytem
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21163,2482505,75c99c10ed86e6fd,Super Transport,Match,,MISMATCH,20.0,NEW AJAY TRANSPORT SERVICE,On lr name is New Ajay Transport Service
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-19928,2457886,0456d8390d090547,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20150,2461391,dfaf8fe5ce494da3,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20151,2461394,39391bf080463672,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20161,2461431,0bad3a860143b35b,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20789,2473554,26dc86e7e07a3136,Maharaj Transport,Match,,MATCH,100.0,MAHARAJ MINI TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20800,2474103,295440db1807f47a,Jay Hanuman Transport,Match,,MATCH,100.0,jay hanumAn,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20801,2474104,0c7c8dacb303d285,Maharaj Transport,Match,,MATCH,100.0,MAHARAJ MINI TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20804,2474151,94a9c0812c4b0fc8,Maharaj Transport,Match,,MATCH,100.0,MAHARAJ MINI TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20818,2474793,2a886d9b2a702877,Maharaj Transport,Match,,MATCH,95.0,MAHARAJMINI TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20821,2475040,27d2c2167f5bb675,Jay Hanuman Transport,Match,,MATCH,99.5,hanumAn TrAnsaporT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20824,2475053,fd3bd03f0b6f3e2b,Jay Hanuman Transport,Match,,MATCH,100.0,jay hanumAn,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20842,2475622,df2546a21217e96e,Maharaj Transport,Match,,MATCH,100.0,MAHARAJ MINI TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20850,2475787,bea423cd83abb37f,Maharaj Transport,Match,,MATCH,100.0,MAHARAJ MINI TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20858,2475892,4fb9d11802e52480,Jay Hanuman Transport,Match,,MATCH,100.0,jay hanumAn,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20864,2476087,a645f5f9ed677c5a,Jay Hanuman Transport,Match,,MATCH,99.5,jay hanumAn TrAnsaporT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20894,2476531,6e1a28824eca6745,Jay Hanuman Transport,Match,,MATCH,100.0,hanumAn TrAnsaporT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20898,2476592,76c5141b839396ee,Maharaj Transport,Match,,MATCH,100.0,UMESH AGRO CENTER,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20900,2476641,6f627b6d1bb84682,Maharaj Transport,Match,,MATCH,95.0,yulink angrITek prAyavheT limiTe़D,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20981,2478523,f5c7e8bd8ffc84c1,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20984,2478578,81af02bbab731d51,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20988,2478750,1804585537c825ea,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20992,2478854,6689249405613d72,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20994,2478898,39b04e14d9a056b3,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-20999,2478921,8e8a925d151aeedf,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21010,2478970,d06d7641cd450e3d,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21011,2478979,c48254d67d542a77,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21012,2478983,453b791c0200bc3a,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21018,2479218,c46f72b88c028b9b,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21019,2479243,70bf7d6b0162fec4,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21021,2479288,8918122338007538,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21025,2479325,4b682a0f1560f536,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21026,2479363,9465d01e52852aee,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21032,2479445,cdd233ac653333ac,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21038,2479467,3abd39552a625231,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21041,2479487,18e79b033dfc45f7,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21044,2479516,484e4c28a70d6bf6,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21045,2479518,176e4d2483ac8515,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21050,2479558,67928a9a116718a9,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21053,2479570,24f4c7b63d36b433,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21058,2479609,c317cab34f220f7a,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21059,2479615,6903121af0ebba37,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21061,2479722,efd67e718c2c200c,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21063,2479742,e642688eabb68874,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21064,2479770,2b2212114cbbefa8,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21065,2479899,a6271658ff06843b,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21066,2479911,bbc101c4d0e79ca0,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21067,2479914,fdff916036bad2e5,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21068,2479916,62f94ac9b6d6e5ca,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21070,2479925,a4493f81252f9edb,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21071,2479927,192dc0a7b7afa390,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21074,2480009,9fce5750056aa996,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21075,2480048,f8e3183e94727dfb,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21081,2480212,00cfeba3cf9c7eb9,new ajay yawatmal,Match,,MATCH,99.0,NEW AJAY TRANSPORT SERVICE,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21095,2480391,b164c13b053e5af5,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21097,2480408,7347fb7c02709bed,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21098,2480422,e3954cfd5977e99f,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21099,2480428,e3b8648eb09b4220,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21101,2480444,9ae92c287db84447,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21102,2480450,906ead623b3bc088,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21104,2480461,b46e78075372beb8,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21105,2480465,3363f9e4c9103316,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21107,2480475,a9c70fddeedbf8b8,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21108,2480502,8373d0dcc52123d9,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21112,2480724,b156cbb75769b9a9,sai baba transport Buldhana,Match,,MATCH,95.0,Sai Baba Transport,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21113,2480743,c27009cfafa52665,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21115,2480746,d28315f6eb256d58,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21116,2480747,a7c3ad84b5392a52,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21117,2480751,7bb3876a927fa063,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21118,2480755,061d2fef5385e1f0,new ajay yawatmal,Match,,MATCH,99.0,NEW AJAY TRANSPORT SERVICE,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21121,2481221,1235180f135ba87a,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21122,2481227,4fbe3cea0369c3dc,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21123,2481232,e009b6dacd8b8635,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21124,2481235,66bbd441a05a1a29,new ajay yawatmal,Match,,MATCH,99.0,NEW AJAY TRANSPORT SERVICE,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21126,2481266,d3d711c0cd3ad00b,new ajay yawatmal,Match,,MATCH,99.0,NEW AJAY TRANSPORT SERVICE,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21127,2481269,f07d8f7bb5a9a765,new ajay yawatmal,Match,,MATCH,99.0,NEW AJAY TRANSPORT SERVICE,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21128,2481279,944fe6cda611574f,new ajay yawatmal,Match,,MATCH,99.0,Chauk Transport,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21129,2481280,a0b6d7325753a211,Sai baba transport AMRAVATI,Match,,MATCH,95.0,Sai Baba Transport Service,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21130,2481291,9dff6da339e88d7c,new ajay yawatmal,Match,,MATCH,99.0,NEW AJAY TRANSPORT SERVICE,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21132,2481312,07220ba4fac66885,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21134,2481325,4d991dfb2fc93fee,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21136,2481371,baf4efab6cee41ae,sai baba transport Buldhana,Match,,MATCH,95.0,Sai Baba Transport Service,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21137,2481380,c91168e855bc195b,Sai baba transport AMRAVATI,Match,,MATCH,95.0,Sai Baba Transport Service,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21143,2481660,b6ad1762232efba6,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21144,2481771,7d09b25e59d25f7a,sai baba transport Buldhana,Match,,MATCH,95.0,Sai Baba Transport Service,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21156,2482286,36a4804e16d8121a,sai baba transport Buldhana,Match,,MATCH,95.0,Sai Baba Transport Service,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21157,2482296,1440daaa11d481dd,sai baba transport Buldhana,Match,,MATCH,95.0,Sai Baba Transport Service,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21159,2482326,b4a64c3fb1ccbcbd,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21160,2482348,7f6b94d05087f94a,Sai baba transport AMRAVATI,Match,,MATCH,95.0,Sai Baba Transport Service,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHA4-27-21162,2482380,890e531e4c595591,Nikoshe Transport .,Match,,MATCH,100.0,NIKOSHE TRANSPORT AKOLA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7290,2477044,a354ba76db5eaa06,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7305,2477529,51f9c15b44201d2e,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7306,2477545,8db3d044c68ac38d,Siddhivinayak Logistics,Match,,MATCH,100.0,SRUSHTI AGRO SERVICES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7315,2477946,050e83be4555c667,Siddhivinayak Logistics,Match,,MATCH,100.0,sidhdIvinAyak laॉjisTiks,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7317,2477966,fbc5a5227931fe8f,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7322,2478019,d6a64d958678b75f,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7334,2478445,7b3147bebe47175d,Siddhivinayak Logistics,Match,,MATCH,100.0,Sadhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7339,2478545,5a975d5b2bb79e47,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7340,2478597,3a3b2d63afb6a8bb,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7341,2478606,f124c7aef5623cdd,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7346,2478755,3bf2c30753b624af,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7347,2478760,11a48530993f11e9,Siddhivinayak Logistics,Match,,MATCH,100.0,sidhdIvinAyak laॉjisTiks,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7348,2478851,2ed958986386e570,Siddhivinayak Logistics,Match,,MATCH,100.0,sidhdIvinAyak laॉjisTiks,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7355,2478984,43f5ba39347e8ebc,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7358,2479010,3e253934758ae81f,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7359,2479022,b36eba759eb5a6f8,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7363,2479380,afd0c8b8cb0b0f86,Siddhivinayak Logistics,Match,,MATCH,100.0,SWAMI AGRO SERVICES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7364,2479391,8bfc6e18afc63ba2,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7366,2479439,ef9653a713795c75,Bajrangbali Roadlines,Match,,MATCH,95.0,jay bajarangabalI roDalAIns,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7367,2479442,d57cbd1093f7cd61,Bajrangbali Roadlines,Match,,MATCH,99.0,jay bajarangabalo,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7369,2479511,88813898286b2ff6,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7374,2479710,ff2cedd00e46a41b,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7378,2479931,c1e319b51e7a3ce1,Bajrangbali Roadlines,Match,,MATCH,95.0,jay bajarangabalI roDalAIns,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7380,2479979,bb62f23c62371667,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7381,2480047,1d5fcf865dff8a9c,Bajrangbali Roadlines,Match,,MATCH,95.0,jay bajarangabalI roDalAIns,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7386,2480247,8e4931a63e208af2,Bajrangbali Roadlines,Match,,MATCH,95.0,jay bajarangabalI roDalAIns,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7388,2480334,9dd0990ef7bcc88c,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7389,2480339,7b8c06fa18597f3f,Siddhivinayak Logistics,Match,,MATCH,100.0,Siddhivinayak Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7393,2480368,8758444770dcb0c3,Four Ways Transport,Match,,MATCH,95.0,SIDDHIVINAYAK TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7396,2480410,ce46778b88c520ad,Bajrangbali Roadlines,Match,,MATCH,95.0,BALIRAJA AGRO SERVICE VANGI -बलिराजा,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7399,2480442,7185863a87d57686,Siddhivinayak Logistics,Match,,MATCH,100.0,SHIVTANDAV AGRO SERVICES KHAMBALE (GHOTI),Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7403,2480536,e427fe387a45b4a0,Siddhivinayak Logistics,Match,,MATCH,100.0,SHIVTANDAV AGRO SERVICES-KHAMBALE (GHOTI),Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7404,2480538,c84e83e2b520c0b5,Bajrangbali Roadlines,Match,,MATCH,95.0,jay bajarangabalI roDalAIns,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7408,2480595,1664f04bdba342d8,Siddhivinayak Logistics,Match,,MATCH,100.0,sidhdIvinAyak laॉjisTiks,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7409,2480658,f2fb5fe177e18a40,Siddhivinayak Transport,Match,,MATCH,100.0,siddhivinAyak TrAnsaporT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7410,2480740,980f5e11b88a026e,Siddhivinayak Transport,Match,,MATCH,100.0,siddhivinAyak TrAnsaporT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7412,2480777,4ba059d40a979324,Four Ways Transport,Match,,MATCH,99.0,FOUR WAY TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7416,2481212,f700af7ff69d5e57,Four Ways Transport,Match,,MATCH,99.0,IIFOUR WAY TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7417,2481228,2ef56e830f17489d,Four Ways Transport,Match,,MATCH,99.0,FOUR WAY TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7421,2481482,6572eb7c0e2010f0,Siddhivinayak Transport,Match,,MATCH,100.0,siddhivinAyak TrAnsaporT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7423,2481662,60af1564972cd34f,Siddhivinayak Transport,Match,,MATCH,100.0,SIDDHIVINAYAK TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7424,2481840,b216ff0adc369fcd,Siddhivinayak Transport,Match,,MATCH,100.0,siddhivinAyak TrAnsaporT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7426,2481982,c1d1c1405596d17c,Four Ways Transport,Match,,MATCH,99.0,IFOUR WAY TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7427,2482056,6e3b6c2fe56ca472,Siddhivinayak Transport,Match,,MATCH,100.0,SIDDHIVINAYAK TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7429,2482150,461feb31db333160,Siddhivinayak Transport,Match,,MATCH,100.0,SIDDHIVINAYAK TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7430,2482191,d81a3f1f1b9040f8,Four Ways Transport,Match,,MATCH,99.0,FOUR WAY TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7434,2482266,a1bcdd205ccc047b,Siddhivinayak Logistics,Match,,MATCH,100.0,sidhdIvinAyak,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7435,2482268,fbf10b789debe700,Siddhivinayak Transport,Match,,MATCH,100.0,SIDDHIVINAYAK TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7441,2482458,c4427bb672d9e254,Four Ways Transport,Match,,MATCH,99.0,FOUR WAY TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMHP2-27-7442,2482471,fa7092c7aa95eb8d,Siddhivinayak Transport,Match,,MATCH,100.0,SIDDHIVINAYAK TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2028,2478450,7eb83a13f4c8d359,The Public Goods Carriers,Not Match,,MISMATCH,43.0,GOODड CARRIER,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2067,2482622,3d53e8da73272077,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2068,2482630,ff18183b7b7b6268,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2069,2482632,8eebc5054d8d95d4,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2070,2482650,616b27a1fec5d867,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2071,2482654,80ce8b14ccdfde3f,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2072,2482665,1ecb2e6a384ee0a1,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2073,2482666,7e98ea44b1c46ba7,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2074,2482669,8cc89d89eed4604e,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2075,2482670,73695fe4ae494c57,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2076,2482672,2673a4231c11db3e,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2077,2482673,555ec9e68df123ad,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2078,2482678,d018bd93c52f260f,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2079,2482679,9b188fa054f7fee9,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2080,2482689,4cd222759307c360,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2081,2482690,ddf238ec59373ed3,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2082,2482697,bdcea88b7f919147,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2083,2482698,fa26d01334a10d7e,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2084,2482702,dc3ca4b1da594cf7,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2085,2482704,1c848b82ba1f95ca,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2086,2482705,dfd2da232a6f6311,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2087,2482709,dbc6afcf77592a9c,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2088,2482716,de25d48ac6a7d0db,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2089,2482717,706409b0b4d2eabc,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2090,2482906,aac297816754e04b,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2091,2482907,d3daae56fd87d9f4,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2096,2482920,04e2d8a7d12cf1ea,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2097,2482921,dbb594c286ee1e14,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2098,2482922,ed383c3058182e72,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2099,2482923,5c9fc7142ced0a85,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2100,2482924,7ae283663bc04529,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2101,2482933,16ec6408ef29dc50,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2102,2482934,31e9eff8cbfcfde1,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2103,2482935,62c9bdb7d89891f9,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2104,2483606,8b5e6dd8dd45f583,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2105,2483615,03ec5d2a9c06c87b,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2106,2483621,b29bce3a4c5fefe8,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2107,2483629,42901c12d9b838c9,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2108,2483816,dae8016726653511,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2109,2483821,3e0a44a66a9e8ca6,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2110,2483823,6374bd633e07abed,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2111,2483834,7e722bff2c8f2242,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2112,2483859,732293105efa67c2,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2113,2483866,80af4383ef6be5d5,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2114,2483873,a26ec1f7dff06527,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2115,2483875,6e4f1b52ec4f8547,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2116,2483883,9babac562e6fd08e,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2117,2483884,9e8593ffc00e81a2,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2118,2483885,f9872804b8d274d6,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2119,2483886,836a6b5beb0d61e2,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2120,2483897,c9b40879353c2e6a,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2121,2483899,7c7bffaa690af760,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2122,2483900,58d7b8fe5f0e12b0,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2123,2483901,38b8f167eff3f91a,The Public Goods Carriers,Not Match,,MISMATCH,3.2,DTR,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1956,2473579,61bc8b8d7904ceea,The Public Goods Carriers,Match,,MATCH,99.0,१३ Ocbbic Goods Carriers,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1957,2473580,edd226adc833ab97,The Public Goods Carriers,Match,,MATCH,99.0,१३ Ocbbic Goods Carriers,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1963,2473676,47a7f8e8246acb70,The Public Goods Carriers,Match,,MATCH,95.0,,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1964,2473677,3adf91927abcc98c,The Public Goods Carriers,Match,,MATCH,95.0,,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1965,2473678,54c1dca76ddcb7ed,The Public Goods Carriers,Match,,MATCH,95.0,,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1966,2473679,8db699410a39d09e,The Public Goods Carriers,Match,,MATCH,95.0,,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1967,2473690,a262b9f2b796acee,The Public Goods Carriers,Match,,MATCH,95.0,,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1968,2473694,781d974cc8e7221e,The Public Goods Carriers,Match,,MATCH,95.0,SURENDER,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1976,2473792,95947392055eef6f,The Public Goods Carriers,Match,,MATCH,95.0,SURENDER,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1977,2473840,4b4601e2e7b0152b,The Public Goods Carriers,Match,,MATCH,95.0,SURENDER,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1978,2473842,5d50c0bd7b7386c5,The Public Goods Carriers,Match,,MATCH,95.0,,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1979,2473843,129da68ebe85df13,The Public Goods Carriers,Match,,MATCH,95.0,,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1980,2473844,b8fa391b959d0738,The Public Goods Carriers,Match,,MATCH,95.0,,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1981,2473852,52217df40d1b3dc1,The Public Goods Carriers,Match,,MATCH,95.0,,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1982,2473853,6e2480e713e08b8a,The Public Goods Carriers,Match,,MATCH,95.0,,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1986,2473898,80ee5dbc65897803,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1987,2475016,e4e85712e9a88f98,The Public Goods Carriers,Match,,MATCH,95.0,BADRI NATHGOODS,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1988,2475598,2a0c574a527bd382,The Public Goods Carriers,Match,,MATCH,95.0,Maruti Motor Transport co. Pvt. Ltd,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1989,2477042,7b7b43fd5d3ff4d7,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1990,2477043,746db79cc5892ec2,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1991,2477326,71788030da6cbb33,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1992,2477327,c247ea30af6b7127,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1993,2477467,4b41385d5e40ef33,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1994,2477471,3212f3d2309c1b02,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1995,2477473,7ee1ba1dc981f204,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1996,2477474,42c6291192b17af1,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1997,2477552,acbf86c0f4085c4b,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1998,2477557,88f1bbb1dc77cca4,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-1999,2477561,cd9b8380cde9a7ac,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2000,2477563,3c26f14a86365c41,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2001,2477585,ac4428e534cc01b7,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2002,2477586,758efd49c42f50f2,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2003,2477588,04ceb058f00de5b0,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2004,2477590,d3897a2842b3cf49,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2005,2477673,3b50a49d05845b22,The Public Goods Carriers,Match,,MATCH,95.0,BADRI NATH GooDs,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2006,2477675,0eda4783e18a5700,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2007,2477676,58f74e715597df76,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2008,2477677,0a73341509005f74,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2009,2477679,f535e0c40842f131,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2010,2477815,1e5fdef13744a78d,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2011,2477816,9467fd8b37016016,The Public Goods Carriers,Match,,MATCH,95.0,BADRI NATH GooDs,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2012,2477817,9dd923078b5a7de3,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2013,2477819,b07e57e9c312893b,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2014,2477821,c03e8c35f528c8aa,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2016,2477850,5fda666e4435dbdb,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2018,2477852,128d21621a0cbba5,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2019,2477857,78f9fe052feafa59,The Public Goods Carriers,Match,,MATCH,95.0,BfDRI NfTH नooDs,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2020,2478059,5849bb99f1fedff5,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2021,2478061,e5cf5344fc21f8ef,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2022,2478063,68d2337e30ecd1c6,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2023,2478170,28a292e42db26e95,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2024,2478173,e48ddb8b2843c718,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2025,2478381,40c059a9c3e9be58,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2026,2478420,1531454dd89e0b2f,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2027,2478447,224bb83dd01201fc,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2029,2478562,534d4f1a0fd275aa,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2030,2478604,443daaa63d82e303,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2031,2478605,d0e1a9310cd0d42e,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2032,2478771,4182fc05f0a9f452,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2033,2478774,4bcb1b882ad9519e,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2034,2478775,9300e83b1d01cde5,The Public Goods Carriers,Match,,MATCH,95.0,GOODS RECEIPT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2035,2478960,bcf2b2845623b693,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2036,2478961,76f994c0f77a4fb7,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2037,2479044,d5a26daa15b8fa6f,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2040,2479091,86706cff9b456812,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2041,2479235,678772e748b504b4,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2042,2480569,012e099f79d6d523,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2043,2480570,90ab25c5bb77a367,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2045,2481258,badae2e9deaa444a,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2047,2481444,e096612a52420fe9,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2048,2481770,afc9db2a388f77e2,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2049,2481772,1c01d5afddfab8d1,The Public Goods Carriers,Match,,MATCH,100.0,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2050,2482283,8b04a9073338675f,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2051,2482287,6cbc1bad409bbbe4,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2052,2482288,2ca6222917da2cc7,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2053,2482289,d8c37955ec38d916,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2054,2482293,bcc20ae86c6cbcae,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2055,2482294,e6b88c0add252bbc,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2056,2482295,707511b134ae6bcd,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2057,2482299,703e2e99986f90b8,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2058,2482300,0fe48953cfd01814,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2059,2482301,64b3e2f13a59e0b8,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2060,2482302,754b34d7e498f40b,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2061,2482305,e886eff01f080a9b,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2062,2482313,2712ac3b5098426d,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2063,2482314,0ac8f0cdb319bfe6,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2064,2482316,16c027c85dae6b91,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2065,2482319,d07f55c9278ee49e,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIHRH1-27-2066,2482321,c169b31ab37ba443,The Public Goods Carriers,Match,,MATCH,99.5,The Public Goods Carrier,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12570,2477279,e8a94d7a9a771cb5,NRB Transport B2B,Match,NRB Transport B2B,REVIEW,46.7,COIPNY,Need Human Review
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12574,2477427,e8a94d7a9a771cb5,NRB Transport B2B,Match,NRB Transport B2B,REVIEW,46.7,COIPNY,Need Human Review
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12576,2477615,e8a94d7a9a771cb5,NRB Transport B2B,Match,NRB Transport B2B,REVIEW,46.7,COIPNY,Need Human Review
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12688,2480078,08d35f97216ad563,DN Transport Dewas naka B2B,Match,DN Transport Dewas naka B2B,REVIEW,78.7,D.N TRANSPORT,Need Human Review
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12709,2480533,08d35f97216ad563,DN Transport Dewas naka B2B,Match,DN Transport Dewas naka B2B,REVIEW,78.7,D.N TRANSPORT,Need Human Review
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12737,2481405,27065d2a7209ec30,Sheetal Transport Naka B2B,Match,Sheetal Transport Naka B2B,REVIEW,46.6,PPU४ : WID,Need Human Review
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12790,2483010,3df62f04eced66ec,Harda indor roadways B2B,Not Match,,REVIEW,79.4,dakaind,Need Human Review
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12793,2483021,7fa0f5be66b5a349,Maa Bijasan Transport Co B2B,Not Match,,NOT_AN_LR,66.7,SANSKRITI KRISHI SEWA,Need Human Review - image is not an LR
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12580,2477908,1bef4883391ddfb3,NEW RAM SINGH CHAIN SINGH & COMPANY B2B Loha Mandi,Not Match,,MISMATCH,33.6,Patidarexpress,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12597,2478268,40579e8b0602cde6,MATA SHREE TRANSPORT B2B,Match,MATA SHREE TRANSPORT B2B,MISMATCH,20.0,E mail : hardaindoreroadways_indore@yahoo com,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12609,2478403,cab9ef002fae239c,Anjani Transport B2B,Match,MATA SHREE TRANSPORT B2B,MISMATCH,39.6,SHIVANI LOGISTICS,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12628,2478943,7757293c9b8fe688,Manju shree transport B2B,Not Match,,MISMATCH,40.0,MANEESHA ROAD TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12630,2478982,0613d88ba383a215,Shri Ganesh Carrier B2B,Match,Shri Ganesh Carrier B2B,MISMATCH,38.0,Jay Bajrang Roadlines,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12642,2479045,b0435a06d57a00e2,Manju shree transport B2B,Not Match,,MISMATCH,20.0,MANEESHA ROAD TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12644,2479049,2fd8b8bc16b40cd8,Shree bajrang road lines B2B,Match,Jay Bajrang Roadlines,MISMATCH,20.0,Jay Bajrang Roadlines,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12645,2479051,a411602f7ff7b0c5,Manju shree transport B2B,Not Match,,MISMATCH,40.0,MANEESHA ROAD TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12698,2480337,121ad56b569b42c9,Shri Ganesh Carrier B2B,Match,Shri Ganesh Carrier B2B,MISMATCH,20.0,HARDA,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12553,2476831,b21b3b21719a9fe3,Maneesha Road TRANSPORT B2B,Match,,MATCH,100.0,MANEESHA ROAD TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12582,2477975,b5c8340ee1095f43,SAHAJ TRANSPORT B2B,Match,,MATCH,95.0,OEWAS,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12586,2478046,c7913920b69a25cb,Patidar Transport company B2B,Match,,MATCH,99.0,pATIdAr TrAnsaporT kampanI,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12589,2478076,b5c8340ee1095f43,SAHAJ TRANSPORT B2B,Match,,MATCH,95.0,OEWAS,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12591,2478103,f708d5cf14f26551,Lalaji road lines B2B,Match,,MATCH,100.0,lAlAjI roD lAIns,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12592,2478176,e46f12ea9c11f11d,Patidar Transport company B2B,Match,,MATCH,100.0,kampanI,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12603,2478353,e46f12ea9c11f11d,Patidar Transport company B2B,Match,,MATCH,100.0,kampanI,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12610,2478408,49e072df524c0d89,Pachore Golden Transport B2B,Match,,MATCH,97.4,GOLDEN TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12616,2478522,3f7c2fbb7b80aa71,SAHAJ TRANSPORT B2B,Match,,MATCH,100.0,TrAsapord,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12626,2478893,b8289d621461c29f,MATA SHREE TRANSPORT B2B,Match,,MATCH,100.0,AYS,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12627,2478934,bc074e5c195ed39c,SHREE DEVNARAYAN ROAD LINES B2B,Match,,MATCH,99.0,Transport ID,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12632,2479007,c33ef327936d9619,Jay Lodheshwar Transport B2B,Match,,MATCH,95.0,Lodheshwer,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12643,2479046,0cd5da5d4d5d207b,Anjani Transport B2B,Match,,MATCH,91.9,atrapUrNA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12647,2479141,b750f98657db3c48,Jay Lodheshwar Transport B2B,Match,,MATCH,95.0,Jay Lodheshwer Transport,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12649,2479174,cf90cf45ea44da31,Harda indor roadways B2B,Match,,MATCH,99.0,HARDA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12650,2479209,67a0b0506df77662,DISHA ROADLINES B2B LOHA MANDI,Match,,MATCH,91.7,kampanI,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12655,2479300,306141e497ead763,Maneesha Road TRANSPORT B2B,Match,,MATCH,100.0,MANEESHA ROAD TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12656,2479312,8888f5bda3792f4c,Harda indor roadways B2B,Match,,MATCH,99.0,HARDA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12658,2479320,6f421ad41c2e0034,Shree vinayak roadways  B2B,Match,,MATCH,100.0,SHREE VINAYAK,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12660,2479348,745d42bdb79ddd05,Harda indor roadways B2B,Match,,MATCH,99.0,TPT DD,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12661,2479360,7d4cf4cd5bebe9ea,Harda indor roadways B2B,Match,,MATCH,95.0,ONYHY,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12662,2479376,a56f235f2fa270ec,DN Transport Dewas naka B2B,Match,,MATCH,100.0,D N TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12663,2479379,cb637de0e174695c,Jay Lodheshwar Transport B2B,Match,,MATCH,95.0,Jay Lodheshwer Transport,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12664,2479388,b8071f015bd65ee9,SHREE DEVNARAYAN ROAD LINES B2B,Match,,MATCH,100.0,DEVNARAYAN,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12665,2479400,3d879a9f4fe59b4b,Pachore Golden Transport B2B,Match,,MATCH,95.0,PACaOR GOLDEN TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12670,2479560,ad898959fad5989c,Jay Laxmi Transport Loha Mandi B2B,Match,,MATCH,97.8,jay lakShmI TrAnsaporT kan,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12672,2479582,1a49a2e730759162,Patidar Transport company B2B,Match,,MATCH,100.0,pATIdAr,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12673,2479585,395d5c09e588e8db,Anjani Transport B2B,Match,,MATCH,92.9,anjanI roD lAIns,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12674,2479607,dada7a371d5137f4,SHREE DEVNARAYAN ROAD LINES B2B,Match,,MATCH,99.0,SHREE,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12675,2479623,433b887d98e71b97,SHREE DEVNARAYAN ROAD LINES B2B,Match,,MATCH,99.0,Khachroa Mahedpur Road,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12676,2479641,1ae6e91c0af2c0c6,SAHAJ TRANSPORT B2B,Match,,MATCH,97.1,lapIpal,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12680,2479682,480429abcf697e93,SAHAJ TRANSPORT B2B,Match,,MATCH,100.0,indaur se,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12681,2479686,03006c678397be9f,MUNGIYA TRANSPORT B2B,Match,,MATCH,100.0,Mungiya Transport Company,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12683,2479703,6dbe56411e64a4a2,Shree bajrang road lines B2B,Match,,MATCH,95.0,Jay Bajrang Roadlines,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12687,2480070,43fb25b5b9efdd68,MAYANK ROADLINES B2B,Match,,MATCH,90.9,MRL,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12690,2480092,1a49a2e730759162,Patidar Transport company B2B,Match,,MATCH,100.0,pATIdAr,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12692,2480107,f64df9c322f907ff,SAHAJ TRANSPORT B2B,Match,,MATCH,95.0,indaur se,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12693,2480114,cbe4d3b64fc599c9,SAHAJ TRANSPORT B2B,Match,,MATCH,100.0,gaNavapu,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12694,2480140,950430565dadbffc,SAHAJ TRANSPORT B2B,Match,,MATCH,100.0,sahaj,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12697,2480294,753ab0484b309f57,Shree bajrang road lines B2B,Match,,MATCH,95.6,Jay Bajrang,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12701,2480419,9747e32b6831c7a0,Harda Indore Roadways B2B,Match,,MATCH,100.0,lasuThiyA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12702,2480426,2bf9ec133f2a560c,Shree bajrang road lines B2B,Match,,MATCH,100.0,Bajrang,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12704,2480471,6fdc2e02181453ea,Shree bajrang road lines B2B,Match,,MATCH,95.0,Jay Bajrang Roadlines,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12705,2480473,c5333471e543cf3d,HIMANSHU ROADLINES B2B,Match,,MATCH,100.0,Himanshu Roadlines,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12706,2480476,b06f3fbb1bfbe6cb,Anjani Transport B2B,Match,,MATCH,100.0,SHIVA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12708,2480490,f64df9c322f907ff,SAHAJ TRANSPORT B2B,Match,,MATCH,95.0,indaur se,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12710,2480544,986c131906ac61cd,Shree bajrang road lines B2B,Match,,MATCH,95.0,Jay Bajrang Roadlines,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12711,2480556,d570f8e951d849ad,ASHIRWAD ROADWAYS  B2B,Match,,MATCH,100.0,Asfirwad Roadways,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12712,2480580,7c3ed624ab750e82,HIMANSHU ROADLINES B2B,Match,,MATCH,100.0,Himanshu Roadlines,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12713,2480590,4b645f3439b6d6ff,Harda indor roadways B2B,Match,,MATCH,99.0,HARDA INDORE ROADWAYS,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12714,2480606,d2783067505147c7,SHREE DEVNARAYAN ROAD LINES B2B,Match,,MATCH,100.0,jitendrachouhanl९8४@gmail com,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12716,2480649,f1983b5e4e665d5e,Harda Indore Roadways B2B,Match,,MATCH,100.0,HARDA INDORE ROADWAYS,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12717,2480650,31e528749406595a,Harda indor roadways B2B,Match,,MATCH,99.0,HARDA,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12718,2480652,559e143f4939d952,Harda indor roadways B2B,Match,,MATCH,99.0,HARDA INDORE ROADWAYS,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12720,2480663,1d7a108097b5a007,Shree niramal Logistics B2B,Match,,MATCH,95.0,SAINATH,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12724,2480704,22ad6239530fd345,Shivani Logistics B2B,Match,,MATCH,100.0,Shlvani Logistics,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12725,2480710,92052f6d094f9042,om roadlines B2B,Match,,MATCH,95.0,B.o. : Statlon Road,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12726,2480713,ad898959fad5989c,Jay Laxmi Transport Loha Mandi B2B,Match,,MATCH,97.8,jay lakShmI TrAnsaporT kan,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12727,2480716,9396125a01261772,Sainath Transport B2B loha mandi,Match,,MATCH,100.0,indaur (mapr ),Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12729,2480788,6f421ad41c2e0034,Shree vinayak roadways  B2B,Match,,MATCH,100.0,SHREE VINAYAK,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12741,2481490,22a3c97a2a16b64b,HIMANSHU ROADLINES B2B,Match,,MATCH,97.6,ra himAnshu roDalAins,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12743,2481509,e5dd3a060d4c39f3,Devesh Road lines B2B,Match,,MATCH,100.0,devesh roD lAIns,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12747,2481797,2ab11ae887b8cf4d,HIMANSHU ROADLINES B2B,Match,,MATCH,100.0,Ashirwad,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12748,2481820,5a28ef5ad9d5d42d,HIMANSHU ROADLINES B2B,Match,,MATCH,100.0,Asfirwad Roadways,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12750,2482017,1bb195d5aacaa2f3,Harda Indore Roadways B2B,Match,,MATCH,99.0,Billty,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12751,2482021,48e28195d1dbf3fc,Harda Indore Roadways B2B,Match,,MATCH,100.0,Billty,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12755,2482158,77f8c785e8d66c63,SHREE DEVNARAYAN ROAD LINES B2B,Match,,MATCH,100.0,DEVNARAYAN ROAD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12756,2482276,87c3dc265ac34c4b,SHREE DEVNARAYAN ROAD LINES B2B,Match,,MATCH,99.0,itendrachouhan1९8४@gmail com,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12758,2482285,02b37e524b91d9b8,SHREE DEVNARAYAN ROAD LINES B2B,Match,,MATCH,100.0,SHREE DEVNARAYAN ROAD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12761,2482320,13bdbfeb4585a6a9,Shree niramal Logistics B2B,Match,,MATCH,95.0,hardaindoreroadways,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12791,2483011,64455f392ffdd065,Harda indor roadways B2B,Match,,MATCH,95.0,of Supply ORIGINAL FOR RECIPIENTIDUPLICATE FOR TRANSPORTER,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPI2-27-12800,2483353,04f75eb1dec9d391,SHAJAPUR GOLDEN Loha Mandi B2B,Match,,MATCH,97.0,shAjApur golDan,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10720,2478670,bcbe36dabd2ff377,AHUJA ROAD LINES,Match,,MATCH,99.0,GHUJG ROGD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10721,2478671,55ac7ae72b99ba89,SHRI BALAJI PARCEL,Match,,MATCH,94.8,SHREE BALAJI CARRIERS & CARGO,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10729,2478870,0fce1e1ac0098022,AHUJA ROAD LINES,Match,,MATCH,96.3,GHUJ६ ROGD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10731,2478890,5f8008daf7a3add4,AHUJA ROAD LINES,Match,,MATCH,99.0,GHUJG ROGD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10737,2479495,eb2fdd942e520571,AHUJA ROAD LINES,Match,,MATCH,99.0,GHUJG ROGD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10740,2479605,9fa132eeb6bbf55f,AHUJA ROAD LINES,Match,,MATCH,99.0,GHUJG ROकD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10747,2479698,55ac7ae72b99ba89,SHRI BALAJI PARCEL,Match,,MATCH,94.8,SHREE BALAJI CARRIERS & CARGO,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10756,2479811,529b658e57503b9d,AHUJA ROAD LINES,Match,,MATCH,99.0,Aik Aqrukck,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10768,2480086,b71d71ce8bfafddd,AHUJA ROAD LINES,Match,,MATCH,99.0,GHUJG,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10779,2480142,5de40803f4435ae5,AHUJA ROAD LINES,Match,,MATCH,99.0,AHUJA ROADLINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10780,2480146,478cd3552d95a04a,AHUJA ROAD LINES,Match,,MATCH,99.0,GHUJG RO६D LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10796,2480734,6bbe8210555f5c52,AHUJA ROAD LINES,Match,,MATCH,96.3,GHAJG ROGD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10797,2480750,c62ca9faf9cf2af9,SHRI SHUBHAM CARGO MOVERS,Match,,MATCH,100.0,shabham kArgo mavars,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10798,2480754,88e5f872b2379119,AHUJA ROAD LINES,Match,,MATCH,99.0,DAILY PARCEXSERVICE,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10801,2480770,f0436c47a2b826bc,AHUJA ROAD LINES,Match,,MATCH,99.0,GHUJG ROGD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10802,2480772,7bc0a60cadbbb7bb,SHREE GURUNANAK TRANSPORT,Match,,MATCH,99.0,SHRI GURU NANAK TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10803,2480776,7bc0a60cadbbb7bb,SHREE GURUNANAK TRANSPORT,Match,,MATCH,99.0,SHRI GURU NANAK TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10804,2480778,783c7fe17634ceb9,SHRI SHUBHAM CARGO MOVERS,Match,,MATCH,95.0,shubhamU,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10805,2480779,57a611456f81930b,Bandi Chod Self Service,Match,,MATCH,90.0,bandI Choi selph sarvis,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10806,2480784,57a611456f81930b,Bandi Chod Self Service,Match,,MATCH,90.0,bandI Choi selph sarvis,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10807,2480789,c8e1c091dd3a4180,JAI HANUMAN TRANSPORT SERVICE,Match,,MATCH,96.5,dinAka2altol2 6,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10808,2480790,c8e1c091dd3a4180,JAI HANUMAN TRANSPORT SERVICE,Match,,MATCH,96.5,dinAka2altol2 6,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10809,2481464,ce14255355b7b22a,AHUJA ROAD LINES,Match,,MATCH,99.0,GHUJG ROGD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10810,2481523,332b0ef00b556702,AHUJA ROAD LINES,Match,,MATCH,99.0,GHUJG ROGD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10812,2481599,298e1254f01660ff,AHUJA ROAD LINES,Match,,MATCH,99.0,GHUJG ROGD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10813,2481638,0a00cfe5c1f03a3d,AHUJA ROAD LINES,Match,,MATCH,96.3,GHUJG ROGD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10814,2481653,341f4cfd3229a3f6,AHUJA ROAD LINES,Match,,MATCH,99.0,GHUJ६ ROकD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10815,2481678,ba1fff33e85cdcb9,Bandi Chod Self Service,Match,,MATCH,97.7,bandI ChoD selph sarvis,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10816,2481680,c62ca9faf9cf2af9,SHRI SHUBHAM CARGO MOVERS,Match,,MATCH,100.0,shabham kArgo mavars,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10817,2481714,332b0ef00b556702,AHUJA ROAD LINES,Match,,MATCH,99.0,GHUJG ROGD LINES,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10818,2481734,fa2ee830a15bfa2b,Shri Vidhyasagar Transport,Match,,MATCH,100.0,Shree Vidhyasagar Transport Co.,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10819,2481737,eeb46e5e8e07ab6d,Bandi Chod Self Service,Match,,MATCH,97.7,selph sarvis,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10820,2481739,fa2ee830a15bfa2b,Shri Vidhyasagar Transport,Match,,MATCH,100.0,Shree Vidhyasagar Transport Co.,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10821,2481741,fa2ee830a15bfa2b,Shri Vidhyasagar Transport,Match,,MATCH,100.0,Shree Vidhyasagar Transport Co.,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10822,2481964,ee44e6112b161de2,SHREE GURUNANAK TRANSPORT,Match,,MATCH,95.0,SHRI GURU NANAK TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UIMPJ2-27-10823,2482219,5021f1e854468070,Shri Vidhyasagar Transport,Match,,MATCH,100.0,Shree Vidhyasagar Transport Co.,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5785,2475577,fc48596b3bba2f73,Kranti Transport,Not Match,,MISMATCH,33.1,Mahalaxmi Transport,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5790,2475613,cc7180b32f855e3a,Kranti Transport,Not Match,,MISMATCH,20.0,SADASHIVA TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5791,2475614,1f16759067105865,SWAGATH,Not Match,,MISMATCH,39.8,Bhadrakali Transport,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5795,2475635,b4db287367086e2b,SWAGATH,Not Match,,MISMATCH,39.8,NRNOORDD %o SURBIRIYAL,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5800,2475783,a40e31efff887934,SWAGATH,Not Match,,MISMATCH,39.8,BHADRAKALI TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5801,2475804,1204500ee3c2fc10,Kranti Transport,Not Match,,MISMATCH,39.3,(DAILY PARCFL SERVICES),Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5802,2476033,c36b7fd6c762f8c3,Kranti Transport,Not Match,,MISMATCH,40.0,Sri Ram Mini Transport,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5804,2476056,10e9442ed606af26,Kranti Transport,Not Match,,MISMATCH,42.4,Bhadrakali Transport,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5809,2476511,10b3ea145da80e38,Kranti Transport,Not Match,,MISMATCH,20.0,SADASHIVA TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5814,2477031,56755207d2a8a944,Kranti Transport,Not Match,,MISMATCH,20.0,SADASHIVA TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5815,2477103,a889dfb80c5ab3bf,DHARANI,Not Match,,MISMATCH,20.0,SADASHIVA,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5819,2477169,9439c77c28580bd8,Kranti Transport,Not Match,,MISMATCH,20.0,SADASHIVA TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5820,2477218,5203534eab8c334c,Kranti Transport,Not Match,,MISMATCH,40.0,SRI KARTHIKEYA,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5821,2477221,c00acc7261ae4072,SADA SHIVA,Not Match,,MISMATCH,40.9,SటDps,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5824,2477396,ac184634fa9802b1,Kranti Transport,Not Match,,MISMATCH,31.9,SWAGAT ROADWAYS,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5829,2477555,c1ca9efc66232386,SADA SHIVA,Not Match,,MISMATCH,43.7,Sri Lakshmi Durga Parcel Service,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5830,2477556,3a947dd9eb1e27a7,SADA SHIVA,Not Match,,MISMATCH,40.0,Gravind Metpolly Tronsport,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5831,2477559,2fcf95e337f77157,Kranti Transport,Not Match,,MISMATCH,33.1,Mahalaxmi Transport,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5832,2477773,0d1116ec73b8d9f1,Kranti Transport,Not Match,,MISMATCH,41.9,DCMS MARKOOK FSC,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5834,2477775,28153f4b923f3499,MAHALAXMI,Not Match,,MISMATCH,25.8,SHRI KARTHIKEYA TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5840,2478271,c493ee195f70a2d6,Kranti Transport,Not Match,,MISMATCH,20.0,SADASHIVA TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5842,2478274,b315b337ad2b7177,SRI MAHALAXMI,Not Match,,MISMATCH,41.3,prabhakar42o3@gmailcom,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5843,2478277,65e76bf8bf0d5480,Kranti Transport,Not Match,,MISMATCH,40.0,SRI KURUMURTHI TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5845,2478310,360f29e6031fb3c7,Kranti Transport,Not Match,,MISMATCH,40.0,SRI KURUMURTHI TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5847,2478317,fc0944c9dd11e044,Kranti Transport,Not Match,,MISMATCH,44.9,WENKATESHWARA,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5849,2478350,96be46a92a09a4e0,Kranti Transport,Not Match,,MISMATCH,40.0,SRI LRKSHHI DURGa PIRCEL SERVICE,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5855,2478491,18b1e90765cc619c,Kranti Transport,Not Match,,MISMATCH,42.4,Bhadrakali Transport,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5859,2478511,7f5865927cf67742,Kranti Transport,Not Match,,MISMATCH,33.9,SWAGAT ROAD WAYS,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5860,2478514,ef616688169ea79b,Kranti Transport,Not Match,,MISMATCH,20.0,SADASHIVA TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5861,2478515,40e6b51bd3a5e701,Kranti Transport,Not Match,,MISMATCH,24.9,SWAGAT ROAD WAYS,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5862,2478517,d9fafa9f763b5b00,SWAGATH,Not Match,,MISMATCH,44.6,IIAIAII,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5863,2478520,24a8fb03fdc631d4,Kranti Transport,Not Match,,MISMATCH,20.0,Aravind Metpally Transport,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5864,2478541,3ecd7298573287cd,Kranti Transport,Not Match,,MISMATCH,20.0,SADASHIVA TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5865,2478542,8e51d6e711074969,Kranti Transport,Not Match,,MISMATCH,43.0,SADASHIVA TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5869,2478958,66d122bcc7a9fc13,Kranti Transport,Not Match,,MISMATCH,20.0,SADASHIVA TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5872,2479167,c95f38d02d6491b3,Kranti Transport,Not Match,,MISMATCH,40.0,SRI KURUMURTHI TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5874,2479170,b68ba8f0f941d310,Kranti Transport,Not Match,,MISMATCH,40.9,SWAGAT ROADWAYS,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5877,2479183,d64b30f8b4c4ded0,Kranti Transport,Not Match,,MISMATCH,44.8,SADASHIVA TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5878,2479184,d815aafd386c26ab,Kranti Transport,Not Match,,MISMATCH,20.0,SADASHIVA TRANSmoOvimca,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5884,2479228,4bf7c13e796cacde,Kranti Transport,Not Match,,MISMATCH,40.0,SRI,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5885,2479244,82afc7f5da91ca12,Kranti Transport,Not Match,,MISMATCH,20.0,SADASHIVA TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5886,2479247,bac7cded01e93f80,Kranti Transport,Not Match,,MISMATCH,40.0,SRI KURUMURTHI TRANSPORT,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5891,2479269,af224064e030311f,Kranti Transport,Not Match,,MISMATCH,20.0,Aravind Metpally Transport,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5892,2479272,5987154c889d67f0,Kranti Transport,Not Match,,MISMATCH,33.1,Mahalaxmi Transport,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5901,2479297,aba69e89aa144dcf,Kranti Transport,Not Match,,MISMATCH,40.0,SRI KARTHIKEYA,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5902,2479319,4f73cfa38267a03a,Kranti Transport,Not Match,,MISMATCH,34.8,SWAGAT ROAD WAYS,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5903,2479413,382bbe25a620f14b,Kranti Transport,Not Match,,MISMATCH,33.1,Mahalaxmi Transport,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5906,2480288,5c0f6f5b6abd69ff,Kranti Transport,Not Match,,MISMATCH,20.0,SADASHIVA,Not Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5740,2473032,1020e681c16b7fb1,SWAGATH,Match,,MATCH,100.0,SWAGAT ROAD WAYS,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5784,2475576,bd58ffa1010f3be0,MAHALAXMI,Match,,MATCH,100.0,Mdhdlaxmi Transport,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5788,2475595,88206a3dd1bf3891,MAHALAXMI,Match,,MATCH,100.0,Mdhdlaxmi Transport,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5793,2475631,3d0e85a0a7584578,SWAGATH,Match,,MATCH,100.0,SWAGAT ROADWAYS,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5796,2475760,7dae3024653a48a3,SADA SHIVA,Match,,MATCH,99.0,SADASHIVA TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5797,2475772,5c8800f9ed876f48,SADA SHIVA,Match,,MATCH,99.0,SADASHIVA TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5805,2476064,39d76cd7428ad0ca,ARAVIND METPALLY TRANSPORT,Match,,MATCH,100.0,@ravind Hetpolly Tronsport,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5806,2476065,6653464d83e768c9,MARUTHI,Match,,MATCH,100.0,SRI MARUTHI TRANSPORT.CO.,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5808,2476509,3ca148bfff65f214,MARUTHI,Match,,MATCH,100.0,SRI MARUTHI TRANSPORT.CO,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5810,2476513,9090811aef6f3dd8,MARUTHI,Match,,MATCH,100.0,SRI MARUTHI TRANSPORT.CO,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5812,2477029,0cf7b4397dd6a1f5,SWAGATH,Match,,MATCH,100.0,SWAGAT ROAD WAYS,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5813,2477030,a1cc52f2feaaaee1,SWAGATH,Match,,MATCH,100.0,SWAGAT ROADWAYS,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5822,2477227,8adab631ae8b9ec3,MARUTHI,Match,,MATCH,100.0,SRI MARUTHI TRANSPORT CO,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5833,2477774,93e5187f9b21a5be,ARAVIND METPALLY TRANSPORT,Match,,MATCH,99.0,Grdvind Metpollvsrromsport,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5835,2477777,c80de111ab739609,ARAVIND METPALLY TRANSPORT,Match,,MATCH,100.0,Grovind Metpollweatar-smuoort,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5839,2478269,52ce223281669dcc,SADA SHIVA,Match,,MATCH,95.0,SADASHIVA TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5844,2478278,b0b77abe91222525,MARUTHI,Match,,MATCH,100.0,SRI MARUTHI TRANSPORT.CO,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5846,2478313,3fe9176e86e042b2,ARAVIND METPALLY TRANSPORT,Match,,MATCH,99.0,(SANDEEP) Aravind Motpally Transport,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5848,2478318,284c403c2c5a0d3b,MAHALAXMI,Match,,MATCH,100.0,Mdholoxma,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5852,2478486,50af61bc1d001c2d,SWAGATH,Match,,MATCH,100.0,SWAGAT ROAD WAYS,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5853,2478487,a49189f1a86b12fa,ARAVIND METPALLY TRANSPORT,Match,,MATCH,99.0,COMMON SERVICE,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5854,2478488,af469197d2e35d8f,ARAVIND METPALLY TRANSPORT,Match,,MATCH,99.0,(SANDEEP) Aravind Motpally Transport,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5868,2478956,2c5b0a7ec75a0abe,MAHALAXMI,Match,,MATCH,100.0,Mahalaxmi Transport,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5873,2479169,9b71cf59775e968b,SADA SHIVA,Match,,MATCH,99.0,SADASHIVA TRANSPORT,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5875,2479172,1794233d3347e55e,MARUTHI,Match,,MATCH,100.0,SRI MARUTHI TRANSPORT.CO,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5879,2479185,8ee4585c42acef27,SADA SHIVA,Match,,MATCH,90.0,SADASHIVA TRdcbsSscorOurerr,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5880,2479211,df88a86005c4ae1e,MAHALAXMI,Match,,MATCH,100.0,Hdholaxmi Trobsport,Matched
+2026-10-23,lr_verification_20261022_083258.xlsx,UITLH1-27-5882,2479214,bbb392bd1eaf3356,SADA SHIVA,Match,,MATCH,95.0,SADASHIVA TRANSPORT,Matched

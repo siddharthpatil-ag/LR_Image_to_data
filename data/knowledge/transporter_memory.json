@@ -33,6 +33,9 @@
    "national transport kompany": 5,
    "national transport komvpany": 1
   },
+  "darani": {
+   "sadasiva": 1
+  },
   "durga parkel": {
    "saht agenkies": 1
   },
@@ -60,6 +63,7 @@
    "sankar transport": 1
   },
   "harda indor roadvays": {
+   "dakend": 1,
    "dines agraval": 1,
    "dines agve": 1
   },
@@ -112,8 +116,23 @@
   },
   "kranti transport": {
    "ami": 1,
-   "sri": 1,
-   "svhg t": 1
+   "aravind metpaly transport": 2,
+   "badrakali transport": 2,
+   "dely parkfl servikes": 1,
+   "dkms markuk fsk": 1,
+   "mahalaksmi transport": 4,
+   "sadasiva": 1,
+   "sadasiva transmuvimka": 1,
+   "sadasiva transport": 11,
+   "sri": 2,
+   "sri kartikeya": 2,
+   "sri kurumurti transport": 4,
+   "sri lrkshi durga pirkel servike": 1,
+   "sri ram mini transport": 1,
+   "svagat road vays": 3,
+   "svagat roadvays": 2,
+   "svhg t": 1,
+   "venkatesvara": 1
   },
   "kurumurty": {
    "transport kontrators regulab putknaganvlderabad 7o": 1
@@ -129,6 +148,9 @@
   "m p transport": {
    "emapi transavej": 1
   },
+  "ma bijasan transport ko": {
+   "sanskriti krisi seva": 1
+  },
   "ma reva transport ko": {
    "patekl": 1
   },
@@ -139,8 +161,11 @@
    "nit krisi sena kendra": 1,
    "patel bij bandar": 1
   },
+  "mahalaksmi": {
+   "sri kartikeya transport": 1
+  },
   "manju sri transport": {
-   "manisa road transport": 3
+   "manisa road transport": 6
   },
   "maruti": {
    "kosignor mislink": 1
@@ -185,7 +210,7 @@
    "purvekal logistik solution": 1
   },
   "nev ram sing ken sing and kompany": {
-   "patidarekspres": 1
+   "patidarekspres": 2
   },
   "nev vijayajanaki dely parkel": {
    "70aybilro": 1,
@@ -208,6 +233,9 @@
    "sri venkata rniana parkel servikes": 1,
    "srihariparkelserviken": 1,
    "transport pvt limitedt2": 1
+  },
+  "nikose transport": {
+   "dld primary order rabi": 1
   },
   "noganvadar transport": {
    "giebkeg": 1
@@ -254,7 +282,10 @@
   },
   "sada siva": {
    "gravind metpdly tronspork": 1,
-   "leratransport": 1
+   "gravind metpoly tronsport": 1,
+   "leratransport": 1,
+   "s dps": 1,
+   "sri laksmi durga parkel servike": 1
   },
   "satis roadlines": {
    "davanalary": 1,
@@ -284,7 +315,8 @@
    "anand guds keriyar": 1
   },
   "sri mahalaksmi": {
-   "grovind metpaly transport": 1
+   "grovind metpaly transport": 1,
+   "prabakar42o3 gmelkom": 1
   },
   "sri niramal logistiks": {
    "bejane kala": 1,
@@ -315,19 +347,23 @@
   },
   "svagat": {
    "4siva": 1,
-   "badrakali transport": 1,
-   "bgbrgkgli trgnsport": 1
+   "badrakali transport": 3,
+   "bgbrgkgli trgnsport": 1,
+   "ie": 1,
+   "nrnurd o surbiriyal": 1
   },
   "tarana golden": {
    "manoj road lines": 1
   },
   "te publik guds kariers": {
+   "dtr": 53,
    "grkarge": 1,
+   "gud karier": 1,
    "maruti motor transport ko pvt ltd": 5
   },
   "va transport": {
    "nats": 1,
-   "nikose transport akola": 1
+   "nikose transport akola": 11
   },
   "vali transport": {
    "batina dely parkel servike": 1,
@@ -346,11 +382,19 @@
    "transporter": "mina enterprises",
    "verdict": "Match"
   },
+  "00cfeba3cf9c7eb9": {
+   "transporter": "nev ajay yavatmal",
+   "verdict": "Match"
+  },
   "00ecb7aea4821a34": {
    "verdict": "Not an LR"
   },
   "010d4316e898eeab": {
    "transporter": "mina enterprises",
+   "verdict": "Match"
+  },
+  "012e099f79d6d523": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "01c36e5c2bad307b": {
@@ -373,6 +417,10 @@
    "transporter": "m p transport",
    "verdict": "Not Match"
   },
+  "02b37e524b91d9b8": {
+   "transporter": "sri devnarayan road lines",
+   "verdict": "Match"
+  },
   "02c13faa5bcb70b7": {
    "transporter": "for vays transport",
    "verdict": "Match"
@@ -383,6 +431,10 @@
   },
   "02ea1b0ec140d1b8": {
    "transporter": "sivani logistiks",
+   "verdict": "Match"
+  },
+  "03006c678397be9f": {
+   "transporter": "mungiya transport",
    "verdict": "Match"
   },
   "031ef79b368f1b6c": {
@@ -409,8 +461,16 @@
    "transporter": "mina enterprises",
    "verdict": "Match"
   },
+  "03ec5d2a9c06c87b": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "03f9c435414cbf3c": {
    "transporter": "jay hanuman transport",
+   "verdict": "Match"
+  },
+  "0456d8390d090547": {
+   "transporter": "nikose transport",
    "verdict": "Match"
   },
   "045c8c96b2fa7ed1": {
@@ -429,9 +489,33 @@
    "transporter": "nikose transport",
    "verdict": "Match"
   },
+  "04ceb058f00de5b0": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "04e2d8a7d12cf1ea": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
+  "04f75eb1dec9d391": {
+   "transporter": "sajapur golden loha mandi",
+   "verdict": "Match"
+  },
+  "050e83be4555c667": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
   "0566bb75e869b98c": {
    "transporter": "noganvadar transport",
    "verdict": "Not Match"
+  },
+  "0613d88ba383a215": {
+   "transporter": "sri ganes karier",
+   "verdict": "Match"
+  },
+  "061d2fef5385e1f0": {
+   "transporter": "nev ajay yavatmal",
+   "verdict": "Match"
   },
   "06cb5ca0a9550919": {
    "transporter": "aravind metpaly transport",
@@ -447,6 +531,10 @@
   },
   "070e3b3ef1fec7f5": {
    "transporter": "katusyam transport",
+   "verdict": "Match"
+  },
+  "07220ba4fac66885": {
+   "transporter": "nikose transport",
    "verdict": "Match"
   },
   "074f8f1e7de06697": {
@@ -497,6 +585,10 @@
    "transporter": "om transport jbl",
    "verdict": "Match"
   },
+  "08d35f97216ad563": {
+   "transporter": "dn transport",
+   "verdict": "Match"
+  },
   "0903e7e7e22bf067": {
    "transporter": "se baba transport buldana",
    "verdict": "Match"
@@ -517,16 +609,36 @@
    "transporter": "satis roadlines",
    "verdict": "Match"
   },
+  "0a00cfe5c1f03a3d": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
+  },
   "0a14ad819f64b6b2": {
    "transporter": "for vays transport",
    "verdict": "Not Match"
+  },
+  "0a73341509005f74": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
   },
   "0a97f4931ff48ea9": {
    "transporter": "bajrangbali roadlines",
    "verdict": "Match"
   },
+  "0ac8f0cdb319bfe6": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "0bad3a860143b35b": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "0baf477eb30bbeb1": {
    "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "0c7c8dacb303d285": {
+   "transporter": "maharaj transport",
    "verdict": "Match"
   },
   "0c80387630ec8b6c": {
@@ -540,6 +652,18 @@
   "0ccdfb696c452c03": {
    "transporter": "virabdresvara parkel karier",
    "verdict": "Match"
+  },
+  "0cd5da5d4d5d207b": {
+   "transporter": "anjani transport",
+   "verdict": "Match"
+  },
+  "0cf7b4397dd6a1f5": {
+   "transporter": "svagat",
+   "verdict": "Match"
+  },
+  "0d1116ec73b8d9f1": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
   },
   "0d11f4cacafa1f60": {
    "transporter": "katusyam transport",
@@ -597,6 +721,10 @@
    "transporter": "sidivinayak transport",
    "verdict": "Match"
   },
+  "0eda4783e18a5700": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "0f129fdd0411ef82": {
    "transporter": "nikose transport",
    "verdict": "Match"
@@ -613,12 +741,24 @@
    "transporter": "maharaj transport",
    "verdict": "Match"
   },
+  "0fce1e1ac0098022": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
+  },
+  "0fe48953cfd01814": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "0ff296c65ea1149b": {
    "transporter": "katusyam transport",
    "verdict": "Match"
   },
   "0ffb7802c68e20d9": {
    "transporter": "luknov sonoli road karir",
+   "verdict": "Match"
+  },
+  "1020e681c16b7fb1": {
+   "transporter": "svagat",
    "verdict": "Match"
   },
   "10357acd82f99dd5": {
@@ -629,12 +769,20 @@
    "transporter": "tarana golden",
    "verdict": "Match"
   },
+  "10b3ea145da80e38": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "10de4cd657df4f8d": {
    "transporter": "mina enterprises",
    "verdict": "Not Match"
   },
   "10e364afb10a1667": {
    "transporter": "karvi banda transport",
+   "verdict": "Not Match"
+  },
+  "10e9442ed606af26": {
+   "transporter": "kranti transport",
    "verdict": "Not Match"
   },
   "1139d760330cb7e5": {
@@ -645,6 +793,10 @@
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
   },
+  "11a48530993f11e9": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
   "11ab00029f514125": {
    "transporter": "vali transport",
    "verdict": "Not Match"
@@ -653,8 +805,16 @@
    "transporter": "nemavar transport",
    "verdict": "Match"
   },
+  "1204500ee3c2fc10": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "1213256dd6ec96cb": {
    "transporter": "maharaj transport",
+   "verdict": "Match"
+  },
+  "121ad56b569b42c9": {
+   "transporter": "sri ganes karier",
    "verdict": "Match"
   },
   "12250fafd127b5d8": {
@@ -669,12 +829,24 @@
    "transporter": "sri devnarayan road lines",
    "verdict": "Match"
   },
+  "1235180f135ba87a": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "124150f1c9fddc8f": {
    "transporter": "mina enterprises",
    "verdict": "Not Match"
   },
   "12718194168a91da": {
    "transporter": "sri subam kargo movers",
+   "verdict": "Match"
+  },
+  "128d21621a0cbba5": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "129da68ebe85df13": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "12f5d55f5ab3d9a4": {
@@ -684,6 +856,14 @@
   "1384a2f154685751": {
    "transporter": "al bihar ekspres kargo movers",
    "verdict": "Not Match"
+  },
+  "13bdbfeb4585a6a9": {
+   "transporter": "sri niramal logistiks",
+   "verdict": "Match"
+  },
+  "1440daaa11d481dd": {
+   "transporter": "se baba transport buldana",
+   "verdict": "Match"
   },
   "14861284bc40dd57": {
    "transporter": "for vays transport",
@@ -695,6 +875,10 @@
   },
   "14b4715d8a735113": {
    "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "1531454dd89e0b2f": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "1535cdb637926b4d": {
@@ -721,12 +905,28 @@
    "transporter": "repur guds transport",
    "verdict": "Match"
   },
+  "1664f04bdba342d8": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
+  "16c027c85dae6b91": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "16c34b2a040d2580": {
    "transporter": "anand guds transport",
    "verdict": "Match"
   },
   "16d82b4db3107d41": {
    "transporter": "sri niramal logistiks",
+   "verdict": "Not Match"
+  },
+  "16e85cf6d4a6d6dd": {
+   "transporter": "va transport",
+   "verdict": "Not Match"
+  },
+  "16ec6408ef29dc50": {
+   "transporter": "te publik guds kariers",
    "verdict": "Not Match"
   },
   "16ff4ed145cdbc95": {
@@ -749,6 +949,14 @@
    "transporter": "sri devnarayan road lines",
    "verdict": "Match"
   },
+  "176e4d2483ac8515": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "1794233d3347e55e": {
+   "transporter": "maruti",
+   "verdict": "Match"
+  },
   "17b6d1bdacb0ffb6": {
    "transporter": "satis roadlines",
    "verdict": "Not Match"
@@ -761,8 +969,20 @@
    "transporter": "mina enterprises",
    "verdict": "Not Match"
   },
+  "1804585537c825ea": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "18156488a0726c1f": {
    "transporter": "senat transport",
+   "verdict": "Match"
+  },
+  "18b1e90765cc619c": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
+  "18e79b033dfc45f7": {
+   "transporter": "nikose transport",
    "verdict": "Match"
   },
   "18fd8caae2bdb273": {
@@ -775,6 +995,10 @@
   },
   "1913d63886d8e45d": {
    "transporter": "himansu roadlines",
+   "verdict": "Match"
+  },
+  "192dc0a7b7afa390": {
+   "transporter": "nikose transport",
    "verdict": "Match"
   },
   "198f6e7e18c29186": {
@@ -800,6 +1024,10 @@
   "1a4149aafb4d325e": {
    "verdict": "Not an LR"
   },
+  "1a49a2e730759162": {
+   "transporter": "patidar transport kompany",
+   "verdict": "Match"
+  },
   "1a6e9a7d1d915979": {
    "transporter": "om transport jbl",
    "verdict": "Not Match"
@@ -811,6 +1039,10 @@
   "1a7491bfcccfcbbc": {
    "transporter": "for vays transport",
    "verdict": "Not Match"
+  },
+  "1ae6e91c0af2c0c6": {
+   "transporter": "sahaj transport",
+   "verdict": "Match"
   },
   "1ae81db60ec6eb71": {
    "transporter": "sri vidyasagar transport",
@@ -832,6 +1064,10 @@
    "transporter": "kamla kvik",
    "verdict": "Match"
   },
+  "1bb195d5aacaa2f3": {
+   "transporter": "harda indore roadvays",
+   "verdict": "Match"
+  },
   "1bb3c668c51346d3": {
    "transporter": "jay hanuman transport",
    "verdict": "Match"
@@ -848,8 +1084,16 @@
    "transporter": "nev ajay yavatmal",
    "verdict": "Match"
   },
+  "1c01d5afddfab8d1": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "1c2236668ee9a33b": {
    "transporter": "virabdresvara parkel karier",
+   "verdict": "Not Match"
+  },
+  "1c848b82ba1f95ca": {
+   "transporter": "te publik guds kariers",
    "verdict": "Not Match"
   },
   "1c8843e5c2174aa0": {
@@ -872,6 +1116,14 @@
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
   },
+  "1d5fcf865dff8a9c": {
+   "transporter": "bajrangbali roadlines",
+   "verdict": "Match"
+  },
+  "1d7a108097b5a007": {
+   "transporter": "sri niramal logistiks",
+   "verdict": "Match"
+  },
   "1d9bf8c593069323": {
    "transporter": "tarana golden",
    "verdict": "Match"
@@ -882,6 +1134,10 @@
   },
   "1e4bf49935aa85a8": {
    "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "1e5fdef13744a78d": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "1e75de7c8d2ae7ea": {
@@ -900,8 +1156,16 @@
    "transporter": "radekrisna transport",
    "verdict": "Match"
   },
+  "1ecb2e6a384ee0a1": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "1eec5b1444061a7e": {
    "verdict": "Not an LR"
+  },
+  "1f16759067105865": {
+   "transporter": "svagat",
+   "verdict": "Not Match"
   },
   "1f2c5f1d532f731b": {
    "transporter": "luknov sonoli road karir",
@@ -954,9 +1218,24 @@
   "223603eaf058726b": {
    "verdict": "Not an LR"
   },
+  "224bb83dd01201fc": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "226747eaeb03fa0a": {
    "transporter": "maharaj transport",
    "verdict": "Match"
+  },
+  "22a3c97a2a16b64b": {
+   "transporter": "himansu roadlines",
+   "verdict": "Match"
+  },
+  "22ad6239530fd345": {
+   "transporter": "sivani logistiks",
+   "verdict": "Match"
+  },
+  "22f302466162ec1e": {
+   "verdict": "Private vehicle"
   },
   "233cba6d62cd4e3c": {
    "transporter": "mina enterprises",
@@ -1006,6 +1285,10 @@
    "transporter": "bajrangbali roadlines",
    "verdict": "Match"
   },
+  "24a8fb03fdc631d4": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "24e5ddceaf3a5965": {
    "transporter": "bajrangbali roadlines",
    "verdict": "Match"
@@ -1013,6 +1296,10 @@
   "24e6301d4583e3d5": {
    "transporter": "sivani logistiks",
    "verdict": "Not Match"
+  },
+  "24f4c7b63d36b433": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
   },
   "2535f06ca27ff4f7": {
    "transporter": "guda matador transport",
@@ -1026,6 +1313,10 @@
    "transporter": "mina enterprises",
    "verdict": "Match"
   },
+  "2673a4231c11db3e": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "26a058b1f0f8a1c1": {
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
@@ -1033,6 +1324,18 @@
   "26b6ead0afa1a3dc": {
    "transporter": "sri venkata ramana parkel servike",
    "verdict": "Not Match"
+  },
+  "26dc86e7e07a3136": {
+   "transporter": "maharaj transport",
+   "verdict": "Match"
+  },
+  "27065d2a7209ec30": {
+   "transporter": "sital transport",
+   "verdict": "Match"
+  },
+  "2712ac3b5098426d": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
   },
   "271531a238f752d0": {
    "transporter": "al bihar ekspres kargo movers",
@@ -1050,8 +1353,20 @@
    "transporter": "jay hanuman transport",
    "verdict": "Match"
   },
+  "28153f4b923f3499": {
+   "transporter": "mahalaksmi",
+   "verdict": "Not Match"
+  },
+  "284c403c2c5a0d3b": {
+   "transporter": "mahalaksmi",
+   "verdict": "Match"
+  },
   "2866138839f463c3": {
    "transporter": "nirmal se transport",
+   "verdict": "Match"
+  },
+  "28a292e42db26e95": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "28c6af47e0030134": {
@@ -1070,8 +1385,16 @@
    "transporter": "jay hanuman transport",
    "verdict": "Match"
   },
+  "298e1254f01660ff": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
+  },
   "29e948db2a926b41": {
    "transporter": "sri vidyasagar transport",
+   "verdict": "Match"
+  },
+  "2a0c574a527bd382": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "2a2c03b7305503a8": {
@@ -1086,8 +1409,16 @@
    "transporter": "sri niramal logistiks",
    "verdict": "Not Match"
   },
+  "2a886d9b2a702877": {
+   "transporter": "maharaj transport",
+   "verdict": "Match"
+  },
   "2a8ed403cf444d6a": {
    "verdict": "No name on LR"
+  },
+  "2ab11ae887b8cf4d": {
+   "transporter": "himansu roadlines",
+   "verdict": "Match"
   },
   "2ad0e4aa685eb9be": {
    "transporter": "raja transport kompany",
@@ -1101,8 +1432,16 @@
    "transporter": "falodi transport",
    "verdict": "Match"
   },
+  "2b2212114cbbefa8": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "2b4e0bd6ecead203": {
    "transporter": "sri devnarayan road lines",
+   "verdict": "Match"
+  },
+  "2bf9ec133f2a560c": {
+   "transporter": "sri bajrang road lines",
    "verdict": "Match"
   },
   "2c430c9fe83911de": {
@@ -1112,6 +1451,14 @@
   "2c4f6329219caf8c": {
    "transporter": "mahadev guds karier",
    "verdict": "Not Match"
+  },
+  "2c5b0a7ec75a0abe": {
+   "transporter": "mahalaksmi",
+   "verdict": "Match"
+  },
+  "2ca6222917da2cc7": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
   },
   "2cbee69363f50e24": {
    "transporter": "hindustan roadlines",
@@ -1133,8 +1480,16 @@
    "transporter": "sidivinayak logistiks",
    "verdict": "Match"
   },
+  "2ed958986386e570": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
   "2edaf89aadf6578c": {
    "transporter": "mina enterprises",
+   "verdict": "Match"
+  },
+  "2ef56e830f17489d": {
+   "transporter": "for vays transport",
    "verdict": "Match"
   },
   "2f1e5740eb1e32d1": {
@@ -1157,8 +1512,16 @@
    "transporter": "se baba transport buldana",
    "verdict": "Match"
   },
+  "2fcf95e337f77157": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "2fd69f4654fbcf25": {
    "transporter": "vijay kargo movers",
+   "verdict": "Match"
+  },
+  "2fd8b8bc16b40cd8": {
+   "transporter": "sri bajrang road lines",
    "verdict": "Match"
   },
   "2fea8be65d97443a": {
@@ -1213,9 +1576,21 @@
    "transporter": "hindustan roadlines",
    "verdict": "Not Match"
   },
+  "31e528749406595a": {
+   "transporter": "harda indor roadvays",
+   "verdict": "Match"
+  },
+  "31e9eff8cbfcfde1": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "32038e74e8125d65": {
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
+  },
+  "3212f3d2309c1b02": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
   },
   "325c605ed7967b4e": {
    "transporter": "sidivinayak transport",
@@ -1233,6 +1608,10 @@
    "transporter": "maharaj transport",
    "verdict": "Match"
   },
+  "332b0ef00b556702": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
+  },
   "333cf075354d619a": {
    "transporter": "guda matador transport",
    "verdict": "Match"
@@ -1240,6 +1619,10 @@
   "3361fd9073c85892": {
    "transporter": "mina enterprises",
    "verdict": "Not Match"
+  },
+  "3363f9e4c9103316": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
   },
   "336f406ba07ced91": {
    "transporter": "sri bajrang road lines",
@@ -1261,6 +1644,10 @@
    "transporter": "parak guds transport",
    "verdict": "Match"
   },
+  "341f4cfd3229a3f6": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
+  },
   "34d9eddc29ede3d0": {
    "transporter": "nev vijayajanaki dely parkel",
    "verdict": "Not Match"
@@ -1268,6 +1655,10 @@
   "34dc03fcf5d6a29c": {
    "transporter": "for vays transport",
    "verdict": "Match"
+  },
+  "350b038ef9c260e9": {
+   "transporter": "va transport",
+   "verdict": "Not Match"
   },
   "35283e84145109ed": {
    "transporter": "al bihar ekspres kargo movers",
@@ -1289,6 +1680,10 @@
    "transporter": "mina enterprises",
    "verdict": "Not Match"
   },
+  "360f29e6031fb3c7": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "3633aff693fa4c59": {
    "transporter": "al bihar ekspres kargo movers",
    "verdict": "Not Match"
@@ -1299,6 +1694,10 @@
   },
   "36a11266c074269e": {
    "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "36a4804e16d8121a": {
+   "transporter": "se baba transport buldana",
    "verdict": "Match"
   },
   "36b5bbf5f7efb763": {
@@ -1317,6 +1716,10 @@
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
   },
+  "382bbe25a620f14b": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "38527ea2a9c1d6f5": {
    "transporter": "ravindra transport",
    "verdict": "Match"
@@ -1327,6 +1730,10 @@
   },
   "38b0873def22481e": {
    "transporter": "nev vijayajanaki dely parkel",
+   "verdict": "Not Match"
+  },
+  "38b8f167eff3f91a": {
+   "transporter": "te publik guds kariers",
    "verdict": "Not Match"
   },
   "38c7910bd7771a9b": {
@@ -1344,17 +1751,53 @@
   "39306ce6cce934d2": {
    "verdict": "Not an LR"
   },
+  "39391bf080463672": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "39565b077bb95fff": {
    "transporter": "laksmangarh govindgarh transport kompany",
+   "verdict": "Match"
+  },
+  "395d5c09e588e8db": {
+   "transporter": "anjani transport",
+   "verdict": "Match"
+  },
+  "39b04e14d9a056b3": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "39d76cd7428ad0ca": {
+   "transporter": "aravind metpaly transport",
    "verdict": "Match"
   },
   "39e05d60aa0e0585": {
    "transporter": "mina enterprises",
    "verdict": "Match"
   },
+  "3a3b2d63afb6a8bb": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
   "3a8bd9f82ccf28f7": {
    "transporter": "saran transport",
    "verdict": "Match"
+  },
+  "3a947dd9eb1e27a7": {
+   "transporter": "sada siva",
+   "verdict": "Not Match"
+  },
+  "3abd39552a625231": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "3adf91927abcc98c": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "3af6cdbe38aa83b8": {
+   "transporter": "va transport",
+   "verdict": "Not Match"
   },
   "3b10a0453656e29a": {
    "transporter": "mina enterprises",
@@ -1362,6 +1805,10 @@
   },
   "3b1950e8967bf76b": {
    "transporter": "se baba transport buldana",
+   "verdict": "Match"
+  },
+  "3b50a49d05845b22": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "3b824ca94dec28e5": {
@@ -1372,9 +1819,25 @@
    "transporter": "sahaj transport",
    "verdict": "Match"
   },
+  "3bf2c30753b624af": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
   "3c0ca8102b7fad90": {
    "transporter": "mina enterprises",
    "verdict": "Not Match"
+  },
+  "3c26f14a86365c41": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "3ca148bfff65f214": {
+   "transporter": "maruti",
+   "verdict": "Match"
+  },
+  "3d0e85a0a7584578": {
+   "transporter": "svagat",
+   "verdict": "Match"
   },
   "3d3a8de4e1e1ba76": {
    "transporter": "luknov sonoli road karir",
@@ -1382,6 +1845,14 @@
   },
   "3d3d880845768203": {
    "transporter": "satkar transport",
+   "verdict": "Match"
+  },
+  "3d53e8da73272077": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
+  "3d879a9f4fe59b4b": {
+   "transporter": "pakore golden transport",
    "verdict": "Match"
   },
   "3d8b1fee2358ab0d": {
@@ -1398,6 +1869,18 @@
   },
   "3de59ce5e79b2586": {
    "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "3df62f04eced66ec": {
+   "transporter": "harda indor roadvays",
+   "verdict": "Not Match"
+  },
+  "3e0a44a66a9e8ca6": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
+  "3e253934758ae81f": {
+   "transporter": "sidivinayak logistiks",
    "verdict": "Match"
   },
   "3e484204134fff3b": {
@@ -1424,6 +1907,10 @@
    "transporter": "mina enterprises",
    "verdict": "Match"
   },
+  "3ecd7298573287cd": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "3f18c45b256e49e7": {
    "transporter": "for vays transport",
    "verdict": "Match"
@@ -1436,8 +1923,16 @@
    "transporter": "nikose transport",
    "verdict": "Match"
   },
+  "3f7c2fbb7b80aa71": {
+   "transporter": "sahaj transport",
+   "verdict": "Match"
+  },
   "3f842c100bfb93b8": {
    "transporter": "kranti road transport",
+   "verdict": "Match"
+  },
+  "3fe9176e86e042b2": {
+   "transporter": "aravind metpaly transport",
    "verdict": "Match"
   },
   "40034329d1c1cb46": {
@@ -1448,6 +1943,10 @@
    "transporter": "nev ajay yavatmal",
    "verdict": "Match"
   },
+  "40579e8b0602cde6": {
+   "transporter": "mata sri transport",
+   "verdict": "Match"
+  },
   "407e041d10da20bc": {
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
@@ -1456,8 +1955,20 @@
    "transporter": "se baba transport buldana",
    "verdict": "Match"
   },
+  "40c059a9c3e9be58": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "40c77eb08d2f5771": {
    "transporter": "katusyam transport",
+   "verdict": "Match"
+  },
+  "40e6b51bd3a5e701": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
+  "4182fc05f0a9f452": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "419d2f4d3bda91cd": {
@@ -1488,6 +1999,14 @@
    "transporter": "mina enterprises",
    "verdict": "Not Match"
   },
+  "42901c12d9b838c9": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
+  "42c6291192b17af1": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "42e348b57d6184ca": {
    "transporter": "ahuja road lines",
    "verdict": "Match"
@@ -1508,6 +2027,10 @@
    "transporter": "al bihar ekspres kargo movers",
    "verdict": "Not Match"
   },
+  "433b887d98e71b97": {
+   "transporter": "sri devnarayan road lines",
+   "verdict": "Match"
+  },
   "439f2c77cc65fd67": {
    "transporter": "raja santos garaj",
    "verdict": "Match"
@@ -1524,9 +2047,21 @@
    "transporter": "sidivinayak logistiks",
    "verdict": "Match"
   },
+  "43f5ba39347e8ebc": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
+  "43fb25b5b9efdd68": {
+   "transporter": "mayank roadlines",
+   "verdict": "Match"
+  },
   "44022273b39fec8a": {
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
+  },
+  "443daaa63d82e303": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
   },
   "44f10b1735038afd": {
    "transporter": "tarana golden",
@@ -1538,6 +2073,10 @@
   },
   "450fbe2d6c038d8c": {
    "transporter": "hindustan roadlines",
+   "verdict": "Match"
+  },
+  "453b791c0200bc3a": {
+   "transporter": "nikose transport",
    "verdict": "Match"
   },
   "45a9c4908b5afa15": {
@@ -1552,8 +2091,23 @@
    "transporter": "nikose transport",
    "verdict": "Match"
   },
+  "461feb31db333160": {
+   "transporter": "sidivinayak transport",
+   "verdict": "Match"
+  },
+  "46f51d6c03f51c67": {
+   "verdict": "Private vehicle"
+  },
   "4773d36d57fd9629": {
    "transporter": "mina enterprises",
+   "verdict": "Match"
+  },
+  "478cd3552d95a04a": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
+  },
+  "47a7f8e8246acb70": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "47a8be77344110a0": {
@@ -1568,6 +2122,10 @@
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
   },
+  "480429abcf697e93": {
+   "transporter": "sahaj transport",
+   "verdict": "Match"
+  },
   "48300cca259720dc": {
    "transporter": "mina enterprises",
    "verdict": "Match"
@@ -1575,6 +2133,10 @@
   "484a962f33be7240": {
    "transporter": "kranti transport",
    "verdict": "Not Match"
+  },
+  "484e4c28a70d6bf6": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
   },
   "485857757c027fa3": {
    "transporter": "maharaj transport",
@@ -1588,6 +2150,10 @@
    "transporter": "jansi golden transport",
    "verdict": "Match"
   },
+  "48e28195d1dbf3fc": {
+   "transporter": "harda indore roadvays",
+   "verdict": "Match"
+  },
   "4975b09e1b539769": {
    "transporter": "karan transport",
    "verdict": "Not Match"
@@ -1596,12 +2162,20 @@
    "transporter": "nikose transport",
    "verdict": "Match"
   },
+  "4980ca15f1879ac8": {
+   "transporter": "va transport",
+   "verdict": "Not Match"
+  },
   "49ac9ee10ddf60f5": {
    "transporter": "maharaj transport",
    "verdict": "Match"
   },
   "49c35adcbd697131": {
    "transporter": "bajrangbali roadlines",
+   "verdict": "Match"
+  },
+  "49e072df524c0d89": {
+   "transporter": "pakore golden transport",
    "verdict": "Match"
   },
   "4a3ace1ffabe7324": {
@@ -1624,16 +2198,44 @@
    "transporter": "parak guds transport",
    "verdict": "Match"
   },
+  "4b41385d5e40ef33": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "4b4601e2e7b0152b": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "4b645f3439b6d6ff": {
+   "transporter": "harda indor roadvays",
+   "verdict": "Match"
+  },
+  "4b682a0f1560f536": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "4b73875c16d0ac52": {
    "transporter": "tarana golden",
+   "verdict": "Match"
+  },
+  "4ba059d40a979324": {
+   "transporter": "for vays transport",
    "verdict": "Match"
   },
   "4ba806c6b221cd9a": {
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
   },
+  "4bcb1b882ad9519e": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "4bf07011f3a10998": {
    "transporter": "mahadev guds karier",
+   "verdict": "Not Match"
+  },
+  "4bf7c13e796cacde": {
+   "transporter": "kranti transport",
    "verdict": "Not Match"
   },
   "4c072fc76e063611": {
@@ -1668,6 +2270,10 @@
    "transporter": "harda indor roadvays",
    "verdict": "Match"
   },
+  "4cd222759307c360": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "4cd6ac909e66867d": {
    "transporter": "for vays transport",
    "verdict": "Match"
@@ -1682,6 +2288,10 @@
   },
   "4d96fbe1f7f7ef9a": {
    "transporter": "mahavir transport",
+   "verdict": "Match"
+  },
+  "4d991dfb2fc93fee": {
+   "transporter": "nikose transport",
    "verdict": "Match"
   },
   "4dbd9de76f72d7e6": {
@@ -1727,6 +2337,10 @@
   "4f66feadecf31e4c": {
    "verdict": "Not an LR"
   },
+  "4f73cfa38267a03a": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "4f7aa130120ab308": {
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
@@ -1747,9 +2361,25 @@
    "transporter": "mina enterprises",
    "verdict": "Match"
   },
+  "4fb9d11802e52480": {
+   "transporter": "jay hanuman transport",
+   "verdict": "Match"
+  },
+  "4fbe3cea0369c3dc": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "5021f1e854468070": {
+   "transporter": "sri vidyasagar transport",
+   "verdict": "Match"
+  },
   "5057b79327868eab": {
    "transporter": "al bihar ekspres kargo movers",
    "verdict": "Not Match"
+  },
+  "50af61bc1d001c2d": {
+   "transporter": "svagat",
+   "verdict": "Match"
   },
   "50d8ff79287d1620": {
    "transporter": "raja transport kompany",
@@ -1779,12 +2409,28 @@
    "transporter": "alied karying",
    "verdict": "Not Match"
   },
+  "51f9c15b44201d2e": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
+  "5203534eab8c334c": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "520483b94e36f29a": {
    "verdict": "Not an LR"
+  },
+  "52217df40d1b3dc1": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
   },
   "522bea744c6d3429": {
    "transporter": "mina enterprises",
    "verdict": "Not Match"
+  },
+  "529b658e57503b9d": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
   },
   "52a4d345af7a8cd2": {
    "transporter": "for vays transport",
@@ -1798,6 +2444,10 @@
    "transporter": "luknov sonoli road karir",
    "verdict": "Match"
   },
+  "52ce223281669dcc": {
+   "transporter": "sada siva",
+   "verdict": "Match"
+  },
   "52e7d56e7d0f2d91": {
    "transporter": "maharaj transport",
    "verdict": "Match"
@@ -1809,6 +2459,14 @@
   "531bb9603ee828ea": {
    "transporter": "himansu roadlines",
    "verdict": "Match"
+  },
+  "534d4f1a0fd275aa": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "53a3f162a69747d3": {
+   "transporter": "va transport",
+   "verdict": "Not Match"
   },
   "53dbbefc15add387": {
    "transporter": "sahaj transport",
@@ -1842,9 +2500,25 @@
    "transporter": "ma bijasan transport ko",
    "verdict": "Match"
   },
+  "54c1dca76ddcb7ed": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "555ec9e68df123ad": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "556b903dfb60db1b": {
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
+  },
+  "559e143f4939d952": {
+   "transporter": "harda indor roadvays",
+   "verdict": "Match"
+  },
+  "55ac7ae72b99ba89": {
+   "transporter": "sri balaji parkel",
+   "verdict": "Match"
   },
   "55b0171a47d80c3f": {
    "transporter": "mina enterprises",
@@ -1856,6 +2530,10 @@
   },
   "56708bba50d28b9e": {
    "transporter": "alied karying",
+   "verdict": "Not Match"
+  },
+  "56755207d2a8a944": {
+   "transporter": "kranti transport",
    "verdict": "Not Match"
   },
   "56892c9cb5053a84": {
@@ -1902,6 +2580,10 @@
    "transporter": "hindustan roadlines",
    "verdict": "Match"
   },
+  "57a611456f81930b": {
+   "transporter": "bandi kod self servike",
+   "verdict": "Match"
+  },
   "57b4c4723f3f96ec": {
    "transporter": "kranti road transport",
    "verdict": "Match"
@@ -1909,6 +2591,13 @@
   "584533d8b9860444": {
    "transporter": "karvi banda transport",
    "verdict": "Not Match"
+  },
+  "58467c758db83618": {
+   "verdict": "Private vehicle"
+  },
+  "5849bb99f1fedff5": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
   },
   "5879f6517a4413c1": {
    "transporter": "jay hanuman transport",
@@ -1922,12 +2611,20 @@
    "transporter": "kutk higvay transport kompany",
    "verdict": "Match"
   },
+  "58d7b8fe5f0e12b0": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "58ef56397da1e4d8": {
    "transporter": "bavnagar road kargo",
    "verdict": "Match"
   },
   "58f521940ad54ea4": {
    "transporter": "jay hanuman transport",
+   "verdict": "Match"
+  },
+  "58f74e715597df76": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "59061fb8d4d196f7": {
@@ -1946,9 +2643,17 @@
    "transporter": "kr golden logistiks",
    "verdict": "Match"
   },
+  "5987154c889d67f0": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "59e0c6720d31ec7e": {
    "transporter": "mina enterprises",
    "verdict": "Not Match"
+  },
+  "5a28ef5ad9d5d42d": {
+   "transporter": "himansu roadlines",
+   "verdict": "Match"
   },
   "5a592df262e804ee": {
    "transporter": "mini maruti dely parkel",
@@ -1960,6 +2665,10 @@
   },
   "5a63be7fa920fd34": {
    "transporter": "for vays transport",
+   "verdict": "Match"
+  },
+  "5a975d5b2bb79e47": {
+   "transporter": "sidivinayak logistiks",
    "verdict": "Match"
   },
   "5adf993c8bdca5c1": {
@@ -2002,6 +2711,10 @@
    "transporter": "nikose transport",
    "verdict": "Match"
   },
+  "5c0f6f5b6abd69ff": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "5c1a781bb260d976": {
    "transporter": "sankar golden transport kompany",
    "verdict": "Match"
@@ -2009,6 +2722,14 @@
   "5c2b94911edbd6f9": {
    "transporter": "sivani logistiks",
    "verdict": "Match"
+  },
+  "5c8800f9ed876f48": {
+   "transporter": "sada siva",
+   "verdict": "Match"
+  },
+  "5c9fc7142ced0a85": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
   },
   "5cb1fb87beee166e": {
    "transporter": "nev vijayajanaki dely parkel",
@@ -2020,6 +2741,10 @@
   },
   "5cf93a2b817353af": {
    "transporter": "parak guds transport",
+   "verdict": "Match"
+  },
+  "5d50c0bd7b7386c5": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "5d6fa656da1a43b1": {
@@ -2037,6 +2762,10 @@
   "5dcc7479132b7c5c": {
    "transporter": "super transport",
    "verdict": "Not Match"
+  },
+  "5de40803f4435ae5": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
   },
   "5e194a385c9108c6": {
    "transporter": "mahadev guds karier",
@@ -2078,6 +2807,10 @@
    "transporter": "super transport",
    "verdict": "Not Match"
   },
+  "5f8008daf7a3add4": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
+  },
   "5fad67fb82b7503b": {
    "transporter": "hindustan roadlines",
    "verdict": "Match"
@@ -2096,6 +2829,10 @@
   },
   "5fcba16f308ce57a": {
    "transporter": "for vays transport",
+   "verdict": "Match"
+  },
+  "5fda666e4435dbdb": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "5fe1bab21362bf5c": {
@@ -2122,6 +2859,10 @@
    "transporter": "gunjan guds karier",
    "verdict": "Match"
   },
+  "60af1564972cd34f": {
+   "transporter": "sidivinayak transport",
+   "verdict": "Match"
+  },
   "60bb2a5db6d805c0": {
    "transporter": "for vays transport",
    "verdict": "Match"
@@ -2129,6 +2870,10 @@
   "610816dcd9b76f8a": {
    "transporter": "virabdresvara parkel karier",
    "verdict": "Match"
+  },
+  "616b27a1fec5d867": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
   },
   "616b6d40cbbb069b": {
    "transporter": "raja transport kompany",
@@ -2150,16 +2895,32 @@
    "transporter": "sri devnarayan road lines",
    "verdict": "Match"
   },
+  "61bc8b8d7904ceea": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "6221bf34bc5b6d15": {
    "transporter": "mina enterprises",
+   "verdict": "Not Match"
+  },
+  "62c9bdb7d89891f9": {
+   "transporter": "te publik guds kariers",
    "verdict": "Not Match"
   },
   "62cf8a705482538f": {
    "transporter": "satis roadlines",
    "verdict": "Not Match"
   },
+  "62f94ac9b6d6e5ca": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "63471c8af0ff7920": {
    "transporter": "raja transport kompany",
+   "verdict": "Not Match"
+  },
+  "6374bd633e07abed": {
+   "transporter": "te publik guds kariers",
    "verdict": "Not Match"
   },
   "63a4ea698da3932f": {
@@ -2174,6 +2935,10 @@
    "transporter": "raj sakti",
    "verdict": "Match"
   },
+  "64455f392ffdd065": {
+   "transporter": "harda indor roadvays",
+   "verdict": "Match"
+  },
   "645613be64035686": {
    "transporter": "sri devnarayan road lines",
    "verdict": "Match"
@@ -2184,6 +2949,10 @@
   },
   "6497f7e14a4f2628": {
    "transporter": "sidivinayak transport",
+   "verdict": "Match"
+  },
+  "64b3e2f13a59e0b8": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "64ce79fabacf254c": {
@@ -2206,6 +2975,10 @@
    "transporter": "sri devnarayan road lines",
    "verdict": "Match"
   },
+  "6572eb7c0e2010f0": {
+   "transporter": "sidivinayak transport",
+   "verdict": "Match"
+  },
   "65893ec995bd9336": {
    "transporter": "luv kus transport",
    "verdict": "Not Match"
@@ -2214,12 +2987,32 @@
    "transporter": "nikose transport",
    "verdict": "Match"
   },
+  "65e76bf8bf0d5480": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
+  "6653464d83e768c9": {
+   "transporter": "maruti",
+   "verdict": "Match"
+  },
+  "6689249405613d72": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "66a4c3eef779163f": {
    "transporter": "for vays transport",
    "verdict": "Not Match"
   },
+  "66bbd441a05a1a29": {
+   "transporter": "nev ajay yavatmal",
+   "verdict": "Match"
+  },
   "66caa7c2e85f76ff": {
    "transporter": "sri mahalaksmi",
+   "verdict": "Not Match"
+  },
+  "66d122bcc7a9fc13": {
+   "transporter": "kranti transport",
    "verdict": "Not Match"
   },
   "6721af2197025c58": {
@@ -2228,6 +3021,26 @@
   },
   "6753e400cbc3d93c": {
    "transporter": "for vays transport",
+   "verdict": "Match"
+  },
+  "678772e748b504b4": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "67928a9a116718a9": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "67a0b0506df77662": {
+   "transporter": "disa roadlines",
+   "verdict": "Match"
+  },
+  "68d2337e30ecd1c6": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "6903121af0ebba37": {
+   "transporter": "nikose transport",
    "verdict": "Match"
   },
   "6919fafcf0e7834d": {
@@ -2274,12 +3087,20 @@
    "transporter": "maharaj transport",
    "verdict": "Match"
   },
+  "6bbe8210555f5c52": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
+  },
   "6c143a7e9ef669d9": {
    "transporter": "jay hanuman transport",
    "verdict": "Match"
   },
   "6c2d8b4db48b859e": {
    "transporter": "jay hanuman transport",
+   "verdict": "Match"
+  },
+  "6cbc1bad409bbbe4": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "6ce8521aff485e8d": {
@@ -2298,6 +3119,10 @@
    "transporter": "sidivinayak transport",
    "verdict": "Match"
   },
+  "6dbe56411e64a4a2": {
+   "transporter": "sri bajrang road lines",
+   "verdict": "Match"
+  },
   "6dc10f9ec1b5ef42": {
    "transporter": "se baba transport buldana",
    "verdict": "Match"
@@ -2310,9 +3135,21 @@
    "transporter": "submanaglam roadvays",
    "verdict": "Match"
   },
+  "6e1a28824eca6745": {
+   "transporter": "jay hanuman transport",
+   "verdict": "Match"
+  },
+  "6e2480e713e08b8a": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "6e3b21e2c17a984c": {
    "transporter": "tarana golden",
    "verdict": "Not Match"
+  },
+  "6e3b6c2fe56ca472": {
+   "transporter": "sidivinayak transport",
+   "verdict": "Match"
   },
   "6e42d149670233a8": {
    "transporter": "ahuja road lines",
@@ -2324,6 +3161,10 @@
   },
   "6e4e408fa41c0e3a": {
    "transporter": "mina enterprises",
+   "verdict": "Not Match"
+  },
+  "6e4f1b52ec4f8547": {
+   "transporter": "te publik guds kariers",
    "verdict": "Not Match"
   },
   "6e979c30ee73c2cc": {
@@ -2358,6 +3199,18 @@
    "transporter": "asirvad roadvays",
    "verdict": "Match"
   },
+  "6f421ad41c2e0034": {
+   "transporter": "sri vinayak roadvays",
+   "verdict": "Match"
+  },
+  "6f627b6d1bb84682": {
+   "transporter": "maharaj transport",
+   "verdict": "Match"
+  },
+  "6fdc2e02181453ea": {
+   "transporter": "sri bajrang road lines",
+   "verdict": "Match"
+  },
   "6ff860e3648c84fb": {
    "transporter": "sri krisna road lines",
    "verdict": "Match"
@@ -2366,13 +3219,29 @@
    "transporter": "maharaj transport",
    "verdict": "Match"
   },
+  "703e2e99986f90b8": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "706409b0b4d2eabc": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "706c6e5721446df3": {
    "transporter": "sri devnarayan road lines",
+   "verdict": "Match"
+  },
+  "707511b134ae6bcd": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "70b15f22db0d2b9a": {
    "transporter": "al bihar ekspres kargo movers",
    "verdict": "Not Match"
+  },
+  "70bf7d6b0162fec4": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
   },
   "71343170609f40e0": {
    "transporter": "luknov sonoli road karir",
@@ -2389,6 +3258,14 @@
   "7174206210aebb6e": {
    "transporter": "super transport",
    "verdict": "Not Match"
+  },
+  "71788030da6cbb33": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "7185863a87d57686": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
   },
   "71cf2e10dd0fcb94": {
    "transporter": "mina enterprises",
@@ -2422,6 +3299,10 @@
    "transporter": "nev vijayajanaki dely parkel",
    "verdict": "Not Match"
   },
+  "72e9a50259e4c2f1": {
+   "transporter": "va transport",
+   "verdict": "Not Match"
+  },
   "731adb6424df354f": {
    "transporter": "navata road transport",
    "verdict": "Match"
@@ -2430,9 +3311,21 @@
    "transporter": "sri subam kargo movers",
    "verdict": "Match"
   },
+  "732293105efa67c2": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
+  "7347fb7c02709bed": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "735b32fdea631b95": {
    "transporter": "nikose transport",
    "verdict": "Match"
+  },
+  "73695fe4ae494c57": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
   },
   "7376857c0da9cd2c": {
    "transporter": "sidivinayak transport",
@@ -2446,9 +3339,17 @@
    "transporter": "parak guds transport",
    "verdict": "Match"
   },
+  "745d42bdb79ddd05": {
+   "transporter": "harda indor roadvays",
+   "verdict": "Match"
+  },
   "745fee959f5704db": {
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
+  },
+  "746db79cc5892ec2": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
   },
   "7493cee88df2fff4": {
    "transporter": "parak guds transport",
@@ -2458,12 +3359,28 @@
    "transporter": "sri bajrang transport",
    "verdict": "Match"
   },
+  "753ab0484b309f57": {
+   "transporter": "sri bajrang road lines",
+   "verdict": "Match"
+  },
+  "754b34d7e498f40b": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "756f9c600b321ba8": {
    "transporter": "mina enterprises",
    "verdict": "Not Match"
   },
+  "758efd49c42f50f2": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "75900e7075104edd": {
    "transporter": "katusyam transport",
+   "verdict": "Match"
+  },
+  "75c99c10ed86e6fd": {
+   "transporter": "super transport",
    "verdict": "Match"
   },
   "75daf0df01f39b14": {
@@ -2479,6 +3396,14 @@
   },
   "76bc914008e25ce6": {
    "transporter": "sada siva",
+   "verdict": "Match"
+  },
+  "76c5141b839396ee": {
+   "transporter": "maharaj transport",
+   "verdict": "Match"
+  },
+  "76f994c0f77a4fb7": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "77132bdf166bbeb0": {
@@ -2513,8 +3438,20 @@
    "transporter": "vali transport",
    "verdict": "Not Match"
   },
+  "77f8c785e8d66c63": {
+   "transporter": "sri devnarayan road lines",
+   "verdict": "Match"
+  },
   "78163cebe9ebdef2": {
    "transporter": "sunil transport",
+   "verdict": "Match"
+  },
+  "781d974cc8e7221e": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "783c7fe17634ceb9": {
+   "transporter": "sri subam kargo movers",
    "verdict": "Match"
   },
   "784f5ff91ee18bb3": {
@@ -2527,6 +3464,10 @@
   },
   "787337e15da337a4": {
    "transporter": "mina enterprises",
+   "verdict": "Match"
+  },
+  "78f9fe052feafa59": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "79237f0498cf7cbf": {
@@ -2565,6 +3506,10 @@
    "transporter": "katusyam transport",
    "verdict": "Match"
   },
+  "7ae283663bc04529": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "7ae35861477a619a": {
    "transporter": "mina enterprises",
    "verdict": "Not Match"
@@ -2577,6 +3522,10 @@
    "transporter": "ahuja road lines",
    "verdict": "Match"
   },
+  "7b3147bebe47175d": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
   "7b38d23153705bcc": {
    "transporter": "katusyam transport",
    "verdict": "Match"
@@ -2585,20 +3534,48 @@
    "transporter": "for vays transport",
    "verdict": "Match"
   },
+  "7b7b43fd5d3ff4d7": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "7b8c06fa18597f3f": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
+  "7bb3876a927fa063": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "7bbc09a6efcee488": {
    "transporter": "mina enterprises",
    "verdict": "Not Match"
+  },
+  "7bc0a60cadbbb7bb": {
+   "transporter": "sri gurunanak transport",
+   "verdict": "Match"
   },
   "7c02637cc43b2d97": {
    "transporter": "nev vijayajanaki dely parkel",
    "verdict": "Not Match"
   },
+  "7c3ed624ab750e82": {
+   "transporter": "himansu roadlines",
+   "verdict": "Match"
+  },
   "7c5a49f4c096b7b2": {
    "transporter": "himansu roadlines",
    "verdict": "Match"
   },
+  "7c7bffaa690af760": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "7c87f63439065835": {
    "transporter": "luknov sonoli road karir",
+   "verdict": "Match"
+  },
+  "7d09b25e59d25f7a": {
+   "transporter": "se baba transport buldana",
    "verdict": "Match"
   },
   "7d15ff3748a35525": {
@@ -2609,8 +3586,16 @@
    "transporter": "bajrangbali roadlines",
    "verdict": "Match"
   },
+  "7d4cf4cd5bebe9ea": {
+   "transporter": "harda indor roadvays",
+   "verdict": "Match"
+  },
   "7d96d42e8653bfd5": {
    "transporter": "jay hanuman transport",
+   "verdict": "Match"
+  },
+  "7dae3024653a48a3": {
+   "transporter": "sada siva",
    "verdict": "Match"
   },
   "7dc932c13aaf6163": {
@@ -2624,12 +3609,28 @@
    "transporter": "mina enterprises",
    "verdict": "Match"
   },
+  "7e722bff2c8f2242": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "7e74999aac804b9a": {
    "transporter": "maharaj transport",
    "verdict": "Match"
   },
+  "7e98ea44b1c46ba7": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "7eb7156435a17927": {
    "transporter": "maharaj transport",
+   "verdict": "Match"
+  },
+  "7eb83a13f4c8d359": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
+  "7ee1ba1dc981f204": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "7f0f212296ea3a82": {
@@ -2640,9 +3641,21 @@
    "transporter": "se baba transport buldana",
    "verdict": "Match"
   },
+  "7f5865927cf67742": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
+  "7f6b94d05087f94a": {
+   "transporter": "se baba transport amravati",
+   "verdict": "Match"
+  },
   "7f759ff1ed379298": {
    "transporter": "mina enterprises",
    "verdict": "Match"
+  },
+  "7fa0f5be66b5a349": {
+   "transporter": "ma bijasan transport ko",
+   "verdict": "Not Match"
   },
   "7fb357e1d0542e9f": {
    "transporter": "raja transport kompany",
@@ -2656,6 +3669,18 @@
    "transporter": "mina enterprises",
    "verdict": "Match"
   },
+  "80af4383ef6be5d5": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
+  "80ce8b14ccdfde3f": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
+  "80ee5dbc65897803": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "8124c1528d6207c7": {
    "transporter": "mina enterprises",
    "verdict": "Not Match"
@@ -2663,6 +3688,10 @@
   "817d69e84069472d": {
    "transporter": "sri niramal logistiks",
    "verdict": "Not Match"
+  },
+  "81af02bbab731d51": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
   },
   "81b93c01d958788d": {
    "transporter": "jansi golden transport",
@@ -2684,6 +3713,10 @@
    "transporter": "mina enterprises",
    "verdict": "Not Match"
   },
+  "82afc7f5da91ca12": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "82ccbd5640b7d44a": {
    "transporter": "jepur kota transport",
    "verdict": "Match"
@@ -2694,6 +3727,14 @@
   },
   "8310270692d7530e": {
    "transporter": "sivani logistiks",
+   "verdict": "Match"
+  },
+  "836a6b5beb0d61e2": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
+  "8373d0dcc52123d9": {
+   "transporter": "nikose transport",
    "verdict": "Match"
   },
   "837669a28979bbae": {
@@ -2710,6 +3751,10 @@
   },
   "846b58227d8b8e8f": {
    "transporter": "raja transport kompany",
+   "verdict": "Not Match"
+  },
+  "848eaa0193e937cc": {
+   "transporter": "nikose transport",
    "verdict": "Not Match"
   },
   "84e76222714e6831": {
@@ -2732,6 +3777,10 @@
    "transporter": "mata sri transport",
    "verdict": "Match"
   },
+  "86706cff9b456812": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "86b5790745857d05": {
    "transporter": "om transport",
    "verdict": "Match"
@@ -2739,6 +3788,10 @@
   "8745a83b3076073a": {
    "transporter": "se krupa transport",
    "verdict": "Not Match"
+  },
+  "8758444770dcb0c3": {
+   "transporter": "for vays transport",
+   "verdict": "Match"
   },
   "87713e6b8eeeb2f9": {
    "transporter": "mina enterprises",
@@ -2756,6 +3809,10 @@
    "transporter": "hindustan roadlines",
    "verdict": "Not Match"
   },
+  "87c3dc265ac34c4b": {
+   "transporter": "sri devnarayan road lines",
+   "verdict": "Match"
+  },
   "87db5789f78aa599": {
    "transporter": "vir ekspres",
    "verdict": "Match"
@@ -2768,20 +3825,48 @@
    "transporter": "jay hanuman transport",
    "verdict": "Match"
   },
+  "88206a3dd1bf3891": {
+   "transporter": "mahalaksmi",
+   "verdict": "Match"
+  },
   "8834171a814e4ec0": {
    "transporter": "se baba transport buldana",
+   "verdict": "Match"
+  },
+  "88813898286b2ff6": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
+  "8888f5bda3792f4c": {
+   "transporter": "harda indor roadvays",
    "verdict": "Match"
   },
   "8896641ed5495a3c": {
    "transporter": "super transport",
    "verdict": "Not Match"
   },
+  "88e5f872b2379119": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
+  },
   "88eb9f898cd7f6e0": {
    "transporter": "grandi transport",
    "verdict": "Not Match"
   },
+  "88f1bbb1dc77cca4": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "890e531e4c595591": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "8911f6c2b58facca": {
    "transporter": "enat fregt karier",
+   "verdict": "Match"
+  },
+  "8918122338007538": {
+   "transporter": "nikose transport",
    "verdict": "Match"
   },
   "8989a4df89633178": {
@@ -2800,13 +3885,25 @@
    "transporter": "nikose transport",
    "verdict": "Match"
   },
+  "8adab631ae8b9ec3": {
+   "transporter": "maruti",
+   "verdict": "Match"
+  },
   "8afac50805b226d8": {
    "transporter": "for vays transport",
+   "verdict": "Match"
+  },
+  "8b04a9073338675f": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "8b577127bc781a01": {
    "transporter": "nimad transport",
    "verdict": "Match"
+  },
+  "8b5e6dd8dd45f583": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
   },
   "8b63a328622c76de": {
    "transporter": "katusyam transport",
@@ -2820,6 +3917,10 @@
    "transporter": "mina enterprises",
    "verdict": "Match"
   },
+  "8bfc6e18afc63ba2": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
   "8c56cd1aa43d3d5f": {
    "transporter": "sri ganes karier",
    "verdict": "Match"
@@ -2831,6 +3932,10 @@
   "8ca19155e65d943e": {
    "transporter": "for vays transport",
    "verdict": "Match"
+  },
+  "8cc89d89eed4604e": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
   },
   "8d02d5ad054efed0": {
    "transporter": "mina enterprises",
@@ -2848,6 +3953,14 @@
    "transporter": "mina enterprises",
    "verdict": "Not Match"
   },
+  "8db3d044c68ac38d": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
+  "8db699410a39d09e": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "8dc6ecfe13d07e54": {
    "transporter": "bajrangbali roadlines",
    "verdict": "Match"
@@ -2856,13 +3969,33 @@
    "transporter": "bajrangbali roadlines",
    "verdict": "Match"
   },
+  "8e4931a63e208af2": {
+   "transporter": "bajrangbali roadlines",
+   "verdict": "Match"
+  },
   "8e50c9cc2c81d5d9": {
    "transporter": "hindustan roadlines",
    "verdict": "Not Match"
   },
+  "8e51d6e711074969": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
+  "8e8a925d151aeedf": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "8ed49708fef89a4f": {
    "transporter": "ahuja road lines",
    "verdict": "Match"
+  },
+  "8ee4585c42acef27": {
+   "transporter": "sada siva",
+   "verdict": "Match"
+  },
+  "8eebc5054d8d95d4": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
   },
   "8efd71bf8bbc2dc3": {
    "transporter": "for vays transport",
@@ -2919,6 +4052,18 @@
    "transporter": "enat fregt karier",
    "verdict": "Match"
   },
+  "906ead623b3bc088": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "9090811aef6f3dd8": {
+   "transporter": "maruti",
+   "verdict": "Match"
+  },
+  "90ab25c5bb77a367": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "91b86958434f4714": {
    "transporter": "sri devnarayan road lines",
    "verdict": "Match"
@@ -2937,6 +4082,10 @@
   },
   "9201603249ef487c": {
    "transporter": "nev ajay yavatmal",
+   "verdict": "Match"
+  },
+  "92052f6d094f9042": {
+   "transporter": "om roadlines",
    "verdict": "Match"
   },
   "922803721a854e49": {
@@ -2967,6 +4116,10 @@
    "transporter": "virabdresvara parkel karier",
    "verdict": "Match"
   },
+  "9300e83b1d01cde5": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "93144241053469e0": {
    "transporter": "om transport jbl",
    "verdict": "Match"
@@ -2979,16 +4132,48 @@
    "transporter": "satis roadlines",
    "verdict": "Match"
   },
+  "9396125a01261772": {
+   "transporter": "senat transport",
+   "verdict": "Match"
+  },
+  "939b58d88761ce2d": {
+   "transporter": "va transport",
+   "verdict": "Not Match"
+  },
   "93d0020f59204dd1": {
    "transporter": "asirvad roadvays",
+   "verdict": "Match"
+  },
+  "93e5187f9b21a5be": {
+   "transporter": "aravind metpaly transport",
    "verdict": "Match"
   },
   "9431b015ebab5512": {
    "transporter": "mina enterprises",
    "verdict": "Not Match"
   },
+  "9439c77c28580bd8": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
+  "944fe6cda611574f": {
+   "transporter": "nev ajay yavatmal",
+   "verdict": "Match"
+  },
+  "9465d01e52852aee": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "9467fd8b37016016": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "948a7ebb1e047430": {
    "transporter": "ma bijasan transport ko",
+   "verdict": "Match"
+  },
+  "94a9c0812c4b0fc8": {
+   "transporter": "maharaj transport",
    "verdict": "Match"
   },
   "94b5ebbe1b24c9a8": {
@@ -3003,12 +4188,20 @@
    "transporter": "sri bajrang road lines",
    "verdict": "Match"
   },
+  "950430565dadbffc": {
+   "transporter": "sahaj transport",
+   "verdict": "Match"
+  },
   "9536b2a658a5afd4": {
    "transporter": "bajrangbali roadlines",
    "verdict": "Match"
   },
   "956106d2ca4271f2": {
    "transporter": "for vays transport",
+   "verdict": "Match"
+  },
+  "95947392055eef6f": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "9685a1283e85c6a2": {
@@ -3019,12 +4212,20 @@
    "transporter": "virabdresvara parkel karier",
    "verdict": "Match"
   },
+  "96be46a92a09a4e0": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "96e2a94fecc42f7e": {
    "transporter": "nev ajay yavatmal",
    "verdict": "Match"
   },
   "970e9765aa8ca760": {
    "transporter": "batina dely parkel servike",
+   "verdict": "Match"
+  },
+  "9747e32b6831c7a0": {
+   "transporter": "harda indore roadvays",
    "verdict": "Match"
   },
   "9755be750a95a612": {
@@ -3043,9 +4244,17 @@
    "transporter": "katusyam transport",
    "verdict": "Match"
   },
+  "980f5e11b88a026e": {
+   "transporter": "sidivinayak transport",
+   "verdict": "Match"
+  },
   "9849b30215b73ddf": {
    "transporter": "svagat",
    "verdict": "Not Match"
+  },
+  "986c131906ac61cd": {
+   "transporter": "sri bajrang road lines",
+   "verdict": "Match"
   },
   "98ee1f3ba65179f0": {
    "transporter": "for vays transport",
@@ -3083,12 +4292,24 @@
    "transporter": "sri rani sati transport",
    "verdict": "Match"
   },
+  "9ae92c287db84447": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "9af3d28c63d37d8c": {
    "transporter": "kelas road lines",
    "verdict": "Match"
   },
+  "9b188fa054f7fee9": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "9b438d0818a1dc8f": {
    "transporter": "luknov sonoli road karir",
+   "verdict": "Match"
+  },
+  "9b71cf59775e968b": {
+   "transporter": "sada siva",
    "verdict": "Match"
   },
   "9b743447a9f9e661": {
@@ -3098,6 +4319,10 @@
   "9b8fd5a31dfc694c": {
    "transporter": "mina enterprises",
    "verdict": "Match"
+  },
+  "9babac562e6fd08e": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
   },
   "9c1f45a9c5872c39": {
    "transporter": "jay hanuman transport",
@@ -3127,8 +4352,20 @@
    "transporter": "mina enterprises",
    "verdict": "Not Match"
   },
+  "9dd0990ef7bcc88c": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
+  "9dd923078b5a7de3": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "9de3a4a60f0a0046": {
    "transporter": "jay hanuman transport",
+   "verdict": "Match"
+  },
+  "9dff6da339e88d7c": {
+   "transporter": "nev ajay yavatmal",
    "verdict": "Match"
   },
   "9e08d2db9b49262b": {
@@ -3138,6 +4375,10 @@
   "9e775aebf90fc2c7": {
    "transporter": "jay lodesvar transport",
    "verdict": "Match"
+  },
+  "9e8593ffc00e81a2": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
   },
   "9e872f639c92b58f": {
    "transporter": "mina enterprises",
@@ -3155,12 +4396,24 @@
    "transporter": "rajlaksmi transport kompany",
    "verdict": "Match"
   },
+  "9fa132eeb6bbf55f": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
+  },
+  "9fce5750056aa996": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "9ff0d199ffb2fdb3": {
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
   },
   "a06c9b6e592b6ded": {
    "transporter": "sri gurunanak transport",
+   "verdict": "Match"
+  },
+  "a0b6d7325753a211": {
+   "transporter": "se baba transport amravati",
    "verdict": "Match"
   },
   "a0e597e0dcc001be": {
@@ -3177,6 +4430,14 @@
   },
   "a1b405ade6e7c5fc": {
    "transporter": "vijay kargo movers",
+   "verdict": "Match"
+  },
+  "a1bcdd205ccc047b": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
+  "a1cc52f2feaaaee1": {
+   "transporter": "svagat",
    "verdict": "Match"
   },
   "a1d46bd2e7cb3697": {
@@ -3199,6 +4460,14 @@
    "transporter": "sidivinayak transport",
    "verdict": "Match"
   },
+  "a262b9f2b796acee": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "a26ec1f7dff06527": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "a2aff778b88b72d9": {
    "verdict": "Not an LR"
   },
@@ -3218,8 +4487,16 @@
    "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
+  "a354ba76db5eaa06": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
   "a37fb11bae47722d": {
    "transporter": "super transport",
+   "verdict": "Not Match"
+  },
+  "a394362308b10e9e": {
+   "transporter": "va transport",
    "verdict": "Not Match"
   },
   "a3a8120d57ebf541": {
@@ -3234,9 +4511,21 @@
    "transporter": "tarana golden",
    "verdict": "Match"
   },
+  "a40e31efff887934": {
+   "transporter": "svagat",
+   "verdict": "Not Match"
+  },
   "a411602f7ff7b0c5": {
    "transporter": "manju sri transport",
    "verdict": "Not Match"
+  },
+  "a4493f81252f9edb": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "a49189f1a86b12fa": {
+   "transporter": "aravind metpaly transport",
+   "verdict": "Match"
   },
   "a4b0265161da9e45": {
    "transporter": "guda matador transport",
@@ -3245,6 +4534,10 @@
   "a4bdaea3736e2b9e": {
    "transporter": "sri venkata ramana parkel servike",
    "verdict": "Not Match"
+  },
+  "a56f235f2fa270ec": {
+   "transporter": "dn transport",
+   "verdict": "Match"
   },
   "a57a011a4094931b": {
    "transporter": "for vays transport",
@@ -3277,6 +4570,14 @@
   "a61f20ed25669939": {
    "transporter": "globe ekspres transport korporation",
    "verdict": "Not Match"
+  },
+  "a6271658ff06843b": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "a645f5f9ed677c5a": {
+   "transporter": "jay hanuman transport",
+   "verdict": "Match"
   },
   "a65d1806446ae5e1": {
    "transporter": "vijay kargo movers",
@@ -3318,6 +4619,10 @@
    "transporter": "sri vidyasagar transport",
    "verdict": "Match"
   },
+  "a7c3ad84b5392a52": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "a7e5bf4d61eddc5f": {
    "transporter": "nev ajay yavatmal",
    "verdict": "Match"
@@ -3328,6 +4633,10 @@
   },
   "a869b8f0dd287ca7": {
    "verdict": "No name on LR"
+  },
+  "a889dfb80c5ab3bf": {
+   "transporter": "darani",
+   "verdict": "Not Match"
   },
   "a8d0f5f99daf7003": {
    "transporter": "mina enterprises",
@@ -3347,6 +4656,10 @@
   },
   "a9ad92d91a839635": {
    "transporter": "aravind metpaly transport",
+   "verdict": "Match"
+  },
+  "a9c70fddeedbf8b8": {
+   "transporter": "nikose transport",
    "verdict": "Match"
   },
   "a9cf345a3ca944c3": {
@@ -3381,6 +4694,10 @@
    "transporter": "mina enterprises",
    "verdict": "Match"
   },
+  "aac297816754e04b": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "aacd6281313aa0b9": {
    "transporter": "hindustan roadlines",
    "verdict": "Match"
@@ -3393,6 +4710,10 @@
    "transporter": "mini maruti dely parkel",
    "verdict": "Match"
   },
+  "aba69e89aa144dcf": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "abae444ecc6bebdd": {
    "transporter": "nirmal se transport",
    "verdict": "Match"
@@ -3401,8 +4722,16 @@
    "transporter": "karo dam guds transport",
    "verdict": "Not Match"
   },
+  "ac184634fa9802b1": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "ac39d32e6811fdaa": {
    "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "ac4428e534cc01b7": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "ac92b4d4e9fed3ae": {
@@ -3417,6 +4746,10 @@
    "transporter": "te publik guds kariers",
    "verdict": "Not Match"
   },
+  "acbf86c0f4085c4b": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "acf295340c620900": {
    "transporter": "sada siva",
    "verdict": "Match"
@@ -3424,6 +4757,10 @@
   "ad871cee52733056": {
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
+  },
+  "ad898959fad5989c": {
+   "transporter": "jay laksmi transport",
+   "verdict": "Match"
   },
   "ad9250bea5b33b45": {
    "transporter": "guda matador transport",
@@ -3449,6 +4786,9 @@
    "transporter": "se krupa transport",
    "verdict": "Not Match"
   },
+  "adf8dcdc63ae4226": {
+   "verdict": "Private vehicle"
+  },
   "ae7bf7305e0667cb": {
    "transporter": "katusyam transport",
    "verdict": "Match"
@@ -3473,12 +4813,28 @@
    "transporter": "nikose transport",
    "verdict": "Match"
   },
+  "af224064e030311f": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "af2fa8e7f362a92d": {
    "transporter": "mina enterprises",
    "verdict": "Match"
   },
+  "af469197d2e35d8f": {
+   "transporter": "aravind metpaly transport",
+   "verdict": "Match"
+  },
   "afa2e91049a740ba": {
    "transporter": "maharaj transport",
+   "verdict": "Match"
+  },
+  "afc9db2a388f77e2": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "afd0c8b8cb0b0f86": {
+   "transporter": "sidivinayak logistiks",
    "verdict": "Match"
   },
   "afeee946a27bac47": {
@@ -3505,6 +4861,18 @@
    "transporter": "luknov sonoli road karir",
    "verdict": "Match"
   },
+  "b06f3fbb1bfbe6cb": {
+   "transporter": "anjani transport",
+   "verdict": "Match"
+  },
+  "b07e57e9c312893b": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "b0b77abe91222525": {
+   "transporter": "maruti",
+   "verdict": "Match"
+  },
   "b0e16e88c7d5ce9a": {
    "transporter": "mahadev guds karier",
    "verdict": "Not Match"
@@ -3512,6 +4880,14 @@
   "b12f06d8fc3d818e": {
    "transporter": "se krupa transport",
    "verdict": "Not Match"
+  },
+  "b156cbb75769b9a9": {
+   "transporter": "se baba transport buldana",
+   "verdict": "Match"
+  },
+  "b164c13b053e5af5": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
   },
   "b16853f0b919e513": {
    "transporter": "nev ajay yavatmal",
@@ -3533,6 +4909,14 @@
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
   },
+  "b216ff0adc369fcd": {
+   "transporter": "sidivinayak transport",
+   "verdict": "Match"
+  },
+  "b21b3b21719a9fe3": {
+   "transporter": "manisa road transport",
+   "verdict": "Match"
+  },
   "b233e99ba343165f": {
    "transporter": "luknov sonoli road karir",
    "verdict": "Match"
@@ -3545,9 +4929,17 @@
    "transporter": "himansu roadlines",
    "verdict": "Match"
   },
+  "b29bce3a4c5fefe8": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "b2e4c87d7ed9baef": {
    "transporter": "puja roadlines",
    "verdict": "Match"
+  },
+  "b315b337ad2b7177": {
+   "transporter": "sri mahalaksmi",
+   "verdict": "Not Match"
   },
   "b3428de158f966f0": {
    "transporter": "saran transport",
@@ -3555,6 +4947,10 @@
   },
   "b368a5226625d5d7": {
    "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "b36eba759eb5a6f8": {
+   "transporter": "sidivinayak logistiks",
    "verdict": "Match"
   },
   "b38bf714ac1372db": {
@@ -3573,13 +4969,25 @@
    "transporter": "nev vijayajanaki dely parkel",
    "verdict": "Not Match"
   },
+  "b46e78075372beb8": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "b4873e472aa3b18e": {
    "transporter": "mahadev guds karier",
+   "verdict": "Match"
+  },
+  "b4a64c3fb1ccbcbd": {
+   "transporter": "nikose transport",
    "verdict": "Match"
   },
   "b4d7c9a42807a4f9": {
    "transporter": "nev india transline pvt ltd",
    "verdict": "Match"
+  },
+  "b4db287367086e2b": {
+   "transporter": "svagat",
+   "verdict": "Not Match"
   },
   "b4e20fc79030366a": {
    "transporter": "sidivinayak transport",
@@ -3601,6 +5009,10 @@
    "transporter": "satis roadlines",
    "verdict": "Match"
   },
+  "b5c8340ee1095f43": {
+   "transporter": "sahaj transport",
+   "verdict": "Match"
+  },
   "b5d99bcbd7faa997": {
    "transporter": "luknov sonoli road karir",
    "verdict": "Match"
@@ -3609,8 +5021,20 @@
    "transporter": "manan transport",
    "verdict": "Match"
   },
+  "b68ba8f0f941d310": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "b691756518ea3df9": {
    "transporter": "mina enterprises",
+   "verdict": "Match"
+  },
+  "b6ad1762232efba6": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "b71d71ce8bfafddd": {
+   "transporter": "ahuja road lines",
    "verdict": "Match"
   },
   "b72393e0a4ae3695": {
@@ -3619,6 +5043,10 @@
   },
   "b73f8bca7fb84ebb": {
    "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "b750f98657db3c48": {
+   "transporter": "jay lodesvar transport",
    "verdict": "Match"
   },
   "b7657469ebc806ef": {
@@ -3632,6 +5060,14 @@
   "b7b2e749ed359400": {
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
+  },
+  "b8071f015bd65ee9": {
+   "transporter": "sri devnarayan road lines",
+   "verdict": "Match"
+  },
+  "b8289d621461c29f": {
+   "transporter": "mata sri transport",
+   "verdict": "Match"
   },
   "b847e13123334026": {
    "transporter": "vijay kargo movers",
@@ -3653,6 +5089,10 @@
    "transporter": "enat fregt karier",
    "verdict": "Match"
   },
+  "b8fa391b959d0738": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "b97f893e10838af6": {
    "transporter": "virabdresvara parkel karier",
    "verdict": "Match"
@@ -3668,6 +5108,10 @@
   "ba074bc8d238f509": {
    "transporter": "te publik guds kariers",
    "verdict": "Not Match"
+  },
+  "ba1fff33e85cdcb9": {
+   "transporter": "bandi kod self servike",
+   "verdict": "Match"
   },
   "ba65565a433ede63": {
    "transporter": "sri mahavir road lines",
@@ -3685,6 +5129,18 @@
    "transporter": "sidivinayak transport",
    "verdict": "Match"
   },
+  "bac7cded01e93f80": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
+  "badae2e9deaa444a": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "baf4efab6cee41ae": {
+   "transporter": "se baba transport buldana",
+   "verdict": "Match"
+  },
   "baf5b859c1030399": {
    "transporter": "sri je balaji road kariers",
    "verdict": "Match"
@@ -3697,12 +5153,28 @@
    "transporter": "al bihar ekspres kargo movers",
    "verdict": "Not Match"
   },
+  "bb62f23c62371667": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
+  "bbb392bd1eaf3356": {
+   "transporter": "sada siva",
+   "verdict": "Match"
+  },
+  "bbc101c4d0e79ca0": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "bbd606546eb90bbd": {
    "transporter": "nev ajay yavatmal",
    "verdict": "Match"
   },
   "bbfc6bed6174236e": {
    "transporter": "sri rani sati transport",
+   "verdict": "Match"
+  },
+  "bc074e5c195ed39c": {
+   "transporter": "sri devnarayan road lines",
    "verdict": "Match"
   },
   "bc080c8bd49346b6": {
@@ -3712,19 +5184,43 @@
    "transporter": "al bihar ekspres kargo movers",
    "verdict": "Not Match"
   },
+  "bcbe36dabd2ff377": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
+  },
+  "bcc20ae86c6cbcae": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "bcecb471063210f2": {
    "transporter": "sri gurunanak transport",
+   "verdict": "Match"
+  },
+  "bcf2b2845623b693": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "bcff00de2e7dfece": {
    "transporter": "al bihar ekspres kargo movers",
    "verdict": "Not Match"
   },
+  "bd58ffa1010f3be0": {
+   "transporter": "mahalaksmi",
+   "verdict": "Match"
+  },
   "bd77bb55ea15cd4e": {
    "transporter": "sivani logistiks",
    "verdict": "Not Match"
   },
   "bdb632a10bdf27a0": {
+   "transporter": "maharaj transport",
+   "verdict": "Match"
+  },
+  "bdcea88b7f919147": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
+  "bea423cd83abb37f": {
    "transporter": "maharaj transport",
    "verdict": "Match"
   },
@@ -3748,8 +5244,32 @@
    "transporter": "kranti transport",
    "verdict": "Not Match"
   },
+  "c00acc7261ae4072": {
+   "transporter": "sada siva",
+   "verdict": "Not Match"
+  },
+  "c03e8c35f528c8aa": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "c0862dd928703933": {
    "transporter": "parak guds transport",
+   "verdict": "Match"
+  },
+  "c169b31ab37ba443": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "c1ca9efc66232386": {
+   "transporter": "sada siva",
+   "verdict": "Not Match"
+  },
+  "c1d1c1405596d17c": {
+   "transporter": "for vays transport",
+   "verdict": "Match"
+  },
+  "c1e319b51e7a3ce1": {
+   "transporter": "bajrangbali roadlines",
    "verdict": "Match"
   },
   "c1e7371a81cabfd0": {
@@ -3776,6 +5296,14 @@
    "transporter": "sri se nat transport",
    "verdict": "Match"
   },
+  "c247ea30af6b7127": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "c27009cfafa52665": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "c2972bba3555c6e9": {
    "transporter": "sivam kargo",
    "verdict": "Match"
@@ -3783,6 +5311,18 @@
   "c2ab510593fa1837": {
    "transporter": "nev ajay yavatmal",
    "verdict": "Match"
+  },
+  "c317cab34f220f7a": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "c33ef327936d9619": {
+   "transporter": "jay lodesvar transport",
+   "verdict": "Match"
+  },
+  "c36b7fd6c762f8c3": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
   },
   "c419576dd0c951d6": {
    "transporter": "life transport",
@@ -3796,16 +5336,47 @@
    "transporter": "virabdresvara parkel karier",
    "verdict": "Match"
   },
+  "c4427bb672d9e254": {
+   "transporter": "for vays transport",
+   "verdict": "Match"
+  },
+  "c46f72b88c028b9b": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "c4763eea4012b78e": {
    "transporter": "sri subam kargo movers",
    "verdict": "Match"
+  },
+  "c48254d67d542a77": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "c493ee195f70a2d6": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
   },
   "c49b9ef7f4e5dc60": {
    "transporter": "mungiya transport",
    "verdict": "Not Match"
   },
+  "c4c67870f68fb2aa": {
+   "verdict": "Private vehicle"
+  },
+  "c5333471e543cf3d": {
+   "transporter": "himansu roadlines",
+   "verdict": "Match"
+  },
   "c58b27041a52d7fe": {
    "transporter": "mina enterprises",
+   "verdict": "Not Match"
+  },
+  "c62ca9faf9cf2af9": {
+   "transporter": "sri subam kargo movers",
+   "verdict": "Match"
+  },
+  "c6476a04a9b173dd": {
+   "transporter": "va transport",
    "verdict": "Not Match"
   },
   "c66ac29be30e25ed": {
@@ -3840,6 +5411,10 @@
    "transporter": "mina enterprises",
    "verdict": "Not Match"
   },
+  "c7913920b69a25cb": {
+   "transporter": "patidar transport kompany",
+   "verdict": "Match"
+  },
   "c7b3ad696b0dacd5": {
    "transporter": "mahadev guds karier",
    "verdict": "Not Match"
@@ -3864,6 +5439,14 @@
    "transporter": "komerkial roadvays",
    "verdict": "Not Match"
   },
+  "c80de111ab739609": {
+   "transporter": "aravind metpaly transport",
+   "verdict": "Match"
+  },
+  "c84e83e2b520c0b5": {
+   "transporter": "bajrangbali roadlines",
+   "verdict": "Match"
+  },
   "c88654ffd5569834": {
    "transporter": "hindustan roadlines",
    "verdict": "Match"
@@ -3876,12 +5459,28 @@
    "transporter": "bajrangbali roadlines",
    "verdict": "Match"
   },
+  "c8e1c091dd3a4180": {
+   "transporter": "je hanuman transport servike",
+   "verdict": "Match"
+  },
+  "c91168e855bc195b": {
+   "transporter": "se baba transport amravati",
+   "verdict": "Match"
+  },
+  "c95f38d02d6491b3": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
   "c963e4e571dbaa21": {
    "transporter": "bavnagar road kargo",
    "verdict": "Match"
   },
   "c9976da24e86b5be": {
    "transporter": "for vays transport",
+   "verdict": "Not Match"
+  },
+  "c9b40879353c2e6a": {
+   "transporter": "te publik guds kariers",
    "verdict": "Not Match"
   },
   "c9cfcda14f0df9bf": {
@@ -3904,6 +5503,14 @@
    "transporter": "katusyam transport",
    "verdict": "Match"
   },
+  "cab9ef002fae239c": {
+   "transporter": "anjani transport",
+   "verdict": "Match"
+  },
+  "cb637de0e174695c": {
+   "transporter": "jay lodesvar transport",
+   "verdict": "Match"
+  },
   "cb657776d07893ad": {
    "transporter": "nikose transport",
    "verdict": "Match"
@@ -3920,6 +5527,10 @@
    "transporter": "bajrangbali roadlines",
    "verdict": "Match"
   },
+  "cbe4d3b64fc599c9": {
+   "transporter": "sahaj transport",
+   "verdict": "Match"
+  },
   "cc19cbcd5ab7c75c": {
    "transporter": "ahuja road lines",
    "verdict": "Match"
@@ -3927,6 +5538,10 @@
   "cc6b2c418a13fd99": {
    "transporter": "maharaj transport",
    "verdict": "Match"
+  },
+  "cc7180b32f855e3a": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
   },
   "cc95ee7d3870997f": {
    "transporter": "hariom roadvays",
@@ -3952,25 +5567,61 @@
    "transporter": "nev vijayajanaki dely parkel",
    "verdict": "Not Match"
   },
+  "cd9b8380cde9a7ac": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "cdd233ac653333ac": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "ce14255355b7b22a": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
+  },
   "ce245db81cb2478c": {
    "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "ce46778b88c520ad": {
+   "transporter": "bajrangbali roadlines",
    "verdict": "Match"
   },
   "cf3094795415fd9d": {
    "transporter": "satis roadlines",
    "verdict": "Not Match"
   },
+  "cf90cf45ea44da31": {
+   "transporter": "harda indor roadvays",
+   "verdict": "Match"
+  },
+  "d018bd93c52f260f": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "d01e19a30826a7f8": {
    "transporter": "maharaj transport",
+   "verdict": "Match"
+  },
+  "d06d7641cd450e3d": {
+   "transporter": "nikose transport",
    "verdict": "Match"
   },
   "d0787d3fc3f808b9": {
    "transporter": "virabdresvara parkel karier",
    "verdict": "Match"
   },
+  "d07f55c9278ee49e": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "d0cbc2c731eb76ac": {
    "transporter": "satis roadlines",
    "verdict": "Not Match"
+  },
+  "d0e1a9310cd0d42e": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
   },
   "d11a06f424a45e30": {
    "transporter": "nev jkl logistiks",
@@ -3992,13 +5643,25 @@
    "transporter": "se baba transport buldana",
    "verdict": "Match"
   },
+  "d2783067505147c7": {
+   "transporter": "sri devnarayan road lines",
+   "verdict": "Match"
+  },
   "d27edd874ed7ad95": {
    "transporter": "satis roadlines",
+   "verdict": "Match"
+  },
+  "d28315f6eb256d58": {
+   "transporter": "nikose transport",
    "verdict": "Match"
   },
   "d28c4f6470d5645b": {
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
+  },
+  "d3897a2842b3cf49": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
   },
   "d3b5fd648902e52c": {
    "transporter": "katusyam transport",
@@ -4007,6 +5670,14 @@
   "d3c1274ebc3adf25": {
    "transporter": "guda matador transport",
    "verdict": "Match"
+  },
+  "d3d711c0cd3ad00b": {
+   "transporter": "nev ajay yavatmal",
+   "verdict": "Match"
+  },
+  "d3daae56fd87d9f4": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
   },
   "d3e7307d2fbd1191": {
    "transporter": "maharaj transport",
@@ -4040,8 +5711,24 @@
    "transporter": "rahul rodvays",
    "verdict": "Match"
   },
+  "d570f8e951d849ad": {
+   "transporter": "asirvad roadvays",
+   "verdict": "Match"
+  },
+  "d57cbd1093f7cd61": {
+   "transporter": "bajrangbali roadlines",
+   "verdict": "Match"
+  },
   "d5918f5933af02d0": {
    "transporter": "raja transport kompany",
+   "verdict": "Not Match"
+  },
+  "d5a26daa15b8fa6f": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "d64b30f8b4c4ded0": {
+   "transporter": "kranti transport",
    "verdict": "Not Match"
   },
   "d6645da58b18471b": {
@@ -4050,6 +5737,10 @@
   },
   "d6a3e7e69828bcc3": {
    "transporter": "ma bijasan transport ko",
+   "verdict": "Match"
+  },
+  "d6a64d958678b75f": {
+   "transporter": "sidivinayak logistiks",
    "verdict": "Match"
   },
   "d6ebd39d2c13a07d": {
@@ -4072,6 +5763,14 @@
    "transporter": "for vays transport",
    "verdict": "Match"
   },
+  "d815aafd386c26ab": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
+  "d81a3f1f1b9040f8": {
+   "transporter": "for vays transport",
+   "verdict": "Match"
+  },
   "d83e0f036ac9fe21": {
    "transporter": "nikose transport",
    "verdict": "Match"
@@ -4082,6 +5781,10 @@
   },
   "d8761d1809fd6182": {
    "transporter": "hindustan roadlines",
+   "verdict": "Match"
+  },
+  "d8c37955ec38d916": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "d9690a87a9cbef60": {
@@ -4099,12 +5802,24 @@
    "transporter": "se baba transport amravati",
    "verdict": "Match"
   },
+  "d9fafa9f763b5b00": {
+   "transporter": "svagat",
+   "verdict": "Not Match"
+  },
   "da74fee9e2d36dba": {
    "transporter": "jay laksmi transport",
    "verdict": "Match"
   },
   "dac6651d931a7007": {
    "transporter": "raja transport kompany",
+   "verdict": "Not Match"
+  },
+  "dada7a371d5137f4": {
+   "transporter": "sri devnarayan road lines",
+   "verdict": "Match"
+  },
+  "dae8016726653511": {
+   "transporter": "te publik guds kariers",
    "verdict": "Not Match"
   },
   "db23e61b5daae7ab": {
@@ -4123,9 +5838,17 @@
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
   },
+  "dbb594c286ee1e14": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "dbb78a3c8ba94c8d": {
    "transporter": "nikose transport",
    "verdict": "Match"
+  },
+  "dbc6afcf77592a9c": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
   },
   "dbcc0b2c9214da7a": {
    "transporter": "maharaj transport",
@@ -4142,6 +5865,10 @@
   "dbf8571fb593919c": {
    "transporter": "luknov sonoli road karir",
    "verdict": "Match"
+  },
+  "dc3ca4b1da594cf7": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
   },
   "dc762f900bc1c381": {
    "transporter": "nikose transport",
@@ -4163,12 +5890,20 @@
    "transporter": "hindustan roadlines",
    "verdict": "Match"
   },
+  "ddf238ec59373ed3": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "de1ff0fce95b4d48": {
    "transporter": "kurumurty",
    "verdict": "Not Match"
   },
   "de214a3638311a06": {
    "transporter": "raja transport kompany",
+   "verdict": "Not Match"
+  },
+  "de25d48ac6a7d0db": {
+   "transporter": "te publik guds kariers",
    "verdict": "Not Match"
   },
   "ded68a420f80fa61": {
@@ -4187,6 +5922,10 @@
    "transporter": "mina enterprises",
    "verdict": "Match"
   },
+  "df2546a21217e96e": {
+   "transporter": "maharaj transport",
+   "verdict": "Match"
+  },
   "df41815b5ae7361f": {
    "transporter": "nev ajay yavatmal",
    "verdict": "Match"
@@ -4195,7 +5934,15 @@
    "transporter": "nev ajay yavatmal",
    "verdict": "Match"
   },
+  "df88a86005c4ae1e": {
+   "transporter": "mahalaksmi",
+   "verdict": "Match"
+  },
   "df9fd5dda24f7ef1": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "dfaf8fe5ce494da3": {
    "transporter": "nikose transport",
    "verdict": "Match"
   },
@@ -4207,8 +5954,24 @@
    "transporter": "mina enterprises",
    "verdict": "Not Match"
   },
+  "dfd2da232a6f6311": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
+  "e009b6dacd8b8635": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "e01f10894f951b03": {
    "transporter": "mina enterprises",
+   "verdict": "Match"
+  },
+  "e02f84efcc584219": {
+   "transporter": "va transport",
+   "verdict": "Not Match"
+  },
+  "e096612a52420fe9": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "e0a46d077812cda2": {
@@ -4243,8 +6006,28 @@
    "transporter": "takatuka transport",
    "verdict": "Match"
   },
+  "e3954cfd5977e99f": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "e3b8648eb09b4220": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "e3def9cdc6187229": {
    "transporter": "ahuja road lines",
+   "verdict": "Match"
+  },
+  "e427fe387a45b4a0": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
+  "e46f12ea9c11f11d": {
+   "transporter": "patidar transport kompany",
+   "verdict": "Match"
+  },
+  "e48ddb8b2843c718": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "e49937cbd0fbef77": {
@@ -4254,6 +6037,10 @@
   "e4b0af0ec2e7fdb4": {
    "transporter": "rudra kargo kariers",
    "verdict": "Not Match"
+  },
+  "e4e85712e9a88f98": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
   },
   "e4eef426782f73c8": {
    "transporter": "maharaj transport",
@@ -4285,6 +6072,22 @@
   },
   "e5c86b7f96b226ea": {
    "transporter": "for vays transport",
+   "verdict": "Match"
+  },
+  "e5cf5344fc21f8ef": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "e5dd3a060d4c39f3": {
+   "transporter": "deves road lines",
+   "verdict": "Match"
+  },
+  "e642688eabb68874": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
+  "e6b88c0add252bbc": {
+   "transporter": "te publik guds kariers",
    "verdict": "Match"
   },
   "e6cad6a6b2a6e22b": {
@@ -4323,12 +6126,20 @@
    "transporter": "maharaj transport",
    "verdict": "Match"
   },
+  "e886eff01f080a9b": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "e88ed7e41310d399": {
    "transporter": "nikose transport",
    "verdict": "Match"
   },
   "e891031e578120bb": {
    "transporter": "bajrangbali roadlines",
+   "verdict": "Match"
+  },
+  "e8a94d7a9a771cb5": {
+   "transporter": "nrb transport",
    "verdict": "Match"
   },
   "e8dd0ce94250a7bf": {
@@ -4365,6 +6176,10 @@
   },
   "eb26899951cd6ca2": {
    "transporter": "bajrangbali roadlines",
+   "verdict": "Match"
+  },
+  "eb2fdd942e520571": {
+   "transporter": "ahuja road lines",
    "verdict": "Match"
   },
   "eb3cce073c7a16f8": {
@@ -4411,6 +6226,10 @@
    "transporter": "harda indor roadvays",
    "verdict": "Not Match"
   },
+  "ed383c3058182e72": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
   "ed473e09d244e3f6": {
    "transporter": "mina enterprises",
    "verdict": "Match"
@@ -4418,6 +6237,10 @@
   "eda66d1a89026504": {
    "transporter": "te publik guds kariers",
    "verdict": "Not Match"
+  },
+  "edd226adc833ab97": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
   },
   "ede8b39c0efaa8ba": {
    "transporter": "suraj logistiks",
@@ -4431,8 +6254,16 @@
    "transporter": "nikose transport",
    "verdict": "Match"
   },
+  "ee44e6112b161de2": {
+   "transporter": "sri gurunanak transport",
+   "verdict": "Match"
+  },
   "ee4cb74374bd635d": {
    "transporter": "mina enterprises",
+   "verdict": "Match"
+  },
+  "eeb46e5e8e07ab6d": {
+   "transporter": "bandi kod self servike",
    "verdict": "Match"
   },
   "eecee90e71160b9d": {
@@ -4455,12 +6286,24 @@
    "transporter": "tarana golden",
    "verdict": "Match"
   },
+  "ef616688169ea79b": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
+  "ef9653a713795c75": {
+   "transporter": "bajrangbali roadlines",
+   "verdict": "Match"
+  },
   "efc713f25b73c2d3": {
    "transporter": "nikose transport",
    "verdict": "Match"
   },
   "efca08905cc3ef24": {
    "transporter": "harda indor roadvays",
+   "verdict": "Match"
+  },
+  "efd67e718c2c200c": {
+   "transporter": "nikose transport",
    "verdict": "Match"
   },
   "efe60a193dfb0811": {
@@ -4475,12 +6318,20 @@
    "transporter": "for vays transport",
    "verdict": "Match"
   },
+  "f0436c47a2b826bc": {
+   "transporter": "ahuja road lines",
+   "verdict": "Match"
+  },
   "f046999aa13c3ed5": {
    "transporter": "al bihar ekspres kargo movers",
    "verdict": "Not Match"
   },
   "f056aaf4e501f33b": {
    "transporter": "hindustan roadlines",
+   "verdict": "Match"
+  },
+  "f07d8f7bb5a9a765": {
+   "transporter": "nev ajay yavatmal",
    "verdict": "Match"
   },
   "f0882f524bdfd157": {
@@ -4499,8 +6350,16 @@
    "transporter": "se baba transport amravati",
    "verdict": "Match"
   },
+  "f124c7aef5623cdd": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
   "f1297d52b90760a7": {
    "transporter": "noganvadar transport",
+   "verdict": "Match"
+  },
+  "f1983b5e4e665d5e": {
+   "transporter": "harda indore roadvays",
    "verdict": "Match"
   },
   "f21d0bceb920bf94": {
@@ -4537,6 +6396,10 @@
   },
   "f2f2e0e266a1d70e": {
    "transporter": "hindustan roadlines",
+   "verdict": "Match"
+  },
+  "f2fb5fe177e18a40": {
+   "transporter": "sidivinayak transport",
    "verdict": "Match"
   },
   "f38f31945aefcf01": {
@@ -4587,6 +6450,10 @@
    "transporter": "nev ajay yavatmal",
    "verdict": "Match"
   },
+  "f535e0c40842f131": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
   "f549131724dd11e1": {
    "transporter": "himansu roadlines",
    "verdict": "Match"
@@ -4603,8 +6470,24 @@
    "transporter": "hindustan roadlines",
    "verdict": "Not Match"
   },
+  "f5c7e8bd8ffc84c1": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "f5efb17a948f7cbc": {
    "transporter": "te publik guds kariers",
+   "verdict": "Match"
+  },
+  "f64df9c322f907ff": {
+   "transporter": "sahaj transport",
+   "verdict": "Match"
+  },
+  "f700af7ff69d5e57": {
+   "transporter": "for vays transport",
+   "verdict": "Match"
+  },
+  "f708d5cf14f26551": {
+   "transporter": "lalaji road lines",
    "verdict": "Match"
   },
   "f714f037d5b493c8": {
@@ -4655,6 +6538,10 @@
    "transporter": "bajrangbali roadlines",
    "verdict": "Match"
   },
+  "f8e3183e94727dfb": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "f8ec9c8c40c75d00": {
    "transporter": "nev ajay yavatmal",
    "verdict": "Match"
@@ -4665,6 +6552,10 @@
   },
   "f9444a70bb31bd44": {
    "transporter": "mina enterprises",
+   "verdict": "Not Match"
+  },
+  "f9872804b8d274d6": {
+   "transporter": "te publik guds kariers",
    "verdict": "Not Match"
   },
   "f9b86279b38dfc20": {
@@ -4683,8 +6574,20 @@
    "transporter": "spidman",
    "verdict": "Match"
   },
+  "fa26d01334a10d7e": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
+  "fa2ee830a15bfa2b": {
+   "transporter": "sri vidyasagar transport",
+   "verdict": "Match"
+  },
   "fa48a1438f48bb43": {
    "transporter": "manisa road transport",
+   "verdict": "Match"
+  },
+  "fa7092c7aa95eb8d": {
+   "transporter": "sidivinayak transport",
    "verdict": "Match"
   },
   "fa90cd18ffcdec08": {
@@ -4711,9 +6614,25 @@
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
   },
+  "fbc5a5227931fe8f": {
+   "transporter": "sidivinayak logistiks",
+   "verdict": "Match"
+  },
   "fbd1e7310b1c601f": {
    "transporter": "patel roadvays",
    "verdict": "Match"
+  },
+  "fbf10b789debe700": {
+   "transporter": "sidivinayak transport",
+   "verdict": "Match"
+  },
+  "fc0944c9dd11e044": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
+  },
+  "fc48596b3bba2f73": {
+   "transporter": "kranti transport",
+   "verdict": "Not Match"
   },
   "fc59baf472db21dc": {
    "transporter": "sahaj transport",
@@ -4767,8 +6686,20 @@
    "transporter": "raja transport kompany",
    "verdict": "Not Match"
   },
+  "fdff916036bad2e5": {
+   "transporter": "nikose transport",
+   "verdict": "Match"
+  },
   "feb3de4b5bced8ad": {
    "transporter": "parak guds transport",
+   "verdict": "Match"
+  },
+  "ff18183b7b7b6268": {
+   "transporter": "te publik guds kariers",
+   "verdict": "Not Match"
+  },
+  "ff2cedd00e46a41b": {
+   "transporter": "sidivinayak logistiks",
    "verdict": "Match"
   },
   "ff351bfc318010f8": {
@@ -4832,25 +6763,35 @@
     "DAILY IPAROEL",
     "GHUJG ROGDILINIESP)",
     "GHUJG ROG LINEISP )",
-    "AHAQA ROADLINES"
+    "AHAQA ROADLINES",
+    "GHUJ६ ROGD LINES",
+    "GHUJG ROकD LINES",
+    "Aik Aqrukck",
+    "GHUJG",
+    "GHUJG RO६D LINES",
+    "GHAJG ROGD LINES",
+    "DAILY PARCEXSERVICE",
+    "GHUJ६ ROकD LINES"
    ],
-   "confirmed": 13,
+   "confirmed": 31,
    "display_name": "AHUJA ROAD LINES",
    "gstins": {},
-   "last_confirmed": "2026-10-21",
+   "last_confirmed": "2026-10-23",
    "phones": {
     "7987345767": 3,
     "8089844322": 1,
     "8103160013": 6,
     "8889814322": 1,
-    "8889844322": 4,
+    "8889844322": 14,
     "8889844822": 1,
-    "9407301319": 6,
+    "9407301319": 18,
     "9424064007": 1,
-    "9424364007": 5,
-    "9425002437": 6,
-    "9425461192": 2,
-    "9425849695": 1,
+    "9424364007": 18,
+    "9425002437": 17,
+    "9425343595": 1,
+    "9425461192": 10,
+    "9425602437": 1,
+    "9425849695": 15,
     "9713181752": 1,
     "9713191752": 3
    },
@@ -4861,12 +6802,15 @@
    "tokens": {
     "ahaka": 1,
     "ahua": 1,
-    "ahuja": 3,
-    "dely": 1,
-    "gujg": 3,
+    "ahuja": 4,
+    "akruk": 1,
+    "dely": 2,
+    "gajg": 1,
+    "gujg": 15,
     "iparoel": 1,
     "linesp": 1,
-    "rogd": 1,
+    "parkekservike": 1,
+    "rogd": 12,
     "rogdiliniesp": 1,
     "sanjay": 1
    }
@@ -4917,27 +6861,76 @@
     "keriyar": 1
    }
   },
+  "anjani transport": {
+   "aliases": [
+    "MATA SHREE TRANSPORT B2B",
+    "SHIVANI LOGISTICS",
+    "atrapUrNA",
+    "anjanI roD lAIns",
+    "SHIVA"
+   ],
+   "confirmed": 4,
+   "display_name": "Anjani Transport",
+   "gstins": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "6268513344": 2,
+    "9685639915": 1,
+    "9755907855": 4
+   },
+   "system_names": [
+    "Anjani Transport B2B"
+   ],
+   "tokens": {
+    "anjani": 1,
+    "atrapurna": 1,
+    "lens": 1,
+    "logistiks": 1,
+    "mata": 1,
+    "siva": 1,
+    "sivani": 1
+   }
+  },
   "aravind metpaly transport": {
    "aliases": [
     "Gravind Metpolly Tronsport",
     "AMI)",
-    "@rdVttz Metpolly Tronspory"
+    "@rdVttz Metpolly Tronspory",
+    "@ravind Hetpolly Tronsport",
+    "Grdvind Metpollvsrromsport",
+    "Grovind Metpollweatar-smuoort",
+    "(SANDEEP) Aravind Motpally Transport",
+    "COMMON SERVICE"
    ],
-   "confirmed": 4,
+   "confirmed": 10,
    "display_name": "ARAVIND METPALLY TRANSPORT",
-   "gstins": {},
-   "last_confirmed": "2026-10-09",
+   "gstins": {
+    "36ABGFA9809G1ZA": 1
+   },
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "9573174025": 2
+    "9573174025": 8
    },
    "system_names": [
     "ARAVIND METPALLY TRANSPORT"
    ],
    "tokens": {
+    "aravind": 2,
     "gravind": 2,
+    "grdvind": 1,
+    "grovind": 1,
+    "hetpoly": 1,
+    "komon": 1,
+    "metpolveatar": 1,
+    "metpolvsromsport": 1,
     "metpoly": 3,
+    "motpaly": 2,
+    "ravind": 1,
     "rdvtj": 1,
-    "tronsport": 2,
+    "sandip": 2,
+    "servike": 1,
+    "smurt": 1,
+    "tronsport": 3,
     "tronspory": 1
    }
   },
@@ -4947,10 +6940,10 @@
     "Asfirwad",
     "Ashirwad"
    ],
-   "confirmed": 8,
+   "confirmed": 9,
    "display_name": "ASHIRWAD ROADWAYS",
    "gstins": {},
-   "last_confirmed": "2026-10-22",
+   "last_confirmed": "2026-10-23",
    "phones": {
     "9111666094": 1,
     "9111666096": 2,
@@ -4961,9 +6954,9 @@
     "ASHIRWAD ROADWAYS  B2B"
    ],
    "tokens": {
-    "asfirvad": 5,
+    "asfirvad": 6,
     "asirvad": 3,
-    "roadvays": 5
+    "roadvays": 6
    }
   },
   "bahiyal transport": {
@@ -5002,35 +6995,40 @@
     "bajarangabalIn roDalAIns",
     "jarA bajarangabalI",
     "SIDDHIVINAYAK TRANSPORT",
-    "BALIRAJA ACRO SERVICE VANGI -बलिराजा"
+    "BALIRAJA ACRO SERVICE VANGI -बलिराजा",
+    "jay bajarangabalo",
+    "BALIRAJA AGRO SERVICE VANGI -बलिराजा"
    ],
-   "confirmed": 32,
+   "confirmed": 39,
    "display_name": "Bajrangbali Roadlines",
    "gstins": {
     "27ALBPS7313J1ZW": 1,
     "27CHPPK3473B1Z9": 1,
     "27NACPS3984J1ZS": 1
    },
-   "last_confirmed": "2026-10-22",
+   "last_confirmed": "2026-10-23",
    "phones": {
     "7083400909": 1,
     "7507070784": 1,
+    "7709385015": 1,
     "7709799701": 1,
     "7798007777": 1,
-    "7972156880": 1,
+    "7972156880": 2,
     "8390599121": 1,
     "8605043778": 1,
+    "8625840603": 1,
     "8657313006": 1,
     "8668235277": 1,
     "8668949077": 1,
     "8669497373": 2,
     "8975731235": 1,
-    "9096311790": 1,
+    "9096311790": 2,
     "9309965210": 1,
     "9404959922": 1,
     "9527702099": 1,
     "9545846161": 2,
     "9545856161": 1,
+    "9552323388": 1,
     "9561218099": 1,
     "9604257145": 2,
     "9665505437": 1,
@@ -5038,7 +7036,7 @@
     "9766283035": 2,
     "9822567838": 1,
     "9850562040": 2,
-    "9850976308": 5,
+    "9850976308": 6,
     "9881993804": 1,
     "9922120373": 1,
     "9970921573": 1,
@@ -5048,13 +7046,15 @@
     "Bajrangbali Roadlines"
    ],
    "tokens": {
+    "agro": 1,
     "akro": 1,
     "bajaranabali": 1,
-    "bajarangabali": 21,
+    "bajarangabali": 26,
     "bajarangabalin": 1,
+    "bajarangabalo": 1,
     "bajrangabali": 1,
     "bajrangbali": 1,
-    "baliraja": 1,
+    "baliraja": 2,
     "bayajarangabalin": 1,
     "byajajarangabali": 1,
     "byajarangabali": 2,
@@ -5065,31 +7065,33 @@
     "jajavy": 1,
     "jara": 1,
     "ladakatavadi": 1,
-    "rodalens": 27,
-    "servike": 1,
+    "rodalens": 32,
+    "servike": 2,
     "sidivinayak": 1,
     "trimurti": 1,
-    "vangi": 1
+    "vangi": 2
    }
   },
   "bandi kod self servike": {
    "aliases": [
-    "bandI Choi selph sarvis"
+    "bandI Choi selph sarvis",
+    "bandI ChoD selph sarvis",
+    "selph sarvis"
    ],
-   "confirmed": 1,
+   "confirmed": 5,
    "display_name": "Bandi Chod Self Service",
    "gstins": {},
-   "last_confirmed": "2026-10-09",
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "8085946670": 1
+    "8085946670": 5
    },
    "system_names": [
     "Bandi Chod Self Service"
    ],
    "tokens": {
-    "bandi": 1,
-    "sarvis": 1,
-    "self": 1
+    "bandi": 4,
+    "sarvis": 5,
+    "self": 5
    }
   },
   "batina dely parkel servike": {
@@ -5145,6 +7147,68 @@
     "kontrakton": 1,
     "kontraktor": 2,
     "servike": 2
+   }
+  },
+  "deves road lines": {
+   "aliases": [
+    "devesh roD lAIns"
+   ],
+   "confirmed": 1,
+   "display_name": "Devesh Road lines",
+   "gstins": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "81035305२2": 1,
+    "9826268855": 1,
+    "9981734042": 1,
+    "9७55३७४८१९": 1
+   },
+   "system_names": [
+    "Devesh Road lines B2B"
+   ],
+   "tokens": {
+    "deves": 1,
+    "lens": 1
+   }
+  },
+  "disa roadlines": {
+   "aliases": [
+    "kampanI"
+   ],
+   "confirmed": 1,
+   "display_name": "DISHA ROADLINES",
+   "gstins": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "7974568269": 1
+   },
+   "system_names": [
+    "DISHA ROADLINES B2B LOHA MANDI"
+   ],
+   "tokens": {
+    "kampani": 1
+   }
+  },
+  "dn transport": {
+   "aliases": [
+    "DN Transport Dewas naka B2B",
+    "D.N TRANSPORT",
+    "D N TRANSPORT"
+   ],
+   "confirmed": 3,
+   "display_name": "DN Transport",
+   "gstins": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "8817६7003२": 1,
+    "881७६७0०३२": 2
+   },
+   "system_names": [
+    "DN Transport Dewas naka B2B"
+   ],
+   "tokens": {
+    "devas": 2,
+    "naka": 2
    }
   },
   "enat fregt karier": {
@@ -5208,9 +7272,11 @@
     "FOUR UWAY TRANSPORT",
     "WAY TRANSPORT",
     "FOURU WAah TRANSPORT",
-    "WAah TRANSPORT"
+    "WAah TRANSPORT",
+    "IIFOUR WAY TRANSPORT",
+    "IFOUR WAY TRANSPORT"
    ],
-   "confirmed": 40,
+   "confirmed": 47,
    "display_name": "Four Ways Transport",
    "gstins": {
     "27ASIPN1802F1ZZ": 2,
@@ -5218,36 +7284,41 @@
     "27DELPS0328H1ZA": 1,
     "27NWSPS0996A1Z0": 1
    },
-   "last_confirmed": "2026-10-22",
+   "last_confirmed": "2026-10-23",
    "phones": {
     "7083337807": 3,
     "7218611160": 1,
-    "7304152621": 1,
+    "7304152621": 2,
     "7447842424": 1,
     "7556335799": 1,
-    "8087180275": 20,
+    "8007980275": 1,
+    "8087180275": 24,
     "8104810618": 1,
     "8208430163": 2,
+    "8669407373": 1,
     "8669497373": 1,
     "8830867262": 1,
     "8856945510": 4,
     "9011131590": 1,
-    "9075719232": 2,
+    "9075719232": 3,
+    "9075719282": 1,
     "9130141004": 1,
     "9130390151": 1,
+    "9172062307": 1,
     "9271413845": 1,
     "9307032219": 1,
     "9370406139": 2,
-    "9404252509": 2,
-    "9420679515": 2,
+    "9404252509": 3,
+    "9420679515": 3,
     "9503373325": 1,
-    "9511980275": 20,
+    "9511980275": 24,
     "9511980२७5": 1,
     "9517980275": 1,
     "9561221224": 1,
-    "9604680275": 4,
+    "9604680275": 5,
     "9604680२75": 1,
     "9637101179": 1,
+    "9665347372": 1,
     "9665782002": 1,
     "9765384393": 1,
     "9766970247": 3,
@@ -5259,7 +7330,7 @@
     "9६04680२75": 1,
     "9६०4६८०२७५": 1,
     "9६०४६३०२७5": 1,
-    "9६०४६८०२७5": 5,
+    "9६०४६८०२७5": 6,
     "9६०४६८०२७५": 1
    },
    "system_names": [
@@ -5269,8 +7340,9 @@
     "bajarangabali": 1,
     "fojur": 1,
     "foru": 2,
+    "ifor": 2,
     "rodalens": 1,
-    "sidivinayak": 1,
+    "sidivinayak": 2,
     "uvay": 1
    }
   },
@@ -5433,24 +7505,35 @@
     "RATHI TRANSPOKL CO",
     "Shn Sai Agro Service Dharamkundi",
     "HARDA INDORE ROADWAYS",
-    "DWAYS"
+    "DWAYS",
+    "HARDA",
+    "TPT DD",
+    "ONYHY",
+    "of Supply ORIGINAL FOR RECIPIENTIDUPLICATE FOR TRANSPORTER"
    ],
-   "confirmed": 7,
+   "confirmed": 15,
    "display_name": "Harda indor roadways",
-   "gstins": {},
-   "last_confirmed": "2026-10-22",
+   "gstins": {
+    "23ARHPS1328K1ZP": 1
+   },
+   "last_confirmed": "2026-10-23",
    "phones": {
     "7581805954": 1,
-    "9229101471": 4,
+    "9229101471": 7,
     "9229152760": 1,
     "9229153760": 1,
-    "9229172981": 3,
-    "9229172982": 3,
-    "9229172983": 2,
-    "9229372964": 1,
+    "9229172903": 1,
+    "9229172972": 1,
+    "9229172974": 1,
+    "9229172981": 6,
+    "9229172982": 4,
+    "9229172983": 5,
+    "9229372964": 5,
+    "9617170352": 1,
+    "9817170352": 1,
     "9826028226": 1,
     "9826032058": 1,
-    "9826045704": 2,
+    "9826045704": 6,
     "9826704003": 1,
     "9893906511": 1
    },
@@ -5461,33 +7544,53 @@
     "agro": 1,
     "daramkundi": 1,
     "dvays": 1,
-    "harda": 2,
-    "indore": 2,
+    "harda": 7,
+    "indore": 4,
+    "onyhy": 1,
+    "original": 1,
     "rati": 1,
-    "roadvays": 3,
+    "rekipientiduplikate": 1,
+    "roadvays": 5,
     "servike": 1,
+    "suply": 1,
     "tardendore": 1,
     "transpokl": 1,
+    "transporter": 1,
     "transportkondoaetors": 1
    }
   },
   "harda indore roadvays": {
    "aliases": [
-    "FLEETOWNERS 8 TRANSPORTCONTDAETORS"
+    "FLEETOWNERS 8 TRANSPORTCONTDAETORS",
+    "lasuThiyA",
+    "Billty"
    ],
-   "confirmed": 1,
+   "confirmed": 5,
    "display_name": "Harda Indore Roadways",
    "gstins": {},
-   "last_confirmed": "2026-10-21",
+   "last_confirmed": "2026-10-23",
    "phones": {
     "7581802686": 1,
-    "8821957000": 1
+    "7581803907": 1,
+    "8071347729": 1,
+    "8821957000": 1,
+    "8871347729": 1,
+    "8877347729": 1,
+    "9229172981": 1,
+    "9229172983": 1,
+    "9229372964": 1,
+    "9826045704": 1
    },
    "system_names": [
     "Harda Indore Roadways B2B"
    ],
    "tokens": {
+    "bilty": 2,
     "flitovners": 1,
+    "harda": 1,
+    "indore": 1,
+    "lasutiya": 1,
+    "roadvays": 1,
     "transportkontdaetors": 1
    }
   },
@@ -5540,24 +7643,29 @@
     "5 himAnshu",
     "himAnthu",
     "himAnshu",
-    "5 himAnthu ="
+    "5 himAnthu =",
+    "ra himAnshu roDalAins",
+    "Ashirwad",
+    "Asfirwad Roadways"
    ],
-   "confirmed": 18,
+   "confirmed": 23,
    "display_name": "HIMANSHU ROADLINES",
    "gstins": {
+    "23AABEU0395A1ZI": 1,
     "23ALPPP5426M1ZL": 3
    },
-   "last_confirmed": "2026-10-22",
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "7067651776": 1,
+    "7067651776": 2,
     "7694832691": 1,
     "8085081768": 1,
     "8815616916": 1,
     "8818892215": 2,
-    "8818892240": 1,
+    "8818892240": 2,
     "8818892283": 1,
     "8818892296": 1,
-    "9518937048": 2,
+    "9424037222": 1,
+    "9518937048": 4,
     "9826032058": 1,
     "9826041583": 1,
     "9830911558": 1
@@ -5566,12 +7674,15 @@
     "HIMANSHU ROADLINES B2B"
    ],
    "tokens": {
+    "asfirvad": 1,
+    "asirvad": 1,
     "hdalady": 1,
-    "himansu": 12,
+    "himansu": 15,
     "himansun": 1,
     "himantu": 5,
+    "roadvays": 1,
     "roaldilnes": 1,
-    "rodalens": 5
+    "rodalens": 6
    }
   },
   "hindustan roadlines": {
@@ -5722,38 +7833,40 @@
     "hanumAn",
     "hanumAn TrAnsaporT"
    ],
-   "confirmed": 23,
+   "confirmed": 29,
    "display_name": "Jay Hanuman Transport",
    "gstins": {},
-   "last_confirmed": "2026-10-22",
+   "last_confirmed": "2026-10-23",
    "phones": {
+    "7263952498": 1,
     "7498527155": 1,
     "7875655686": 1,
     "8208506100": 1,
     "8275102073": 1,
-    "8999273741": 1,
-    "9011314848": 2,
-    "9370949197": 1,
+    "8999273741": 2,
+    "9011314848": 3,
+    "9370949197": 2,
     "9422991007": 1,
     "9423246626": 1,
     "9527752203": 1,
+    "9657734311": 1,
     "9673092796": 1,
-    "9763497221": 1,
+    "9763497221": 2,
     "9763537799": 1,
-    "9763632799": 13,
+    "9763632799": 17,
     "9764934444": 1,
     "9765002747": 1,
     "9765682916": 1,
     "9767367285": 1,
-    "9921357435": 15,
+    "9921357435": 19,
     "9923475350": 2
    },
    "system_names": [
     "Jay Hanuman Transport"
    ],
    "tokens": {
-    "hanuman": 23,
-    "transaport": 3
+    "hanuman": 29,
+    "transaport": 6
    }
   },
   "jay laksmi transport": {
@@ -5762,16 +7875,18 @@
     "jay lakShmI TrAnsaporT kan॰",
     "lakShmI TrAnsaporT kan॰",
     "TrAnsaporT kan",
-    "jay lakShmI"
+    "jay lakShmI",
+    "jay lakShmI TrAnsaporT kan"
    ],
-   "confirmed": 6,
+   "confirmed": 8,
    "display_name": "Jay Laxmi Transport",
    "gstins": {},
-   "last_confirmed": "2026-10-22",
+   "last_confirmed": "2026-10-23",
    "phones": {
     "91६५0२२९२२": 1,
     "9993795464": 1,
     "9१६५०२२९२२": 2,
+    "9९९३७95४६४": 2,
     "9९९३७९५४६८": 1
    },
    "system_names": [
@@ -5779,20 +7894,21 @@
    ],
    "tokens": {
     "bilti": 1,
-    "laksmi": 4,
-    "transaport": 4
+    "laksmi": 6,
+    "transaport": 6
    }
   },
   "jay lodesvar transport": {
    "aliases": [
-    "Jay Lodheshwer Transport"
+    "Jay Lodheshwer Transport",
+    "Lodheshwer"
    ],
-   "confirmed": 1,
+   "confirmed": 4,
    "display_name": "Jay Lodheshwar Transport",
    "gstins": {
     "23DSNPK7439H1ZD": 1
    },
-   "last_confirmed": "2026-10-21",
+   "last_confirmed": "2026-10-23",
    "phones": {
     "8982779943": 1,
     "9300955646": 1,
@@ -5803,7 +7919,7 @@
     "Jay Lodheshwar Transport B2B"
    ],
    "tokens": {
-    "lodesver": 1
+    "lodesver": 4
    }
   },
   "jay mata di transport": {
@@ -5820,6 +7936,22 @@
    ],
    "tokens": {
     "matadi": 1
+   }
+  },
+  "je hanuman transport servike": {
+   "aliases": [
+    "dinAka2altol2 6"
+   ],
+   "confirmed": 2,
+   "display_name": "JAI HANUMAN TRANSPORT SERVICE",
+   "gstins": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {},
+   "system_names": [
+    "JAI HANUMAN TRANSPORT SERVICE"
+   ],
+   "tokens": {
+    "dinaka2altol2": 2
    }
   },
   "jepur kota transport": {
@@ -6132,19 +8264,20 @@
    "aliases": [
     "lAlAjI roD lAIns"
    ],
-   "confirmed": 1,
+   "confirmed": 2,
    "display_name": "Lalaji road lines",
    "gstins": {},
-   "last_confirmed": "2026-10-21",
+   "last_confirmed": "2026-10-23",
    "phones": {
+    "9691892229": 1,
     "9६9189२२२9": 1
    },
    "system_names": [
     "Lalaji road lines B2B"
    ],
    "tokens": {
-    "lalaji": 1,
-    "lens": 1
+    "lalaji": 2,
+    "lens": 2
    }
   },
   "life transport": {
@@ -6338,23 +8471,54 @@
     "mahadev": 1
    }
   },
+  "mahalaksmi": {
+   "aliases": [
+    "Mdhdlaxmi Transport",
+    "Mdholoxma",
+    "Mahalaxmi Transport",
+    "Hdholaxmi Trobsport"
+   ],
+   "confirmed": 5,
+   "display_name": "MAHALAXMI",
+   "gstins": {
+    "36CTKPA9990G1Z8": 1
+   },
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "9362793522": 1
+   },
+   "system_names": [
+    "MAHALAXMI"
+   ],
+   "tokens": {
+    "hdolaksmi": 1,
+    "mahalaksmi": 1,
+    "mdlaksmi": 2,
+    "mdoloksma": 1,
+    "trobsport": 1
+   }
+  },
   "maharaj transport": {
    "aliases": [
     "MAHARAJ MINI TRANSPORT",
     "MAHARAJ",
     "MAHARAJMINI TRANSPORT",
     "MAHARAJ MINI",
-    "MANUMATA KRISHI KENDRA"
+    "MANUMATA KRISHI KENDRA",
+    "UMESH AGRO CENTER",
+    "yulink angrITek prAyavheT limiTe़D"
    ],
-   "confirmed": 33,
+   "confirmed": 41,
    "display_name": "Maharaj Transport",
    "gstins": {},
-   "last_confirmed": "2026-10-21",
+   "last_confirmed": "2026-10-23",
    "phones": {
     "9284454433": 1,
     "9307393391": 2,
+    "9309246457": 1,
     "9527756374": 2,
     "9545602464": 3,
+    "9673063270": 2,
     "9689679871": 3,
     "9923192810": 1
    },
@@ -6362,12 +8526,18 @@
     "Maharaj Transport"
    ],
    "tokens": {
+    "agro": 1,
+    "angritek": 1,
     "kendra": 1,
+    "kenter": 1,
     "krisi": 1,
-    "maharaj": 31,
-    "maharajmini": 1,
+    "maharaj": 36,
+    "maharajmini": 2,
     "manumata": 1,
-    "mini": 29
+    "mini": 34,
+    "prayavhet": 1,
+    "umes": 1,
+    "yulink": 1
    }
   },
   "mahavir transport": {
@@ -6415,19 +8585,21 @@
    "aliases": [
     "MANEESHA ROADI TRANSPORT"
    ],
-   "confirmed": 2,
+   "confirmed": 4,
    "display_name": "Maneesha Road TRANSPORT",
    "gstins": {},
-   "last_confirmed": "2026-10-22",
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "7415915151": 2,
-    "9826648981": 1
+    "7415915151": 4,
+    "9229101471": 1,
+    "9229372964": 1,
+    "9826648981": 3
    },
    "system_names": [
     "Maneesha Road TRANSPORT B2B"
    ],
    "tokens": {
-    "manisa": 2,
+    "manisa": 4,
     "roadi": 1
    }
   },
@@ -6448,21 +8620,64 @@
     "transaport": 1
    }
   },
+  "maruti": {
+   "aliases": [
+    "SRI MARUTHI TRANSPORT.CO.",
+    "SRI MARUTHI TRANSPORT.CO",
+    "SRI MARUTHI TRANSPORT CO"
+   ],
+   "confirmed": 6,
+   "display_name": "MARUTHI",
+   "gstins": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {},
+   "system_names": [
+    "MARUTHI"
+   ],
+   "tokens": {
+    "maruti": 6
+   }
+  },
   "mata sri transport": {
    "aliases": [
-    "Delivery Issv"
+    "Delivery Issv",
+    "MATA SHREE TRANSPORT B2B",
+    "E mail : hardaindoreroadways_indore@yahoo com",
+    "AYS"
    ],
-   "confirmed": 1,
+   "confirmed": 3,
    "display_name": "MATA SHREE TRANSPORT",
    "gstins": {},
-   "last_confirmed": "2026-10-09",
-   "phones": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "9229101471": 1,
+    "9229372964": 1,
+    "9826045704": 1
+   },
    "system_names": [
     "MATA SHREE TRANSPORT B2B"
    ],
    "tokens": {
-    "delivery": 1
+    "delivery": 1,
+    "hardendoreroadvays": 1,
+    "indore": 1,
+    "mata": 1,
+    "yahu": 1
    }
+  },
+  "mayank roadlines": {
+   "aliases": [
+    "MRL"
+   ],
+   "confirmed": 1,
+   "display_name": "MAYANK ROADLINES",
+   "gstins": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {},
+   "system_names": [
+    "MAYANK ROADLINES B2B"
+   ],
+   "tokens": {}
   },
   "milan transport": {
    "aliases": [
@@ -6575,6 +8790,27 @@
     "sarvis": 1
    }
   },
+  "mungiya transport": {
+   "aliases": [
+    "Mungiya Transport Company"
+   ],
+   "confirmed": 1,
+   "display_name": "MUNGIYA TRANSPORT",
+   "gstins": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "8463851000": 1,
+    "8959251000": 1,
+    "9516616351": 1
+   },
+   "system_names": [
+    "MUNGIYA TRANSPORT B2B"
+   ],
+   "tokens": {
+    "kompany": 1,
+    "mungiya": 1
+   }
+  },
   "nagori guds karier": {
    "aliases": [
     "nAgIrI guDas kariyar"
@@ -6638,23 +8874,24 @@
     "NEW AJAY TRANSPORT SERVICE",
     "TRANSPORT CONTRACTOR &",
     "NEW AJAY TRANSPORT",
-    "WAID NEW AJAY TRANSPORT SERVICE"
+    "WAID NEW AJAY TRANSPORT SERVICE",
+    "Chauk Transport"
    ],
-   "confirmed": 20,
+   "confirmed": 27,
    "display_name": "new ajay yawatmal",
    "gstins": {},
-   "last_confirmed": "2026-10-22",
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "7767093812": 20,
-    "9823276172": 20
+    "7767093812": 27,
+    "9823276172": 26
    },
    "system_names": [
     "new ajay yawatmal"
    ],
    "tokens": {
-    "ajay": 20,
+    "ajay": 26,
     "kontraktor": 1,
-    "servike": 20
+    "servike": 26
    }
   },
   "nev india transline pvt ltd": {
@@ -6707,35 +8944,49 @@
     "NKOSHE TRANSPORT AKOLA",
     "NIKOSHE TRANSPORT AKOLA"
    ],
-   "confirmed": 62,
+   "confirmed": 122,
    "display_name": "Nikoshe Transport",
-   "gstins": {},
-   "last_confirmed": "2026-10-22",
+   "gstins": {
+    "27AGCPN0995M2ZU": 1
+   },
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "7242259355": 49,
+    "7242259355": 64,
+    "7378780159": 1,
+    "7588888780": 1,
+    "7620388703": 1,
     "7709100175": 1,
     "7798137966": 1,
     "7972648668": 1,
     "8208389146": 1,
+    "8275297688": 1,
+    "8308753478": 1,
     "8390784269": 2,
+    "8411075025": 1,
     "8605854772": 3,
-    "8605987034": 2,
+    "8605987034": 5,
     "8806662211": 1,
-    "8983718685": 2,
-    "9049236007": 1,
+    "8928363135": 1,
+    "8983718685": 5,
+    "9049236007": 2,
+    "9270781777": 1,
     "9284510287": 1,
+    "9309959216": 3,
     "9325491385": 1,
     "9359410286": 1,
-    "9850135220": 58,
-    "9881484377": 1,
-    "9881953597": 46
+    "9370791136": 1,
+    "9527119593": 1,
+    "9730323336": 1,
+    "9850135220": 118,
+    "9881484377": 2,
+    "9881953597": 79
    },
    "system_names": [
     "Nikoshe Transport ."
    ],
    "tokens": {
-    "akola": 62,
-    "nikose": 58,
+    "akola": 122,
+    "nikose": 118,
     "nkose": 4
    }
   },
@@ -6823,6 +9074,28 @@
     "veraval": 1
    }
   },
+  "nrb transport": {
+   "aliases": [
+    "NRB Transport B2B",
+    "COIPNY"
+   ],
+   "confirmed": 3,
+   "display_name": "NRB Transport",
+   "gstins": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "7909603550": 3,
+    "9926045310": 3,
+    "9926544800": 3,
+    "9926790900": 3
+   },
+   "system_names": [
+    "NRB Transport B2B"
+   ],
+   "tokens": {
+    "koipny": 3
+   }
+  },
   "om dolat transport kompany": {
    "aliases": [
     "DTC OM DOULAT TRANSPORT COMPAIVY"
@@ -6874,19 +9147,22 @@
   "om roadlines": {
    "aliases": [
     "OM TRANSPORT JBL",
-    "O//M Road Lines"
+    "O//M Road Lines",
+    "B.o. : Statlon Road"
    ],
-   "confirmed": 1,
+   "confirmed": 2,
    "display_name": "om roadlines",
    "gstins": {},
-   "last_confirmed": "2026-10-21",
+   "last_confirmed": "2026-10-23",
    "phones": {
     "9893632747": 1
    },
    "system_names": [
     "om roadlines B2B"
    ],
-   "tokens": {}
+   "tokens": {
+    "statlon": 1
+   }
   },
   "om transport": {
    "aliases": [
@@ -6941,27 +9217,32 @@
    "aliases": [
     "NAHARAL KRISHI SEWA",
     "sarangpur road, tukoganj Gulawta",
-    "PACBOR GOLDEN TRANSPORT"
+    "PACBOR GOLDEN TRANSPORT",
+    "GOLDEN TRANSPORT",
+    "PACaOR GOLDEN TRANSPORT"
    ],
-   "confirmed": 3,
+   "confirmed": 5,
    "display_name": "Pachore Golden Transport",
    "gstins": {},
-   "last_confirmed": "2026-10-21",
+   "last_confirmed": "2026-10-23",
    "phones": {
     "7247426718": 1,
-    "9074722440": 1,
-    "9300955646": 1,
-    "9302100594": 1,
-    "9575058000": 1
+    "9074722440": 2,
+    "9300955646": 2,
+    "9302100594": 3,
+    "9575058000": 2,
+    "9575058०००": 1,
+    "9575०५८०००": 1
    },
    "system_names": [
     "Pachore Golden Transport B2B"
    ],
    "tokens": {
-    "golden": 1,
+    "golden": 3,
     "gulavta": 1,
     "krisi": 1,
     "naharal": 1,
+    "pakaor": 1,
     "pakbor": 1,
     "sarangpur": 1,
     "seva": 1,
@@ -7067,29 +9348,33 @@
   },
   "patidar transport kompany": {
    "aliases": [
-    "pATIdAr TrAnsaporT kampanI"
+    "pATIdAr TrAnsaporT kampanI",
+    "kampanI",
+    "pATIdAr"
    ],
-   "confirmed": 2,
+   "confirmed": 7,
    "display_name": "Patidar Transport company",
    "gstins": {},
-   "last_confirmed": "2026-10-21",
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "9039422490": 2,
-    "9669907090": 1,
-    "9713951349": 1,
-    "9826085215": 1,
+    "9039422490": 5,
+    "9300085215": 2,
+    "9669907090": 4,
+    "9713951349": 3,
+    "9826085215": 6,
     "9826085216": 1,
-    "9826633536": 2,
-    "9977227602": 2,
-    "9993528888": 1
+    "9826633536": 4,
+    "9826785140": 3,
+    "9977227602": 6,
+    "9993528888": 4
    },
    "system_names": [
     "Patidar Transport company B2B"
    ],
    "tokens": {
-    "kampani": 2,
-    "patidar": 2,
-    "transaport": 2
+    "kampani": 5,
+    "patidar": 5,
+    "transaport": 3
    }
   },
   "perival logistiks transport servikes": {
@@ -7282,22 +9567,25 @@
   },
   "sada siva": {
    "aliases": [
-    "SADASHIVA TRANSPORT"
+    "SADASHIVA TRANSPORT",
+    "SADASHIVA TRdcbsSscorOurerr"
    ],
-   "confirmed": 2,
+   "confirmed": 8,
    "display_name": "SADA SHIVA",
    "gstins": {},
-   "last_confirmed": "2026-10-09",
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "8317660018": 2,
-    "8977010122": 1,
+    "8317660013": 1,
+    "8317660018": 4,
+    "8977010122": 4,
     "9949437835": 1
    },
    "system_names": [
     "SADA SHIVA"
    ],
    "tokens": {
-    "sadasiva": 2
+    "sadasiva": 8,
+    "trdkbskororer": 1
    }
   },
   "sahaj transport": {
@@ -7307,31 +9595,63 @@
     "kAlApopal",
     "Sarthak krishi seva",
     "Vahana Transport",
-    "indaur"
+    "indaur",
+    "OEWAS",
+    "TrAsapord",
+    "lapIpal",
+    "indaur se",
+    "gaNavapu",
+    "sahaj"
    ],
-   "confirmed": 6,
+   "confirmed": 15,
    "display_name": "SAHAJ TRANSPORT",
    "gstins": {},
-   "last_confirmed": "2026-10-22",
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "8982779943": 1,
+    "8982779943": 5,
     "9165976152": 1,
-    "9300955646": 3,
+    "9300955646": 5,
     "9526156420": 1,
-    "9826029391": 3,
-    "9826156420": 2
+    "9826029391": 5,
+    "9826156420": 3,
+    "9876156420": 2
    },
    "system_names": [
     "SAHAJ TRANSPORT B2B"
    ],
    "tokens": {
-    "indor": 1,
+    "ganavapu": 1,
+    "indor": 4,
     "kalapopal": 1,
     "krisi": 1,
+    "lapipal": 1,
+    "oevas": 2,
+    "sahaj": 1,
     "sartak": 1,
     "seulana": 1,
     "seva": 1,
+    "trasapord": 1,
     "vahana": 1
+   }
+  },
+  "sajapur golden loha mandi": {
+   "aliases": [
+    "shAjApur golDan"
+   ],
+   "confirmed": 1,
+   "display_name": "SHAJAPUR GOLDEN Loha Mandi",
+   "gstins": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "8109734500": 1,
+    "942502२४७2": 1
+   },
+   "system_names": [
+    "SHAJAPUR GOLDEN Loha Mandi B2B"
+   ],
+   "tokens": {
+    "goldan": 1,
+    "sajapur": 1
    }
   },
   "sakti rod transport": {
@@ -7494,38 +9814,39 @@
     "Sai Baba Transport Service",
     "Sai Baba Transport"
    ],
-   "confirmed": 8,
+   "confirmed": 11,
    "display_name": "Sai baba transport AMRAVATI",
    "gstins": {},
-   "last_confirmed": "2026-10-22",
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "9356099971": 6
+    "9356099971": 9
    },
    "system_names": [
     "Sai baba transport AMRAVATI"
    ],
    "tokens": {
-    "baba": 8,
-    "servike": 8
+    "baba": 11,
+    "servike": 11
    }
   },
   "se baba transport buldana": {
    "aliases": [
-    "Sai Baba Transport Service"
+    "Sai Baba Transport Service",
+    "Sai Baba Transport"
    ],
-   "confirmed": 12,
+   "confirmed": 17,
    "display_name": "sai baba transport Buldhana",
    "gstins": {},
-   "last_confirmed": "2026-10-22",
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "9356099971": 12
+    "9356099971": 14
    },
    "system_names": [
     "sai baba transport Buldhana"
    ],
    "tokens": {
-    "baba": 12,
-    "servike": 12
+    "baba": 17,
+    "servike": 16
    }
   },
   "se krupa transport": {
@@ -7548,17 +9869,20 @@
   "senat transport": {
    "aliases": [
     "Sainath",
-    "SaiDath TRANSPORT SERVICE"
+    "SaiDath TRANSPORT SERVICE",
+    "indaur (mapr )"
    ],
-   "confirmed": 2,
+   "confirmed": 3,
    "display_name": "Sainath Transport",
    "gstins": {},
-   "last_confirmed": "2026-10-21",
+   "last_confirmed": "2026-10-23",
    "phones": {},
    "system_names": [
     "Sainath Transport B2B loha mandi"
    ],
    "tokens": {
+    "indor": 1,
+    "mapr": 1,
     "sedat": 1,
     "senat": 1,
     "servike": 1
@@ -7567,27 +9891,63 @@
   "sidivinayak logistiks": {
    "aliases": [
     "sidhdIvinAyak laॉjisTiks",
-    "Silddhivinayak Logistics"
+    "Silddhivinayak Logistics",
+    "SRUSHTI AGRO SERVICES",
+    "Sadhivinayak Logistics",
+    "SWAMI AGRO SERVICES",
+    "SHIVTANDAV AGRO SERVICES KHAMBALE (GHOTI)",
+    "SHIVTANDAV AGRO SERVICES-KHAMBALE (GHOTI)",
+    "sidhdIvinAyak"
    ],
-   "confirmed": 7,
+   "confirmed": 34,
    "display_name": "Siddhivinayak Logistics",
-   "gstins": {},
-   "last_confirmed": "2026-10-22",
+   "gstins": {
+    "27ACZPY0473E1ZX": 1,
+    "27ATAPG3586A1Z1": 2,
+    "27BJIPC7949A1Z9": 1
+   },
+   "last_confirmed": "2026-10-23",
    "phones": {
+    "7066573785": 2,
     "7249489272": 1,
-    "7350222322": 3,
+    "7350222322": 24,
+    "7447577063": 2,
+    "7721000864": 2,
+    "7776997675": 2,
+    "7972084789": 2,
+    "8007009691": 1,
+    "8600792331": 1,
     "8805770703": 1,
+    "8888639505": 1,
+    "9309727823": 1,
     "9370602745": 1,
-    "9860192127": 4
+    "9370655359": 2,
+    "9403317701": 1,
+    "9423124501": 1,
+    "9518995264": 1,
+    "9763159812": 1,
+    "9834700413": 1,
+    "9860192127": 22,
+    "98६0192127": 2,
+    "9921943609": 1,
+    "9970710686": 1
    },
    "system_names": [
     "Siddhivinayak Logistics"
    ],
    "tokens": {
-    "jistiks": 3,
-    "logistiks": 4,
-    "sidivinayak": 6,
-    "sildivinayak": 1
+    "agro": 4,
+    "goti": 2,
+    "jistiks": 7,
+    "kambale": 2,
+    "logistiks": 22,
+    "sadivinayak": 1,
+    "servikes": 4,
+    "sidivinayak": 28,
+    "sildivinayak": 1,
+    "sivtandav": 2,
+    "srusti": 1,
+    "svami": 1
    }
   },
   "sidivinayak transport": {
@@ -7595,36 +9955,41 @@
     "siddhivinAyak TrAnsaporT",
     "siddhivinAyak"
    ],
-   "confirmed": 27,
+   "confirmed": 36,
    "display_name": "Siddhivinayak Transport",
    "gstins": {
     "27BFFPS8878P2Z3": 1,
+    "27BQGPB8066C1Z0": 1,
     "27DZGPG8797G1ZP": 1
    },
-   "last_confirmed": "2026-10-22",
+   "last_confirmed": "2026-10-23",
    "phones": {
     "7028463554": 2,
     "7038143893": 2,
     "7709040532": 2,
     "8805870055": 1,
     "88368०३716": 1,
-    "9022532542": 1,
+    "8888080863": 1,
+    "8975479647": 1,
+    "9022532542": 3,
     "9356513596": 1,
-    "9420714924": 2,
-    "9561421732": 2,
+    "9420714924": 4,
+    "9561421732": 3,
     "9665749585": 1,
+    "9689684254": 1,
     "9850245035": 1,
     "9850845886": 1,
     "9881661464": 1,
-    "9960822307": 1,
+    "9921732966": 1,
+    "9960822307": 2,
     "9970645681": 1
    },
    "system_names": [
     "Siddhivinayak Transport"
    ],
    "tokens": {
-    "sidivinayak": 27,
-    "transaport": 1
+    "sidivinayak": 36,
+    "transaport": 5
    }
   },
   "sima road lines": {
@@ -7648,6 +10013,24 @@
    "tokens": {
     "lens": 1,
     "sima": 1
+   }
+  },
+  "sital transport": {
+   "aliases": [
+    "Sheetal Transport Naka B2B",
+    "PPU४ : WID"
+   ],
+   "confirmed": 1,
+   "display_name": "Sheetal Transport",
+   "gstins": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {},
+   "system_names": [
+    "Sheetal Transport Naka B2B"
+   ],
+   "tokens": {
+    "naka": 1,
+    "sital": 1
    }
   },
   "siv sakti transport": {
@@ -7715,18 +10098,19 @@
   "sivani logistiks": {
    "aliases": [
     "SHIVANI",
-    "PANY: SHIVANI LOGISTICS"
+    "PANY: SHIVANI LOGISTICS",
+    "Shlvani Logistics"
    ],
-   "confirmed": 7,
+   "confirmed": 8,
    "display_name": "Shivani Logistics",
    "gstins": {
     "23ACIFS0824L1Z3": 3
    },
-   "last_confirmed": "2026-10-22",
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "9669600166": 3,
-    "9669743851": 4,
-    "9826878475": 5,
+    "9669600166": 4,
+    "9669743851": 5,
+    "9826878475": 6,
     "9828878475": 1,
     "9869600166": 1
    },
@@ -7734,9 +10118,10 @@
     "Shivani Logistics B2B"
    ],
    "tokens": {
-    "logistiks": 3,
+    "logistiks": 4,
     "pany": 1,
-    "sivani": 7
+    "sivani": 7,
+    "slvani": 1
    }
   },
   "spidman": {
@@ -7759,20 +10144,26 @@
   "sri bajrang road lines": {
    "aliases": [
     "Bajrang Roadlines",
-    "Bajrang"
+    "Bajrang",
+    "Jay Bajrang Roadlines",
+    "Jay Bajrang"
    ],
-   "confirmed": 2,
+   "confirmed": 8,
    "display_name": "Shree bajrang road lines",
    "gstins": {
     "23DBGPP6390J1Z9": 1
    },
-   "last_confirmed": "2026-10-21",
-   "phones": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "9229101471": 1,
+    "9229372964": 1,
+    "9826045704": 1
+   },
    "system_names": [
     "Shree bajrang road lines B2B"
    ],
    "tokens": {
-    "bajrang": 2
+    "bajrang": 8
    }
   },
   "sri bajrang transport": {
@@ -7792,6 +10183,32 @@
     "ring": 1
    }
   },
+  "sri balaji parkel": {
+   "aliases": [
+    "SHREE BALAJI CARRIERS & CARGO"
+   ],
+   "confirmed": 2,
+   "display_name": "SHRI BALAJI PARCEL",
+   "gstins": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "7509142155": 2,
+    "7509642155": 2,
+    "7509742155": 2,
+    "9301431244": 2,
+    "9522042155": 2,
+    "9522242155": 2,
+    "9522342155": 2
+   },
+   "system_names": [
+    "SHRI BALAJI PARCEL"
+   ],
+   "tokens": {
+    "balaji": 2,
+    "kargo": 2,
+    "kariers": 2
+   }
+  },
   "sri devnarayan road lines": {
    "aliases": [
     "SHREE DEVNARAYGN ROAD LINES",
@@ -7803,29 +10220,38 @@
     "bajar khachrod",
     "ShaDUvar",
     "Khachrod Mahedpur Road",
-    "SHREE DEVNGRAYAN RORD LINES शिल्ी"
+    "SHREE DEVNGRAYAN RORD LINES शिल्ी",
+    "DEVNARAYAN",
+    "SHREE",
+    "Khachroa Mahedpur Road",
+    "jitendrachouhanl९8४@gmail com",
+    "DEVNARAYAN ROAD LINES",
+    "itendrachouhan1९8४@gmail com"
    ],
-   "confirmed": 13,
+   "confirmed": 21,
    "display_name": "SHREE DEVNARAYAN ROAD LINES",
    "gstins": {
     "23ACBPM9438M1Z9": 1,
-    "23AFKFS3577H1Z0": 2
+    "23AFKFS3577H1Z0": 6,
+    "23CNAPR1057F1Z4": 1
    },
-   "last_confirmed": "2026-10-22",
+   "last_confirmed": "2026-10-23",
    "phones": {
     "7000756299": 1,
     "7415745001": 1,
-    "8319187266": 3,
+    "8319187266": 4,
     "9243173985": 1,
     "9516583205": 1,
-    "9752359330": 4,
-    "9752359336": 1,
-    "9755393828": 6,
+    "9752359330": 5,
+    "9752359336": 2,
+    "9755393828": 10,
     "9806515038": 1,
     "9826085215": 2,
     "9826881135": 1,
+    "9855928505": 1,
     "9907023763": 1,
-    "9981105486": 5
+    "9981105486": 9,
+    "9981734042": 1
    },
    "system_names": [
     "SHREE DEVNARAYAN ROAD LINES B2B"
@@ -7833,13 +10259,17 @@
    "tokens": {
     "agro": 1,
     "bajar": 1,
-    "devnarayan": 3,
+    "devnarayan": 6,
     "devnaraygn": 1,
     "devngrayan": 1,
+    "gmel": 2,
+    "itendrakohan1": 1,
+    "jitendrakohanl": 1,
+    "kakroa": 1,
     "kakrod": 2,
     "kampani": 1,
     "madav": 1,
-    "mahedpur": 1,
+    "mahedpur": 2,
     "manoj": 2,
     "patidar": 1,
     "rord": 1,
@@ -7849,20 +10279,28 @@
   },
   "sri ganes karier": {
    "aliases": [
-    "Ashirwad Roadways"
+    "Ashirwad Roadways",
+    "Shri Ganesh Carrier B2B",
+    "Jay Bajrang Roadlines",
+    "HARDA"
    ],
-   "confirmed": 1,
+   "confirmed": 3,
    "display_name": "Shri Ganesh Carrier",
    "gstins": {},
-   "last_confirmed": "2026-10-21",
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "9111665935": 1
+    "9111665935": 1,
+    "9826045704": 1
    },
    "system_names": [
     "Shri Ganesh Carrier B2B"
    ],
    "tokens": {
     "asirvad": 1,
+    "bajrang": 1,
+    "ganes": 2,
+    "harda": 1,
+    "karier": 2,
     "roadvays": 1
    }
   },
@@ -7870,19 +10308,21 @@
    "aliases": [
     "SHRI GURU NANAK TRANSPORT"
    ],
-   "confirmed": 4,
+   "confirmed": 7,
    "display_name": "SHREE GURUNANAK TRANSPORT",
    "gstins": {},
-   "last_confirmed": "2026-10-21",
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "7049230017": 4,
-    "7747993517": 4,
+    "7049230017": 6,
+    "7354465171": 2,
+    "7747993517": 6,
     "7999006922": 4,
-    "8989254117": 4,
+    "8989254117": 6,
     "9302958492": 4,
-    "9826158823": 4,
+    "9826158823": 6,
     "9827527315": 2,
     "9827843356": 1,
+    "9913509592": 1,
     "9993509592": 1
    },
    "system_names": [
@@ -7890,8 +10330,8 @@
     "SHREE GURUNANAK TRANSPORT"
    ],
    "tokens": {
-    "guru": 4,
-    "nanak": 4
+    "guru": 7,
+    "nanak": 7
    }
   },
   "sri je balaji road kariers": {
@@ -8008,24 +10448,30 @@
   },
   "sri niramal logistiks": {
    "aliases": [
-    "Shree Nirmal LOGISTICS"
+    "Shree Nirmal LOGISTICS",
+    "SAINATH",
+    "hardaindoreroadways"
    ],
-   "confirmed": 1,
+   "confirmed": 3,
    "display_name": "Shree niramal Logistics",
    "gstins": {
     "23AKXPC3797P1Z8": 1
    },
-   "last_confirmed": "2026-10-21",
+   "last_confirmed": "2026-10-23",
    "phones": {
+    "7869562232": 1,
     "8085600265": 1,
+    "8817670032": 1,
     "9516583205": 1
    },
    "system_names": [
     "Shree niramal Logistics B2B"
    ],
    "tokens": {
+    "hardendoreroadvays": 1,
     "logistiks": 1,
-    "nirmal": 1
+    "nirmal": 1,
+    "senat": 1
    }
   },
   "sri radakrisna logistiks": {
@@ -8103,20 +10549,24 @@
    "aliases": [
     "shrI shubham kArgo",
     "jabalapur se",
-    "shrI shabham kArgo mvars"
+    "shrI shabham kArgo mvars",
+    "shabham kArgo mavars",
+    "shubhamU"
    ],
-   "confirmed": 4,
+   "confirmed": 7,
    "display_name": "SHRI SHUBHAM CARGO MOVERS",
    "gstins": {},
-   "last_confirmed": "2026-10-21",
+   "last_confirmed": "2026-10-23",
    "phones": {
     "8770755423": 2,
     "8889244451": 2,
     "9131230307": 3,
     "9131290807": 1,
+    "9294502474": 1,
     "9294602474": 3,
     "9300101082": 2,
-    "9300101092": 1,
+    "9300101092": 3,
+    "9585611426": 1,
     "9685611426": 3
    },
    "system_names": [
@@ -8125,10 +10575,12 @@
    ],
    "tokens": {
     "jabalapur": 1,
-    "kargo": 3,
+    "kargo": 5,
+    "mavars": 2,
     "mvars": 1,
-    "sabam": 1,
-    "subam": 2
+    "sabam": 3,
+    "subam": 2,
+    "subamu": 1
    }
   },
   "sri vidyasagar transport": {
@@ -8136,18 +10588,40 @@
     "Shree Vidhyasagar Transport Co.",
     "Shree Vidhyasagar Transport Co"
    ],
-   "confirmed": 4,
+   "confirmed": 8,
    "display_name": "Shri Vidhyasagar Transport",
    "gstins": {
     "23CTSPG4377H1ZC": 1
    },
-   "last_confirmed": "2026-10-22",
-   "phones": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "7415008100": 1
+   },
    "system_names": [
     "Shri Vidhyasagar Transport"
    ],
    "tokens": {
-    "vidyasagar": 4
+    "vidyasagar": 8
+   }
+  },
+  "sri vinayak roadvays": {
+   "aliases": [
+    "SHREE VINAYAK"
+   ],
+   "confirmed": 2,
+   "display_name": "Shree vinayak roadways",
+   "gstins": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "9893492037": 2,
+    "9893936937": 2,
+    "9926790900": 2
+   },
+   "system_names": [
+    "Shree vinayak roadways  B2B"
+   ],
+   "tokens": {
+    "vinayak": 2
    }
   },
   "subam roadvay": {
@@ -8207,6 +10681,26 @@
     "transaport": 1
    }
   },
+  "super transport": {
+   "aliases": [
+    "NEW AJAY TRANSPORT SERVICE"
+   ],
+   "confirmed": 1,
+   "display_name": "Super Transport",
+   "gstins": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "7767093812": 1,
+    "9823276172": 1
+   },
+   "system_names": [
+    "Super Transport"
+   ],
+   "tokens": {
+    "ajay": 1,
+    "servike": 1
+   }
+  },
   "surya roadlines": {
    "aliases": [
     "Bombay Veraval Transport"
@@ -8226,18 +10720,28 @@
   },
   "svagat": {
    "aliases": [
-    "ROFD WFVS"
+    "ROFD WFVS",
+    "SWAGAT ROAD WAYS",
+    "SWAGAT ROADWAYS"
    ],
-   "confirmed": 2,
+   "confirmed": 7,
    "display_name": "SWAGATH",
    "gstins": {},
-   "last_confirmed": "2026-10-09",
-   "phones": {},
+   "last_confirmed": "2026-10-23",
+   "phones": {
+    "9640234487": 1,
+    "9640238487": 2,
+    "9848073691": 1,
+    "9848078091": 1
+   },
    "system_names": [
     "SWAGATH"
    ],
    "tokens": {
+    "roadvays": 2,
     "rofd": 2,
+    "svagat": 5,
+    "vays": 3,
     "vfvs": 2
    }
   },
@@ -8292,24 +10796,45 @@
    "aliases": [
     "The Public Goods Carrier",
     "Karnal Traders",
-    "kal"
+    "kal",
+    "१३ Ocbbic Goods Carriers",
+    "SURENDER",
+    "BADRI NATHGOODS",
+    "Maruti Motor Transport co. Pvt. Ltd",
+    "BADRI NATH GooDs",
+    "BfDRI NfTH नooDs",
+    "GOODS RECEIPT"
    ],
-   "confirmed": 7,
+   "confirmed": 96,
    "display_name": "The Public Goods Carriers",
    "gstins": {},
-   "last_confirmed": "2026-10-21",
+   "last_confirmed": "2026-10-23",
    "phones": {
-    "9416108676": 5,
-    "9992220507": 2
+    "8168500049": 5,
+    "8607217117": 4,
+    "9253050049": 3,
+    "9253060049": 2,
+    "9416108676": 59,
+    "9813205503": 10,
+    "9992220507": 4
    },
    "system_names": [
     "The Public Goods Carriers"
    ],
    "tokens": {
-    "guds": 5,
-    "karier": 5,
+    "badri": 3,
+    "bfdri": 1,
+    "guds": 78,
+    "karier": 73,
+    "kariers": 2,
     "karnal": 1,
-    "publik": 5,
+    "maruti": 1,
+    "motor": 1,
+    "natguds": 1,
+    "okbik": 2,
+    "publik": 73,
+    "rekept": 1,
+    "surender": 3,
     "traders": 1
    }
   },
