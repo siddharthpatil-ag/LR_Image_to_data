@@ -1,0 +1,150 @@
+"""Vision-language model that reads the LR fields (number, date, boxes, amounts).
+
+One class for every Qwen VL generation (Qwen2.5-VL, Qwen3-VL): transformers loads them
+all through AutoModelForImageTextToText, so the bake-off only swaps a model name.
+Runs on the Colab T4 (16 GB, no bfloat16):
+    nf4  = 4-bit weights, fp16 compute  -> the 8B model fits in ~6 GB
+    fp16 = plain half precision         -> 3B / 4B models
+The weights are read from <models_dir>/<repo name> when the notebook has put them in
+Drive (marker file .complete), otherwise downloaded from Hugging Face.
+
+The model is NOT given the system LR number or amount: it must report what is written,
+otherwise it would "find" the expected value.
+
+pip install "transformers>=4.57" accelerate bitsandbytes
+"""
+from __future__ import annotations
+
+import gc
+import logging
+import os
+import time
+from pathlib import Path
+from typing import Any
+
+from ..config import Settings
+from ..vision.preprocess import load_image
+from .parse import is_degenerate, parse_json_answer
+
+log = logging.getLogger(__name__)
+
+PROMPT = """This photo should be an Indian Lorry Receipt (LR / bilty / GR / GC note / consignment note) issued by a road transporter. Most numbers on it are handwritten.
+Return ONE JSON object with exactly these keys:
+{
+  "is_lorry_receipt": true|false,        // false for a tax invoice, e-way bill or any other document
+  "lr_number": string|null,              // the receipt's own number: "LR No", "G.R. No", "C.N. No", "Bilty No", "बिल्टी नं", "क्रमांक"; often printed in red at the top. NOT the invoice no, e-way bill, phone, GSTIN or vehicle number
+  "lr_number_handwritten": true|false,
+  "lr_date": string|null,                // the LR date as written, e.g. "12/10/26"
+  "boxes": string|null,                  // number of packages / articles / nag / cartons
+  "freight": string|null,                // the freight (भाड़ा) amount as written
+  "other_charges": string|null,          // hamali + GC/bilty charge + other charges added together, as written
+  "total_amount": string|null,           // the final total / grand total as written
+  "amount_handwritten": true|false,
+  "amount_in_words": string|null,
+  "payment_type": "to_pay"|"paid"|"tbb"|null,
+  "consignor": string|null,
+  "consignee": string|null,
+  "transporter_name": string|null,
+  "confidence": number                   // 0..1, how sure you are of lr_number and total_amount
+}
+Copy numbers exactly as written (keep commas, "/-", "=00"). Use null when a field is missing or unreadable - never guess. JSON only, no markdown."""
+
+
+class FieldReader:
+    def __init__(self, settings: Settings, key: str):
+        presets = settings.get("fields.models", {}) or {}
+        preset = presets.get(key) or {"repo": key}
+        self.key = key
+        self.repo = preset["repo"]
+        self.quant = preset.get("quant", "fp16")
+        self.max_side = int(preset.get("max_image_side_px", settings.get("fields.max_image_side_px", 1600)))
+        self.max_new_tokens = int(settings.get("fields.max_new_tokens", 400))
+        self.retry_side = int(settings.get("fields.retry_image_side_px", 1024))
+        self.attn = preset.get("attn_implementation") or settings.get("fields.attn_implementation")
+        self.models_dir = settings.path("paths.models_dir")
+        self._model = None
+        self._processor = None
+        self.load_seconds: float | None = None
+
+    # ---- model ----------------------------------------------------------------
+    def weights_path(self) -> str:
+        local = Path(os.getenv("LR_MODELS_DIR") or self.models_dir) / self.repo.split("/")[-1]
+        return str(local) if (local / ".complete").exists() else self.repo
+
+    def load(self) -> None:
+        if self._model is not None:
+            return
+        import torch
+        from transformers import AutoModelForImageTextToText, AutoProcessor
+
+        kwargs: dict[str, Any] = {"device_map": "auto"}
+        if torch.cuda.is_available():
+            kwargs["dtype"] = torch.float16                      # T4: no bfloat16
+            if self.quant == "nf4":
+                from transformers import BitsAndBytesConfig
+                kwargs["quantization_config"] = BitsAndBytesConfig(
+                    load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
+                    bnb_4bit_compute_dtype=torch.float16)
+        else:
+            kwargs["dtype"] = torch.float32
+            log.warning("fields: no CUDA device - expect minutes per image")
+        if self.attn:
+            kwargs["attn_implementation"] = self.attn
+        path = self.weights_path()
+        t0 = time.time()
+        log.info("loading %s from %s (%s)", self.key, path, self.quant)
+        self._model = AutoModelForImageTextToText.from_pretrained(path, **kwargs).eval()
+        self._processor = AutoProcessor.from_pretrained(path)
+        self.load_seconds = round(time.time() - t0, 1)
+        log.info("%s ready in %.0f s", self.key, self.load_seconds)
+
+    def close(self) -> None:
+        """Free the GPU before the next model of the bake-off is loaded."""
+        self._model = self._processor = None
+        gc.collect()
+        try:
+            import torch
+            torch.cuda.empty_cache()
+        except Exception:  # noqa: BLE001
+            pass
+
+    # ---- reading --------------------------------------------------------------
+    def _ask(self, pil_image) -> str:
+        import torch
+
+        messages = [{"role": "user", "content": [{"type": "image", "image": pil_image},
+                                                 {"type": "text", "text": PROMPT}]}]
+        inputs = self._processor.apply_chat_template(
+            messages, tokenize=True, add_generation_prompt=True, return_dict=True,
+            return_tensors="pt").to(self._model.device)
+        with torch.inference_mode():
+            out = self._model.generate(**inputs, max_new_tokens=self.max_new_tokens, do_sample=False)
+        trimmed = out[:, inputs["input_ids"].shape[1]:]
+        return self._processor.batch_decode(trimmed, skip_special_tokens=True)[0]
+
+    def read(self, image_path: Path) -> dict[str, Any]:
+        """{'answer': model text, 'data': parsed dict | None, 'seconds', 'retried', 'error'}"""
+        from PIL import Image
+
+        self.load()
+        t0 = time.time()
+        result: dict[str, Any] = {"model": self.key, "repo": self.repo, "retried": False, "error": None}
+        try:
+            img, _ = load_image(Path(image_path), self.max_side, enhance=False)
+            answer = self._ask(Image.fromarray(img[:, :, ::-1]))
+            if is_degenerate(answer):
+                # fp16 overflow ('!!!!'): a smaller, contrast-enhanced image usually reads fine
+                result["retried"] = True
+                img, _ = load_image(Path(image_path), self.retry_side, enhance=True)
+                answer = self._ask(Image.fromarray(img[:, :, ::-1]))
+            result["answer"] = answer
+            result["degenerate"] = is_degenerate(answer)
+            result["data"] = None if result["degenerate"] else parse_json_answer(answer)
+            if result["data"] is None and not result["degenerate"]:
+                result["error"] = f"no JSON in answer: {answer[:120]!r}"
+        except Exception as exc:  # noqa: BLE001
+            result.update(answer=None, data=None, degenerate=False, error=f"{type(exc).__name__}: {exc}")
+            if "out of memory" in str(exc).lower():
+                self.close()                                     # reload on the next photo
+        result["seconds"] = round(time.time() - t0, 1)
+        return result

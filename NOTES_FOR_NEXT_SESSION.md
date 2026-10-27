@@ -1,3 +1,15 @@
+# Update 2026-10-27 - v2 started (branch `v2-extraction`): LR number + amount from the photo
+- Model decision (user, 2026-10-27): Qwen3-VL-8B bake-off vs Qwen3-VL-4B and Qwen2.5-VL-3B,
+  Colab T4 only. Amounts: keep system freight, system CN and the LR amount side by side
+  (the LR total adds hamali etc., so no exact matching yet). Matching is deliberately parked.
+- New: `src/lr_verify/fields/` (parse.py, reader.py, runner.py), `lr-verify fields`,
+  `sql/lr_v2_amounts_console.sql`, `sql/lr_v2_bakeoff_sample_console.sql`,
+  `notebooks/LR_v2_fields_colab.ipynb`, tests/test_fields.py (71 tests pass).
+- CN join verified: reference_id = order_management_order.sales_order_id (200/200).
+- NOT yet run on a GPU: reader.py (AutoModelForImageTextToText + apply_chat_template with a
+  PIL image) is untested against real weights -> first Colab run with LIMIT = 3.
+- Models download to the Colab disk (/content/hf_models), not Drive (8B ~17 GB).
+
 # Update 2026-10-12 - Qwen second reader + B2B name fix (branch `qwen-second-pass`)
 - `clean_system_name` drops `Route N`, the `B2B` marker and the branch after it; memory keys
   migrate to version 2 on load and are saved once. 62 unit tests pass; replaying the 169

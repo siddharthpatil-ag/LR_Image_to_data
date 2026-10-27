@@ -11,6 +11,34 @@ BigQuery (merged query)  ─►  download LR image  ─►  OCR / vision model  
                                                report: MATCH / REVIEW / MISMATCH
 ```
 
+## v2: LR number and amount from the photo (branch `v2-extraction`, started 2026-10-27)
+
+v1 checks the transporter name. v2 reads the **numbers** written on the LR, most of them by
+hand: LR number, LR date, boxes, freight, other charges, total, payment type. Later they
+are matched to the system LR number and amounts; for now the report shows them side by side.
+
+* **Model:** an open vision-language model on the Colab T4, never an API. The candidates
+  (`fields.models` in `config/settings.yaml`) are **Qwen3-VL-8B** (4-bit nf4), Qwen3-VL-4B
+  (fp16) and Qwen2.5-VL-3B (fp16, the v1 second reader as baseline). A bake-off picks
+  the winner. The model is not told the system values.
+* **Input:** `sql/lr_v2_amounts_console.sql`, one row per LR, with
+  `freight_amount` (sum of the packages' `freight_charge`) and `cn_amount` (sum of the
+  orders' freight credit notes: `wallet_creditwallettransaction`, reason 27, credit, not
+  cancelled, `reference_id = order_management_order.sales_order_id`). The CSV goes into
+  `raw/incoming_v2/`. On 1-10 Oct 2026: 5,515 LRs, 93% with a CN, and CN = freight on
+  5,132 of the 5,138 LRs that have both.
+* **Bake-off:** `sql/lr_v2_bakeoff_sample_console.sql` (12 LRs per FC, 1-10 Oct, 168 LRs)
+  -> Drive `raw/incoming_v2/` -> `notebooks/LR_v2_fields_colab.ipynb`. The workbook
+  `output/lr_v2_bakeoff_<stamp>.xlsx` has a Summary sheet per model: LR number equal to the
+  system's, amount equal to freight / CN, sum check, garbled answers, seconds per photo.
+* **CLI:** `lr-verify fields --models qwen3-vl-8b,qwen3-vl-4b,qwen2.5-vl-3b`
+  (one model = the normal v2 report). Answers are cached in `cache/fields/<model>/`.
+* **Clean-up in code** (`src/lr_verify/fields/parse.py`): the model copies numbers as
+  written; Python turns `1,250/-`, `250=00`, `१२५०` into 1250 / 250 / 1250, reads dates,
+  and checks `freight + other charges = total`.
+* **T4 '!!!' answers** (fp16 overflow): the photo is read again at 1024 px with contrast
+  enhancement; the Summary counts what is still garbled.
+
 ## Repository layout
 
 ```

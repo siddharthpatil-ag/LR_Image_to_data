@@ -1,0 +1,85 @@
+from datetime import date
+
+import pandas as pd
+
+from lr_verify.fields.parse import (clean_reading, is_degenerate, lr_digits, norm_lr, parse_amount,
+                                    parse_date, parse_json_answer, score_amount, score_lr)
+
+
+def test_amounts_as_written_on_lrs():
+    assert parse_amount("1,250/-") == 1250.0
+    assert parse_amount("Rs. 1250.00") == 1250.0
+    assert parse_amount("250=00") == 250.0
+    assert parse_amount("₹ 1,25,000") == 125000.0
+    assert parse_amount("१२५०") == 1250.0            # Devanagari digits
+    assert parse_amount("૩૫૦/-") == 350.0             # Gujarati digits
+    assert parse_amount(480) == 480.0
+    assert parse_amount(None) is None and parse_amount("") is None and parse_amount("nil") is None
+
+
+def test_lr_numbers():
+    assert norm_lr(" gr no. 0123/A ") == "GRNO0123A"
+    assert lr_digits("Nitin Road Lines -43978") == "43978"
+    assert lr_digits("००४५६") == "456"
+    assert score_lr(norm_lr("16868"), "16868") == "exact"
+    assert score_lr(norm_lr("LR-016868"), "16868") == "digits"
+    assert score_lr(norm_lr("16858"), "16868") == "close"
+    assert score_lr(norm_lr("99"), "16868") == "wrong"
+    assert score_lr(None, "16868") == "not_read"
+    assert score_lr("123", None) == "no_system"
+    assert score_lr("123", "Maharaj Transport") == "no_system"
+    assert score_lr(norm_lr("5802"), "GNT/5802") == "digits"
+    assert score_lr("95445-3", "BLY95445-3") == "digits"
+
+
+def test_dates():
+    assert parse_date("12/10/26") == date(2026, 10, 12)
+    assert parse_date("12 - 10 - 2026") == date(2026, 10, 12)
+    assert parse_date("१२/१०/२०२६") == date(2026, 10, 12)
+    assert parse_date("yesterday") is None
+
+
+def test_model_answers():
+    assert is_degenerate("!!!!!!!!!!") and is_degenerate("  ") and not is_degenerate('{"a": 1}')
+    assert parse_json_answer('```json\n{"lr_number": "123"}\n```') == {"lr_number": "123"}
+    cut = parse_json_answer('{"lr_number": "4521", "total_amount": "1,200/-", "boxes": "1')
+    assert cut["lr_number"] == "4521" and cut["total_amount"] == "1,200/-" and cut["_salvaged"]
+
+
+def test_clean_reading_and_amount_scoring():
+    rd = clean_reading({"lr_number": "4521", "freight": "1,100", "other_charges": "100",
+                        "total_amount": "1200/-", "boxes": "6", "lr_date": "05/10/26"})
+    assert rd["lr_amount"] == 1200.0 and rd["sum_check"] is True and rd["boxes"] == 6
+    assert score_amount(rd, 1200) == "equal"
+    assert score_amount(rd, 1100) == "in_lr"           # system = freight only, LR total adds hamali
+    assert score_amount(rd, 900) == "differs"
+    assert score_amount(rd, None) == "no_system" and score_amount(rd, float("nan")) == "no_system"
+    only_freight = clean_reading({"freight": "350"})
+    assert only_freight["lr_amount"] == 350.0 and only_freight["sum_check"] is None
+    assert score_amount(clean_reading({}), 350) == "not_read"
+
+
+def test_report_and_summary(tmp_path):
+    from lr_verify.config import Settings
+    from lr_verify.fields.runner import FieldsRun
+
+    settings = Settings(raw={"paths": {"cache_dir": str(tmp_path), "output_dir": str(tmp_path)}})
+    run = FieldsRun(settings, ["m1"])
+    df = pd.DataFrame([
+        {"manifest_id": 1, "fc": "A", "lr_number": "4521", "freight_amount": 1200.0, "cn_amount": 1200.0,
+         "dispatch_on": "2026-10-05", "image_path": "a.jpg"},
+        {"manifest_id": 2, "fc": "B", "lr_number": "777", "freight_amount": 500.0, "cn_amount": None,
+         "dispatch_on": "2026-10-05", "image_path": "b.jpg"},
+    ])
+    results = {"m1": {
+        "a.jpg": {"data": {"lr_number": "4521", "total_amount": "1,200/-", "lr_date": "06/10/26"}, "seconds": 9.0},
+        "b.jpg": {"data": None, "degenerate": True, "seconds": 20.0},
+    }}
+    report = run.build_report(df, results)
+    assert list(report["m1 | LR check"]) == ["exact", "not_read"]
+    assert report.loc[0, "m1 | Date gap (days)"] == 1
+    assert "garbled" in report.loc[1, "m1 | Note"]
+    s = run.summary(report).iloc[0]
+    assert s["LR No exact %"] == 50.0 and s["Amount = CN %"] == 100.0 and s["Garbled answers ('!!!')"] == 1
+    path = run.write(report, run.summary(report))
+    assert path.exists() and pd.read_excel(path, sheet_name="Summary").shape[0] == 1

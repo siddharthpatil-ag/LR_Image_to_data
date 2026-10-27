@@ -9,6 +9,8 @@
     lr-verify clean                                               # delete LR photos that are already OCR'd
     lr-verify ocr     path/to/image.jpg [--state MH] [--engine ...]
     lr-verify match   --system "OM TRANSPORT JBL-101756" --ocr "ॐ ट्रांसपोर्ट"
+    lr-verify fields  --models qwen3-vl-8b,qwen3-vl-4b,qwen2.5-vl-3b --sample 150   # v2 bake-off
+    lr-verify fields  --models qwen3-vl-8b                                         # v2 extraction
 """
 from __future__ import annotations
 
@@ -147,6 +149,36 @@ def cmd_match(args, settings) -> int:
     return 0
 
 
+def cmd_fields(args, settings) -> int:
+    """v2: read LR number, date, boxes and amounts from the photos (one or several models)."""
+    from .fields.runner import FieldsRun, load_v2_csv
+    from .ingest.downloader import ImageServerDown
+
+    if args.input:
+        source = Path(args.input)
+    else:
+        incoming = settings.path("paths.raw_dir") / "incoming_v2"
+        candidates = sorted(incoming.glob("*.csv"), key=lambda p: p.stat().st_mtime, reverse=True)
+        if not candidates:
+            print(f"error: no CSV in {incoming} - export sql/lr_v2_amounts_console.sql from the BigQuery "
+                  "console and drop the file there (or pass --input)", file=sys.stderr)
+            return 2
+        source = candidates[0]
+        print(f"using newest CSV: {source}")
+    models = [m.strip() for m in (args.models or settings.get("fields.default_models", "")).split(",") if m.strip()]
+    df = load_v2_csv(source)
+    if args.limit:
+        df = df.head(args.limit)
+    try:
+        path = FieldsRun(settings, models).run(df, sample=args.sample, use_cache=not args.no_cache,
+                                               seed=args.seed)
+    except ImageServerDown as exc:
+        logging.getLogger(__name__).error("%s", exc)
+        return 3
+    print(f"report: {path}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="lr-verify", description="LR transporter-name verification")
     p.add_argument("--settings", help="path to settings.yaml (default: config/settings.yaml)")
@@ -199,6 +231,16 @@ def build_parser() -> argparse.ArgumentParser:
     m.add_argument("--system", required=True)
     m.add_argument("--ocr", required=True)
     m.set_defaults(func=cmd_match)
+
+    v = sub.add_parser("fields", help="v2: read LR number / date / boxes / amount from the photos")
+    v.add_argument("--input", help="csv of sql/lr_v2_amounts_console.sql (default: newest in raw/incoming_v2)")
+    v.add_argument("--models", help="comma-separated keys of fields.models in settings.yaml "
+                   "(several = bake-off); default fields.default_models")
+    v.add_argument("--sample", type=int, help="read a stratified sample of N LRs (spread over FCs)")
+    v.add_argument("--seed", type=int, default=20261027, help="sample seed (same seed = same photos)")
+    v.add_argument("--limit", type=int)
+    v.add_argument("--no-cache", action="store_true", help="read again even if a cached answer exists")
+    v.set_defaults(func=cmd_fields)
     return p
 
 

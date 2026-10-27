@@ -104,6 +104,21 @@ ocr:
     temperature: 0
     max_image_side_px: 1600
 
+# --- v2: LR number / date / boxes / amount read from the photo -----------------------
+# `lr-verify fields` (Colab notebook notebooks/LR_v2_fields_colab.ipynb). Input: the CSV of
+# sql/lr_v2_amounts_console.sql in raw/incoming_v2/. Every model runs on the Colab T4.
+fields:
+  default_models: qwen3-vl-8b
+  max_image_side_px: 1600              # handwriting needs pixels; 1600 px ~ 1,900 vision tokens
+  retry_image_side_px: 1024            # second try when the answer is garbled ('!!!' fp16 overflow)
+  max_new_tokens: 400
+  attn_implementation: null            # null = transformers default (sdpa); "eager" if '!!!' persists
+  models:                              # keys used by --models; weights cached in Drive models/<repo name>
+    qwen3-vl-8b:   {repo: Qwen/Qwen3-VL-8B-Instruct,   quant: nf4}    # ~6 GB on the GPU
+    qwen3-vl-4b:   {repo: Qwen/Qwen3-VL-4B-Instruct,   quant: fp16}   # ~9 GB
+    qwen2.5-vl-3b: {repo: Qwen/Qwen2.5-VL-3B-Instruct, quant: fp16}   # v1 second reader (baseline)
+    qwen2.5-vl-7b: {repo: Qwen/Qwen2.5-VL-7B-Instruct, quant: nf4}
+
 extraction:
   # heuristics for picking the transporter letterhead among OCR lines
   top_region_frac: 0.35                # lines in top 35% of image get a bonus
