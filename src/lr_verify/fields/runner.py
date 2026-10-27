@@ -60,29 +60,66 @@ class FieldsRun:
         self.settings = settings
         self.models = models
         self.cache_root = settings.path("paths.cache_dir") / "fields"
+        self.orientation: dict[str, dict] = {}
 
     def _cache_file(self, model: str, image_path: Path) -> Path:
         return self.cache_root / model / f"{Path(image_path).stem}.json"
 
     # ---- reading --------------------------------------------------------------
+    def orient_all(self, images: list[str], use_cache: bool = True) -> dict[str, dict]:
+        """{image_path: {'rotation': deg, 'scores': {...}}}; once per photo, shared by all models."""
+        from tqdm import tqdm
+
+        from .orient import Orienter, orientation_record
+
+        if not self.settings.get("fields.orientation.enabled", True):
+            return {img: {"rotation": 0, "scores": {}} for img in images}
+        folder = self.cache_root / "_orientation"
+        folder.mkdir(parents=True, exist_ok=True)
+        orienter, out = None, {}
+        for img in tqdm(images, unit="img", desc="orientation"):
+            cache = folder / f"{Path(img).stem}.json"
+            if use_cache and cache.exists():
+                out[img] = json.loads(cache.read_text(encoding="utf-8"))
+                continue
+            orienter = orienter or Orienter(self.settings)
+            try:
+                from ..vision.preprocess import load_image
+                rec = orientation_record(orienter.scores(load_image(Path(img), None, enhance=False)[0]))
+            except Exception as exc:  # noqa: BLE001
+                log.warning("orientation failed for %s: %s", img, exc)
+                rec = {"rotation": 0, "scores": {}, "error": str(exc)}
+            cache.write_text(json.dumps(rec), encoding="utf-8")
+            out[img] = rec
+        if orienter is not None:
+            orienter.close()
+        turned = sum(1 for r in out.values() if r.get("rotation"))
+        log.info("orientation: %d of %d photos turned upright", turned, len(out))
+        return out
+
     def read_all(self, df: pd.DataFrame, use_cache: bool = True) -> dict[str, dict[str, dict]]:
         """{model: {image_path: reader result}}; one model on the GPU at a time."""
         from tqdm import tqdm
 
-        from .reader import FieldReader
+        from .reader import PROMPT_VERSION, FieldReader
 
         results: dict[str, dict[str, dict]] = {}
         images = [p for p in df["image_path"].dropna().unique() if Path(p).exists()]
+        self.orientation = self.orient_all(images, use_cache=use_cache)
         for model in self.models:
             (self.cache_root / model).mkdir(parents=True, exist_ok=True)
             reader, done = None, {}
             for img in tqdm(images, unit="img", desc=model):
                 cache = self._cache_file(model, Path(img))
+                rotation = int(self.orientation.get(img, {}).get("rotation", 0))
                 if use_cache and cache.exists():
-                    done[img] = json.loads(cache.read_text(encoding="utf-8"))
-                    continue
+                    cached = json.loads(cache.read_text(encoding="utf-8"))
+                    # an answer read sideways or with an older prompt is read again
+                    if cached.get("rotation", 0) == rotation and cached.get("prompt_version") == PROMPT_VERSION:
+                        done[img] = cached
+                        continue
                 reader = reader or FieldReader(self.settings, model)
-                res = reader.read(Path(img))
+                res = reader.read(Path(img), rotation=rotation)
                 if reader.load_seconds is not None:
                     res["model_load_seconds"] = reader.load_seconds
                 if not (res.get("error") or "").startswith(("OutOfMemoryError", "RuntimeError: CUDA")):
@@ -118,6 +155,7 @@ class FieldsRun:
         for _, r in df.iterrows():
             row: dict[str, Any] = {c: r.get(c) for c in SYSTEM_COLUMNS if c in df.columns}
             row["download_error"] = r.get("download_error")
+            row["Photo turned (deg)"] = self.orientation.get(r.get("image_path"), {}).get("rotation")
             for model in self.models:
                 res = results.get(model, {}).get(r.get("image_path")) or {}
                 rd = clean_reading(res.get("data"))
@@ -148,12 +186,13 @@ class FieldsRun:
         out = []
         for model in self.models:
             p = f"{model} | "
+            gap = pd.to_numeric(report[p + "Date gap (days)"], errors="coerce")   # all-empty = object dtype
             lr = report[p + "LR check"]
             lr_scored = lr[lr != "no_system"]
             fr = report[p + "Amt vs Freight"]
             cn = report[p + "Amt vs CN"]
             fr_scored, cn_scored = fr[fr != "no_system"], cn[cn != "no_system"]
-            secs = report[p + "Seconds"].dropna()
+            secs = pd.to_numeric(report[p + "Seconds"], errors="coerce").dropna()
             amount_any = ((fr == "equal") | (cn == "equal"))[(fr != "no_system") | (cn != "no_system")]
             out.append({
                 "Model": model,
@@ -170,8 +209,8 @@ class FieldsRun:
                 "Sum check ok %": _pct(report[p + "Sum ok"] == True,  # noqa: E712
                                        report[p + "Sum ok"].dropna()),
                 "Boxes read %": _pct(report[p + "Boxes"].notna(), report[p + "Boxes"]),
-                "Date within 7 days %": _pct(report[p + "Date gap (days)"].abs() <= 7,
-                                             report[p + "Date gap (days)"].dropna()),
+                "Date read %": _pct(gap.notna(), gap),
+                "Date within 7 days %": _pct(gap.abs() <= 7, gap.dropna()),
                 "Garbled answers ('!!!')": int(report[p + "Note"].astype(str).str.contains("garbled").sum()),
                 "Median s/photo": round(float(secs.median()), 1) if len(secs) else None,
                 "Hours for 550 photos/day": round(float(secs.median()) * 550 / 3600, 1) if len(secs) else None,
@@ -249,6 +288,7 @@ def _legend() -> pd.DataFrame:
         ("Sum ok", "freight + other charges = total on the LR (a self-check of the reading)"),
         ("Date gap", "LR date read from the photo minus the system dispatch date, in days"),
         ("Note: garbled", "the model answered '!!!' (fp16 overflow on the T4) even on the retry"),
+        ("Photo turned (deg)", "the photo was turned by this angle before reading (sideways photos)"),
         ("cn_amount", "sum of the freight credit notes of the LR's orders (empty = no CN yet)"),
         ("freight_amount", "sum of delivery_shippingpackage.freight_charge of the LR's packages"),
     ], columns=["Column / value", "Meaning"])

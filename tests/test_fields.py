@@ -83,3 +83,25 @@ def test_report_and_summary(tmp_path):
     assert s["LR No exact %"] == 50.0 and s["Amount = CN %"] == 100.0 and s["Garbled answers ('!!!')"] == 1
     path = run.write(report, run.summary(report))
     assert path.exists() and pd.read_excel(path, sheet_name="Summary").shape[0] == 1
+
+
+def test_summary_when_no_date_was_read(tmp_path):
+    """Colab 2026-10-27: no date parsed on any photo -> object column -> abs() crashed."""
+    from lr_verify.config import Settings
+    from lr_verify.fields.runner import FieldsRun
+
+    run = FieldsRun(Settings(raw={"paths": {"cache_dir": str(tmp_path)}}), ["m1"])
+    df = pd.DataFrame([{"manifest_id": 1, "lr_number": "5", "dispatch_on": "2026-10-05", "image_path": "a.jpg"}])
+    report = run.build_report(df, {"m1": {"a.jpg": {"data": {"lr_number": "5"}, "seconds": None}}})
+    s = run.summary(report).iloc[0]
+    assert s["Date read %"] == 0.0 and s["Date within 7 days %"] is None and s["Median s/photo"] is None
+
+
+def test_orientation_picks_the_most_readable_angle():
+    from lr_verify.fields.orient import Orienter
+
+    assert Orienter.best({0: 36, 90: 83, 270: 475}) == 270      # Colab photo 2436771
+    assert Orienter.best({0: 20, 90: 1, 270: 4}) == 0
+    assert Orienter.best({0: 0, 90: 0, 270: 0}) == 0              # unreadable: leave as is
+    assert Orienter.best({}) == 0
+

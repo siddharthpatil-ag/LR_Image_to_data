@@ -23,22 +23,25 @@ from pathlib import Path
 from typing import Any
 
 from ..config import Settings
-from ..vision.preprocess import load_image
+from ..vision.preprocess import load_image, rotate
 from .parse import is_degenerate, parse_json_answer
 
 log = logging.getLogger(__name__)
+
+# bump when PROMPT changes: cached answers of an older prompt are read again
+PROMPT_VERSION = 2
 
 PROMPT = """This photo should be an Indian Lorry Receipt (LR / bilty / GR / GC note / consignment note) issued by a road transporter. Most numbers on it are handwritten.
 Return ONE JSON object with exactly these keys:
 {
   "is_lorry_receipt": true|false,        // false for a tax invoice, e-way bill or any other document
-  "lr_number": string|null,              // the receipt's own number: "LR No", "G.R. No", "C.N. No", "Bilty No", "बिल्टी नं", "क्रमांक"; often printed in red at the top. NOT the invoice no, e-way bill, phone, GSTIN or vehicle number
+  "lr_number": string|null,              // the receipt's own number: "LR No", "G.R. No", "C.N. No", "AWB No", "Docket No", "Bilty No", "बिल्टी नं", "क्रमांक"; often printed (red or black) at the top. NOT the invoice no, e-way bill, phone, GSTIN or vehicle number
   "lr_number_handwritten": true|false,
   "lr_date": string|null,                // the LR date as written, e.g. "12/10/26"
   "boxes": string|null,                  // number of packages / articles / nag / cartons
   "freight": string|null,                // the freight (भाड़ा) amount as written
   "other_charges": string|null,          // hamali + GC/bilty charge + other charges added together, as written
-  "total_amount": string|null,           // the final total / grand total as written
+  "total_amount": string|null,           // the final total / grand total as written (often the last, underlined figure of a small sum like 195 + 50 = 245/-)
   "amount_handwritten": true|false,
   "amount_in_words": string|null,
   "payment_type": "to_pay"|"paid"|"tbb"|null,
@@ -122,20 +125,24 @@ class FieldReader:
         trimmed = out[:, inputs["input_ids"].shape[1]:]
         return self._processor.batch_decode(trimmed, skip_special_tokens=True)[0]
 
-    def read(self, image_path: Path) -> dict[str, Any]:
-        """{'answer': model text, 'data': parsed dict | None, 'seconds', 'retried', 'error'}"""
+    def read(self, image_path: Path, rotation: int = 0) -> dict[str, Any]:
+        """{'answer': model text, 'data': parsed dict | None, 'seconds', 'retried', 'error'}
+        rotation: degrees that turn the photo upright (fields.orient)."""
         from PIL import Image
 
         self.load()
         t0 = time.time()
-        result: dict[str, Any] = {"model": self.key, "repo": self.repo, "retried": False, "error": None}
+        result: dict[str, Any] = {"model": self.key, "repo": self.repo, "retried": False, "error": None,
+                                  "rotation": rotation, "prompt_version": PROMPT_VERSION}
         try:
             img, _ = load_image(Path(image_path), self.max_side, enhance=False)
+            img = rotate(img, rotation)
             answer = self._ask(Image.fromarray(img[:, :, ::-1]))
             if is_degenerate(answer):
                 # fp16 overflow ('!!!!'): a smaller, contrast-enhanced image usually reads fine
                 result["retried"] = True
                 img, _ = load_image(Path(image_path), self.retry_side, enhance=True)
+                img = rotate(img, rotation)
                 answer = self._ask(Image.fromarray(img[:, :, ::-1]))
             result["answer"] = answer
             result["degenerate"] = is_degenerate(answer)

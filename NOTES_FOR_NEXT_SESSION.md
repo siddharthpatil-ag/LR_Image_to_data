@@ -9,6 +9,13 @@
 - NOT yet run on a GPU: reader.py (AutoModelForImageTextToText + apply_chat_template with a
   PIL image) is untested against real weights -> first Colab run with LIMIT = 3.
 - Models download to the Colab disk (/content/hf_models), not Drive (8B ~17 GB).
+- First Colab test (3 LRs, AGR02): all 3 models load and run on the T4 (8B nf4 15.6 s/photo,
+  4B 11.1 s, 3B 14.4 s; no '!!!'). But both real LRs were photographed SIDEWAYS and no model
+  could read them (8B: empty; 4B: '1111...' loop; 3B: invented numbers). Fix: fields/orient.py
+  turns each photo upright first (EasyOCR en, best of 0/90/270; 270 won 475 vs 89). Cached
+  answers carry rotation + PROMPT_VERSION and are re-read when either changes.
+- Seen on the photos: LR 2436771 shows AWB No 1161 but the system LR number is 5426 (= end of
+  the consignor phone number on the LR) - a real data-entry error v2 should catch.
 
 # Update 2026-10-12 - Qwen second reader + B2B name fix (branch `qwen-second-pass`)
 - `clean_system_name` drops `Route N`, the `B2B` marker and the branch after it; memory keys
