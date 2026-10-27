@@ -17,6 +17,28 @@
 - Seen on the photos: LR 2436771 shows AWB No 1161 but the system LR number is 5426 (= end of
   the consignor phone number on the LR) - a real data-entry error v2 should catch.
 
+## Bake-off result 2026-10-27 (168 LRs, 14 FCs; output/lr_v2_bakeoff_20261027_133715.xlsx)
+| | 8B nf4 | 4B fp16 | 3B fp16 |
+|---|---|---|---|
+| LR no = system (exact/digits) | **81.2%** | 74.6% | 73.9% |
+| one digit off | 6.5% | 5.8% | 2.9% |
+| amount = system freight or CN | 51.2% | 48.2% | 48.8% |
+| garbled '!!!' | 0 | 0 | 19 |
+| median s/photo (T4) | 21.4 | 19.1 | 15.0 |
+- 50 of 168 photos were sideways (46 x 270, 4 x 90): orientation step is essential.
+- Of the 8B LR-number "misses" ~10 are system errors (all 3 models read the same other
+  number, e.g. 2436771 LR 1161 vs system 5426, 2452975 BLY95168 vs system BLY95171-7);
+  true 8B LR-number accuracy ~88-90%. 30 LRs have no number in the system (AKD02 etc.
+  type the transporter name) - v2 can fill those.
+- Amount mismatches are mostly REAL: 6 of 8 checked by eye the 8B read the LR right and the
+  LR differs from system freight/CN (LR covers several manifests/invoices: GNT01 1080 vs 540
+  with 2 package codes, AKD02 4080 vs 1000 for 51 boxes; or system higher: BAY01 260 vs 860,
+  RJ02 490 vs 790). 8B errors: took the AgroStar tax invoice total (43,875) when the invoice
+  is in the same photo; took a circled handwritten note (4134) on a Hindi slip.
+- Decision pending with user: 8B as main reader; next fixes = prompt "ignore tax invoice /
+  declared value", 4B re-read only when 8B leaves LR no / amount empty; matching must group
+  manifests that share one LR before comparing amounts.
+
 # Update 2026-10-12 - Qwen second reader + B2B name fix (branch `qwen-second-pass`)
 - `clean_system_name` drops `Route N`, the `B2B` marker and the branch after it; memory keys
   migrate to version 2 on load and are saved once. 62 unit tests pass; replaying the 169
