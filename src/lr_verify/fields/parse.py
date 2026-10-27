@@ -199,3 +199,51 @@ def score_amount(reading: dict[str, Any], system_amount: Any, tolerance: float =
         if reading.get(key) is not None and abs(reading[key] - target) <= tolerance:
             return "in_lr"
     return "differs"
+
+
+# ---- final reading: main model + fallback ------------------------------------
+def needs_fallback(rd: dict[str, Any]) -> bool:
+    """Main model left the LR number or the amount empty on something that may be an LR."""
+    if rd.get("is_lorry_receipt") is False:
+        return False
+    return not rd.get("lr_number") or rd.get("lr_amount") is None
+
+
+def merge_readings(main: dict[str, Any], fallback: dict[str, Any] | None,
+                   main_name: str = "main", fallback_name: str = "fallback") -> dict[str, Any]:
+    """Final reading = the main model's, with empty LR number / amount taken from the fallback.
+
+    Adds:
+      lr_source / amount_source : which model the value came from
+      lr_confidence     : agreed (both models read the same digits) | single read | not read
+      amount_confidence : sum checked (freight + charges = total on the LR) | agreed | single read | not read
+    """
+    final = dict(main)
+    fb = fallback or {}
+    final["lr_source"] = main_name if main.get("lr_number") else None
+    final["amount_source"] = main_name if main.get("lr_amount") is not None else None
+    if not main.get("lr_number") and fb.get("lr_number"):
+        final.update(lr_number=fb["lr_number"], lr_number_raw=fb.get("lr_number_raw"))
+        final["lr_source"] = fallback_name
+    if main.get("lr_amount") is None and fb.get("lr_amount") is not None:
+        for key in ("lr_amount", "total_amount", "total_amount_raw", "freight", "other_charges", "sum_check"):
+            final[key] = fb.get(key)
+        final["amount_source"] = fallback_name
+
+    both_lr = main.get("lr_number") and fb.get("lr_number")
+    if both_lr and lr_digits(main["lr_number"]) == lr_digits(fb["lr_number"]):
+        final["lr_confidence"] = "agreed"
+    else:
+        final["lr_confidence"] = "single read" if final.get("lr_number") else "not read"
+
+    amt = final.get("lr_amount")
+    if amt is None:
+        final["amount_confidence"] = "not read"
+    elif final.get("sum_check"):
+        final["amount_confidence"] = "sum checked"
+    elif (main.get("lr_amount") is not None and fb.get("lr_amount") is not None
+          and abs(main["lr_amount"] - fb["lr_amount"]) <= 1):
+        final["amount_confidence"] = "agreed"
+    else:
+        final["amount_confidence"] = "single read"
+    return final

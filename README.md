@@ -38,6 +38,28 @@ are matched to the system LR number and amounts; for now the report shows them s
   and checks `freight + other charges = total`.
 * **T4 '!!!' answers** (fp16 overflow): the photo is read again at 1024 px with contrast
   enhancement; the Summary counts what is still garbled.
+* **Sideways photos** (~30%) are turned upright first: EasyOCR (en) reads 0/90/270 degrees and
+  the most readable angle wins (`fields/orient.py`, `fields.orientation`).
+
+### Final v2 reader (decision 2026-10-27, after the 168-LR bake-off)
+
+| 168 LRs, 14 FCs | Qwen3-VL-8B | Qwen3-VL-4B | Qwen2.5-VL-3B |
+|---|---|---|---|
+| LR number = system | **81.2%** | 74.6% | 73.9% |
+| amount = system freight or CN | **51.2%** | 48.2% | 48.8% |
+| garbled `!!!` answers | 0 | 0 | 19 |
+| seconds per photo (T4) | 21.4 | 19.1 | 15.0 |
+
+* **Qwen3-VL-8B** (`fields.default_models`) reads every photo; **Qwen3-VL-4B**
+  (`fields.fallback_model`) reads it again (`fields.cross_check_all: true`), fills what the 8B
+  left empty and gives each value a confidence: LR number *agreed* / *single read*, amount
+  *sum checked* / *agreed* / *single read*. In the replay of the bake-off an *agreed* LR number
+  was right 88% of the time vs 62% for a *single read*. Report columns `Final | ...`.
+* Prompt v3: read only the transporter's receipt, ignore the tax invoice, declared value,
+  weights, phone numbers and side notes (the 8B had taken an invoice grand total of 43,875).
+* Most amount differences are real, not misreads: one LR often covers several manifests or
+  invoices, and the system freight/CN is sometimes higher than the LR. Matching (next step)
+  must add up the manifests that share one LR before comparing.
 
 ## Repository layout
 

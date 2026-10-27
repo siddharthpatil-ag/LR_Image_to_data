@@ -170,8 +170,10 @@ def cmd_fields(args, settings) -> int:
     if args.limit:
         df = df.head(args.limit)
     try:
-        path = FieldsRun(settings, models).run(df, sample=args.sample, use_cache=not args.no_cache,
-                                               seed=args.seed)
+        if args.cross_check_all is not None:
+            settings.raw.setdefault("fields", {})["cross_check_all"] = args.cross_check_all
+        path = FieldsRun(settings, models, fallback=not args.no_fallback).run(
+            df, sample=args.sample, use_cache=not args.no_cache, seed=args.seed)
     except ImageServerDown as exc:
         logging.getLogger(__name__).error("%s", exc)
         return 3
@@ -240,6 +242,10 @@ def build_parser() -> argparse.ArgumentParser:
     v.add_argument("--seed", type=int, default=20261027, help="sample seed (same seed = same photos)")
     v.add_argument("--limit", type=int)
     v.add_argument("--no-cache", action="store_true", help="read again even if a cached answer exists")
+    v.add_argument("--no-fallback", action="store_true", help="do not re-read empty answers with fields.fallback_model")
+    v.add_argument("--cross-check-all", action=argparse.BooleanOptionalAction, default=None,
+                   help="the fallback model reads every photo (confidence 'agreed') / only the empty ones "
+                        "(default: fields.cross_check_all)")
     v.set_defaults(func=cmd_fields)
     return p
 

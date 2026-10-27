@@ -105,3 +105,41 @@ def test_orientation_picks_the_most_readable_angle():
     assert Orienter.best({0: 0, 90: 0, 270: 0}) == 0              # unreadable: leave as is
     assert Orienter.best({}) == 0
 
+
+def test_fallback_and_confidence():
+    from lr_verify.fields.parse import merge_readings, needs_fallback
+
+    main = clean_reading({"lr_number": "1161", "total_amount": "245", "freight": "195", "other_charges": "50"})
+    assert not needs_fallback(main)
+    assert needs_fallback(clean_reading({"lr_number": "1161"}))                 # amount missing
+    assert not needs_fallback(clean_reading({"is_lorry_receipt": False}))       # not an LR: no second read
+    f = merge_readings(main, clean_reading({"lr_number": "LR 1161", "total_amount": "245"}), "8b", "4b")
+    assert f["lr_confidence"] == "agreed" and f["amount_confidence"] == "sum checked" and f["lr_source"] == "8b"
+    empty = clean_reading({"lr_number": None, "total_amount": "300"})
+    f = merge_readings(empty, clean_reading({"lr_number": "4549", "total_amount": "300"}), "8b", "4b")
+    assert f["lr_number"] == "4549" and f["lr_source"] == "4b" and f["lr_confidence"] == "single read"
+    assert f["amount_confidence"] == "agreed"
+    f = merge_readings(clean_reading({}), None)
+    assert f["lr_confidence"] == "not read" and f["amount_confidence"] == "not read"
+
+
+def test_final_columns_in_report(tmp_path):
+    from lr_verify.config import Settings
+    from lr_verify.fields.runner import FieldsRun
+
+    settings = Settings(raw={"paths": {"cache_dir": str(tmp_path)}, "fields": {"fallback_model": "fb"}})
+    run = FieldsRun(settings, ["main"])
+    assert run.fallback == "fb" and FieldsRun(settings, ["main", "x"]).fallback is None
+    df = pd.DataFrame([{"manifest_id": 1, "lr_number": "4549", "cn_amount": 4080.0, "image_path": "a.jpg"},
+                       {"manifest_id": 2, "lr_number": "77", "cn_amount": 50.0, "image_path": "b.jpg"}])
+    results = {"main": {"a.jpg": {"data": {"lr_number": None, "total_amount": "4080"}, "seconds": 20.0},
+                        "b.jpg": {"data": {"lr_number": "77", "total_amount": "50"}, "seconds": 20.0}},
+               "fb": {"a.jpg": {"data": {"lr_number": "4549", "total_amount": "4080"}, "seconds": 18.0}}}
+    report = run.build_report(df, results)
+    assert list(report["Final | LR check"]) == ["exact", "exact"]
+    assert list(report["Final | LR No from"]) == ["fb", "main"]
+    assert report.loc[0, "Final | Seconds"] == 38.0
+    summary = run.summary(report)
+    assert summary["Model"].tolist() == ["main", "fb (fallback rows only)", "Final (main + fb fallback)"]
+    assert summary.iloc[2]["LR No exact %"] == 100.0 and summary.iloc[0]["LR No exact %"] == 50.0
+

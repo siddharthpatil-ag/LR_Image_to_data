@@ -20,7 +20,7 @@ from typing import Any
 import pandas as pd
 
 from ..config import Settings
-from .parse import clean_reading, score_amount, score_lr
+from .parse import clean_reading, merge_readings, needs_fallback, score_amount, score_lr
 
 log = logging.getLogger(__name__)
 
@@ -56,9 +56,12 @@ def load_v2_csv(path: str | Path) -> pd.DataFrame:
 
 
 class FieldsRun:
-    def __init__(self, settings: Settings, models: list[str]):
+    def __init__(self, settings: Settings, models: list[str], fallback: bool = True):
         self.settings = settings
         self.models = models
+        # one main model (production) = add the fallback reader; several = plain bake-off
+        fb = settings.get("fields.fallback_model") if fallback and len(models) == 1 else None
+        self.fallback = fb if fb and fb != models[0] else None
         self.cache_root = settings.path("paths.cache_dir") / "fields"
         self.orientation: dict[str, dict] = {}
 
@@ -97,40 +100,53 @@ class FieldsRun:
         log.info("orientation: %d of %d photos turned upright", turned, len(out))
         return out
 
-    def read_all(self, df: pd.DataFrame, use_cache: bool = True) -> dict[str, dict[str, dict]]:
-        """{model: {image_path: reader result}}; one model on the GPU at a time."""
+    def _read_model(self, model: str, images: list[str], use_cache: bool) -> dict[str, dict]:
         from tqdm import tqdm
 
         from .reader import PROMPT_VERSION, FieldReader
 
+        (self.cache_root / model).mkdir(parents=True, exist_ok=True)
+        reader, done = None, {}
+        for img in tqdm(images, unit="img", desc=model):
+            cache = self._cache_file(model, Path(img))
+            rotation = int(self.orientation.get(img, {}).get("rotation", 0))
+            if use_cache and cache.exists():
+                cached = json.loads(cache.read_text(encoding="utf-8"))
+                # an answer read sideways or with an older prompt is read again
+                if cached.get("rotation", 0) == rotation and cached.get("prompt_version") == PROMPT_VERSION:
+                    done[img] = cached
+                    continue
+            reader = reader or FieldReader(self.settings, model)
+            res = reader.read(Path(img), rotation=rotation)
+            if reader.load_seconds is not None:
+                res["model_load_seconds"] = reader.load_seconds
+            if not (res.get("error") or "").startswith(("OutOfMemoryError", "RuntimeError: CUDA")):
+                cache.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
+            done[img] = res
+        if reader is not None:
+            reader.close()
+        secs = [r["seconds"] for r in done.values() if r.get("seconds") is not None]
+        log.info("%s: %d photos, median %.1f s/photo", model, len(done),
+                 statistics.median(secs) if secs else 0)
+        return done
+
+    def read_all(self, df: pd.DataFrame, use_cache: bool = True) -> dict[str, dict[str, dict]]:
+        """{model: {image_path: reader result}}; one model on the GPU at a time.
+        With a fallback model, it re-reads only the photos the main model left without an
+        LR number or amount (every photo when fields.cross_check_all is on)."""
         results: dict[str, dict[str, dict]] = {}
         images = [p for p in df["image_path"].dropna().unique() if Path(p).exists()]
         self.orientation = self.orient_all(images, use_cache=use_cache)
         for model in self.models:
-            (self.cache_root / model).mkdir(parents=True, exist_ok=True)
-            reader, done = None, {}
-            for img in tqdm(images, unit="img", desc=model):
-                cache = self._cache_file(model, Path(img))
-                rotation = int(self.orientation.get(img, {}).get("rotation", 0))
-                if use_cache and cache.exists():
-                    cached = json.loads(cache.read_text(encoding="utf-8"))
-                    # an answer read sideways or with an older prompt is read again
-                    if cached.get("rotation", 0) == rotation and cached.get("prompt_version") == PROMPT_VERSION:
-                        done[img] = cached
-                        continue
-                reader = reader or FieldReader(self.settings, model)
-                res = reader.read(Path(img), rotation=rotation)
-                if reader.load_seconds is not None:
-                    res["model_load_seconds"] = reader.load_seconds
-                if not (res.get("error") or "").startswith(("OutOfMemoryError", "RuntimeError: CUDA")):
-                    cache.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
-                done[img] = res
-            if reader is not None:
-                reader.close()
-            secs = [r["seconds"] for r in done.values() if r.get("seconds") is not None]
-            log.info("%s: %d photos, median %.1f s/photo", model, len(done),
-                     statistics.median(secs) if secs else 0)
-            results[model] = done
+            results[model] = self._read_model(model, images, use_cache)
+        if self.fallback:
+            main = results[self.models[0]]
+            if self.settings.get("fields.cross_check_all", False):
+                todo = images
+            else:
+                todo = [img for img in images if needs_fallback(clean_reading((main.get(img) or {}).get("data")))]
+            log.info("fallback %s: re-reading %d of %d photos", self.fallback, len(todo), len(images))
+            results[self.fallback] = self._read_model(self.fallback, todo, use_cache) if todo else {}
         return results
 
     def run(self, df: pd.DataFrame, sample: int | None = None, use_cache: bool = True,
@@ -156,37 +172,68 @@ class FieldsRun:
             row: dict[str, Any] = {c: r.get(c) for c in SYSTEM_COLUMNS if c in df.columns}
             row["download_error"] = r.get("download_error")
             row["Photo turned (deg)"] = self.orientation.get(r.get("image_path"), {}).get("rotation")
-            for model in self.models:
-                res = results.get(model, {}).get(r.get("image_path")) or {}
+            readings = {}
+            for model in self.models + ([self.fallback] if self.fallback else []):
+                res = results.get(model, {}).get(r.get("image_path"))
+                if res is None and model == self.fallback:
+                    readings[model] = None                     # main model's reading was complete
+                    continue
+                res = res or {}
                 rd = clean_reading(res.get("data"))
-                p = f"{model} | "
-                row[p + "LR No"] = rd["lr_number_raw"]
-                row[p + "LR Amount"] = rd["lr_amount"]
-                row[p + "Total (as written)"] = rd["total_amount_raw"]
-                row[p + "Freight"] = rd["freight"]
-                row[p + "Other charges"] = rd["other_charges"]
-                row[p + "Sum ok"] = rd["sum_check"]
-                row[p + "Boxes"] = rd["boxes"]
-                row[p + "LR Date"] = rd["lr_date"] or rd["lr_date_raw"]
-                row[p + "Payment"] = rd["payment_type"]
-                row[p + "Is LR"] = rd["is_lorry_receipt"]
-                row[p + "Handwritten LR/Amt"] = f"{_yn(rd['lr_number_handwritten'])}/{_yn(rd['amount_handwritten'])}"
-                row[p + "Consignor"] = rd["consignor"]
-                row[p + "Confidence"] = rd["confidence"]
-                row[p + "LR check"] = score_lr(rd["lr_number_raw"], r.get("lr_number"))
-                row[p + "Amt vs Freight"] = score_amount(rd, r.get("freight_amount"))
-                row[p + "Amt vs CN"] = score_amount(rd, r.get("cn_amount"))
-                row[p + "Date gap (days)"] = _date_gap(rd["lr_date"], r.get("dispatch_on"))
-                row[p + "Seconds"] = res.get("seconds")
-                row[p + "Note"] = _note(res, rd)
+                readings[model] = rd
+                self._columns(row, f"{model} | ", rd, res, r)
+            if self.fallback:
+                main = self.models[0]
+                final = merge_readings(readings[main], readings.get(self.fallback), main, self.fallback)
+                p = "Final | "
+                row[p + "LR No"] = final["lr_number_raw"]
+                row[p + "LR No from"] = final["lr_source"]
+                row[p + "LR No confidence"] = final["lr_confidence"]
+                row[p + "LR Amount"] = final["lr_amount"]
+                row[p + "Amount from"] = final["amount_source"]
+                row[p + "Amount confidence"] = final["amount_confidence"]
+                row[p + "LR check"] = score_lr(final["lr_number_raw"], r.get("lr_number"))
+                row[p + "Amt vs Freight"] = score_amount(final, r.get("freight_amount"))
+                row[p + "Amt vs CN"] = score_amount(final, r.get("cn_amount"))
+                secs = [res.get("seconds") for m in (main, self.fallback)
+                        for res in [results.get(m, {}).get(r.get("image_path"))] if res and res.get("seconds")]
+                row[p + "Seconds"] = round(sum(secs), 1) if secs else None
             rows.append(row)
         return pd.DataFrame(rows)
 
+    @staticmethod
+    def _columns(row: dict, p: str, rd: dict, res: dict, r: pd.Series) -> None:
+        row[p + "LR No"] = rd["lr_number_raw"]
+        row[p + "LR Amount"] = rd["lr_amount"]
+        row[p + "Total (as written)"] = rd["total_amount_raw"]
+        row[p + "Freight"] = rd["freight"]
+        row[p + "Other charges"] = rd["other_charges"]
+        row[p + "Sum ok"] = rd["sum_check"]
+        row[p + "Boxes"] = rd["boxes"]
+        row[p + "LR Date"] = rd["lr_date"] or rd["lr_date_raw"]
+        row[p + "Payment"] = rd["payment_type"]
+        row[p + "Is LR"] = rd["is_lorry_receipt"]
+        row[p + "Handwritten LR/Amt"] = f"{_yn(rd['lr_number_handwritten'])}/{_yn(rd['amount_handwritten'])}"
+        row[p + "Consignor"] = rd["consignor"]
+        row[p + "Confidence"] = rd["confidence"]
+        row[p + "LR check"] = score_lr(rd["lr_number_raw"], r.get("lr_number"))
+        row[p + "Amt vs Freight"] = score_amount(rd, r.get("freight_amount"))
+        row[p + "Amt vs CN"] = score_amount(rd, r.get("cn_amount"))
+        row[p + "Date gap (days)"] = _date_gap(rd["lr_date"], r.get("dispatch_on"))
+        row[p + "Seconds"] = res.get("seconds")
+        row[p + "Note"] = _note(res, rd)
+
     def summary(self, report: pd.DataFrame) -> pd.DataFrame:
         out = []
-        for model in self.models:
+        prefixes = self.models + ([self.fallback, "Final"] if self.fallback else [])
+        for model in prefixes:
             p = f"{model} | "
-            gap = pd.to_numeric(report[p + "Date gap (days)"], errors="coerce")   # all-empty = object dtype
+            if p + "LR check" not in report.columns:
+                continue
+            report_all, report = report, report[report[p + "LR check"].notna()]   # fallback: its rows only
+            empty = pd.Series([None] * len(report), index=report.index, dtype=object)
+            col = lambda name: report[p + name] if p + name in report.columns else empty  # noqa: E731
+            gap = pd.to_numeric(col("Date gap (days)"), errors="coerce")   # all-empty = object dtype
             lr = report[p + "LR check"]
             lr_scored = lr[lr != "no_system"]
             fr = report[p + "Amt vs Freight"]
@@ -195,8 +242,9 @@ class FieldsRun:
             secs = pd.to_numeric(report[p + "Seconds"], errors="coerce").dropna()
             amount_any = ((fr == "equal") | (cn == "equal"))[(fr != "no_system") | (cn != "no_system")]
             out.append({
-                "Model": model,
-                "Photos": int(report[p + "Seconds"].notna().sum()),
+                "Model": {"Final": f"Final ({self.models[0]} + {self.fallback} fallback)",
+                          self.fallback: f"{self.fallback} (fallback rows only)"}.get(model, model),
+                "Photos": int(len(report)),
                 "LR No exact %": _pct((lr_scored == "exact") | (lr_scored == "digits"), lr_scored),
                 "LR No one digit off %": _pct(lr_scored == "close", lr_scored),
                 "LR No not read %": _pct(lr_scored == "not_read", lr_scored),
@@ -206,15 +254,26 @@ class FieldsRun:
                 "System amount found anywhere on LR %": _pct(
                     fr_scored.isin(["equal", "in_lr"]), fr_scored),
                 "Amount not read %": _pct(fr_scored == "not_read", fr_scored),
-                "Sum check ok %": _pct(report[p + "Sum ok"] == True,  # noqa: E712
-                                       report[p + "Sum ok"].dropna()),
-                "Boxes read %": _pct(report[p + "Boxes"].notna(), report[p + "Boxes"]),
-                "Date read %": _pct(gap.notna(), gap),
+                "Sum check ok %": _pct(col("Sum ok") == True,  # noqa: E712
+                                       col("Sum ok").dropna()),
+                "Boxes read %": _pct(col("Boxes").notna(), col("Boxes")) if p + "Boxes" in report.columns else None,
+                "Date read %": _pct(gap.notna(), gap) if p + "Date gap (days)" in report.columns else None,
                 "Date within 7 days %": _pct(gap.abs() <= 7, gap.dropna()),
-                "Garbled answers ('!!!')": int(report[p + "Note"].astype(str).str.contains("garbled").sum()),
+                "Garbled answers ('!!!')": int(col("Note").astype(str).str.contains("garbled").sum()),
                 "Median s/photo": round(float(secs.median()), 1) if len(secs) else None,
                 "Hours for 550 photos/day": round(float(secs.median()) * 550 / 3600, 1) if len(secs) else None,
             })
+            if model == "Final":
+                # is the confidence flag worth trusting? accuracy per confidence level
+                for label in ("agreed", "single read"):
+                    part = lr_scored[report.loc[lr_scored.index, p + "LR No confidence"] == label]
+                    out[-1][f"LR No exact % when '{label}' ({len(part)})"] = _pct(part.isin(["exact", "digits"]), part)
+                conf = report[p + "Amount confidence"]
+                hit = (fr == "equal") | (cn == "equal")
+                for label in ("sum checked", "agreed", "single read"):
+                    part = hit[(conf == label) & ((fr != "no_system") | (cn != "no_system"))]
+                    out[-1][f"Amount = system % when '{label}' ({len(part)})"] = _pct(part, part)
+            report = report_all
         return pd.DataFrame(out)
 
     def write(self, report: pd.DataFrame, summary: pd.DataFrame) -> Path:

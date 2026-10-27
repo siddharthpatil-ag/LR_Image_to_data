@@ -1,3 +1,14 @@
+# Update 2026-10-27 evening - final v2 reader built; last run of the day = final test
+- Final setup: Qwen3-VL-8B main + Qwen3-VL-4B re-reads every photo (cross_check_all) ->
+  `Final |` columns with source + confidence; prompt v3 (ignore tax invoice etc.).
+  75 tests pass. Replay of the bake-off: agreed LR no 88% right vs 62% single read.
+- Final test = the same 168-LR sample (Drive raw/incoming_v2/job_uT5x1HX3Cq5qExFf_CcNytqHmT0C.csv),
+  notebook MODELS = "qwen3-vl-8b", CROSS_CHECK_ALL = True, SAMPLE = 0, LIMIT = 0.
+  Result workbook: Drive output/lr_v2_fields_<stamp>.xlsx (written ~2 h after start).
+- NEXT SESSION: read that workbook (Summary rows "qwen3-vl-8b" vs "Final (...)", and the
+  per-confidence accuracy columns), compare with the bake-off (8B 81.2% / 51.2%), then
+  start amount matching (group manifests sharing one LR number before comparing).
+
 # Update 2026-10-27 - v2 started (branch `v2-extraction`): LR number + amount from the photo
 - Model decision (user, 2026-10-27): Qwen3-VL-8B bake-off vs Qwen3-VL-4B and Qwen2.5-VL-3B,
   Colab T4 only. Amounts: keep system freight, system CN and the LR amount side by side

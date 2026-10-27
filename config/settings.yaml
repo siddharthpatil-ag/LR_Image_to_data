@@ -108,7 +108,15 @@ ocr:
 # `lr-verify fields` (Colab notebook notebooks/LR_v2_fields_colab.ipynb). Input: the CSV of
 # sql/lr_v2_amounts_console.sql in raw/incoming_v2/. Every model runs on the Colab T4.
 fields:
-  default_models: qwen3-vl-8b
+  default_models: qwen3-vl-8b          # the v2 reader (bake-off 2026-10-27: best LR number, 21 s/photo)
+  # second reader for the photos where the main model left the LR number or amount empty;
+  # null = off. Only used when ONE main model runs (a bake-off compares models as they are).
+  fallback_model: qwen3-vl-4b
+  # true = the fallback also reads EVERY photo, so each value gets a confidence flag
+  # (replay of the 168-LR bake-off: LR no right 88% when both agree vs 62% single read;
+  # amount 58-62% when agreed / sum checked vs 21% single read). Costs ~19 s per photo
+  # (150-row daily sample ~1.7 h in total); set false for very large runs.
+  cross_check_all: true
   max_image_side_px: 1600              # handwriting needs pixels; 1600 px ~ 1,900 vision tokens
   retry_image_side_px: 1024            # second try when the answer is garbled ('!!!' fp16 overflow)
   max_new_tokens: 400
