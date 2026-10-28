@@ -1,3 +1,18 @@
+# Update 2026-10-28 - daily mode + model weights in Drive
+- Final 168-LR test of 2026-10-27 never produced a workbook (run stopped); to be re-run.
+- Daily mode (user decision): 8B reads every photo; 4B only when the 8B leaves LR no / amount
+  empty or rates itself < 0.95 (fields.fallback_below_confidence; 22 of 168 bake-off photos).
+  The 8B says 0.95 on nearly every photo, so handwriting / sum check are no use as triggers.
+  New flag "disagree" and column "Final | Second reader used". CROSS_CHECK_ALL = audit only.
+- Weights now live in Drive `LR_verify/models/` (`lr-verify models`, fields/store.py):
+  Qwen3-VL-8B-Instruct-nf4 (saved already 4 bit, ~7 GB) + Qwen3-VL-4B-Instruct (as published,
+  ~9 GB; base for our own fine-tuned model later). First Colab run builds them (~20-30 min),
+  later runs copy Drive -> /content/hf_models. The laptop (16 GB RAM, no NVIDIA GPU) cannot run them.
+- Goal stated by the user: an OWN model file is needed later (organisation-wide rollout) ->
+  v2 review columns (Correct LR No / Correct Amount) -> labels -> LoRA fine-tune of the 4B.
+- Next: user runs the updated notebook (168-LR CSV), then read output/lr_v2_fields_*.xlsx,
+  then amount matching (group manifests sharing one LR).
+
 # Update 2026-10-27 evening - final v2 reader built; last run of the day = final test
 - Final setup: Qwen3-VL-8B main + Qwen3-VL-4B re-reads every photo (cross_check_all) ->
   `Final |` columns with source + confidence; prompt v3 (ignore tax invoice etc.).

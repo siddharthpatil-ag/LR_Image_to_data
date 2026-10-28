@@ -71,9 +71,17 @@ class FieldReader:
         self.load_seconds: float | None = None
 
     # ---- model ----------------------------------------------------------------
-    def weights_path(self) -> str:
-        local = Path(os.getenv("LR_MODELS_DIR") or self.models_dir) / self.repo.split("/")[-1]
-        return str(local) if (local / ".complete").exists() else self.repo
+    def weights_path(self) -> tuple[str, bool]:
+        """(where to load from, already quantised): the copy made by fields/store.py, else the
+        published weights on disk, else the Hugging Face repo id (downloaded on the fly)."""
+        from .store import stored_name
+
+        root = Path(os.getenv("LR_MODELS_DIR") or self.models_dir)
+        stored = root / stored_name(self.repo, self.quant)
+        if self.quant == "nf4" and (stored / ".complete").exists():
+            return str(stored), True
+        local = root / self.repo.split("/")[-1]
+        return (str(local) if (local / ".complete").exists() else self.repo), False
 
     def load(self) -> None:
         if self._model is not None:
@@ -81,10 +89,11 @@ class FieldReader:
         import torch
         from transformers import AutoModelForImageTextToText, AutoProcessor
 
+        path, prequantised = self.weights_path()
         kwargs: dict[str, Any] = {"device_map": "auto"}
         if torch.cuda.is_available():
             kwargs["dtype"] = torch.float16                      # T4: no bfloat16
-            if self.quant == "nf4":
+            if self.quant == "nf4" and not prequantised:
                 from transformers import BitsAndBytesConfig
                 kwargs["quantization_config"] = BitsAndBytesConfig(
                     load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
@@ -94,9 +103,8 @@ class FieldReader:
             log.warning("fields: no CUDA device - expect minutes per image")
         if self.attn:
             kwargs["attn_implementation"] = self.attn
-        path = self.weights_path()
         t0 = time.time()
-        log.info("loading %s from %s (%s)", self.key, path, self.quant)
+        log.info("loading %s from %s (%s%s)", self.key, path, self.quant, ", saved 4 bit" if prequantised else "")
         self._model = AutoModelForImageTextToText.from_pretrained(path, **kwargs).eval()
         self._processor = AutoProcessor.from_pretrained(path)
         self.load_seconds = round(time.time() - t0, 1)

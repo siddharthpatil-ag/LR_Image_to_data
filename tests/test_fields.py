@@ -156,3 +156,54 @@ def test_final_columns_in_report(tmp_path):
     assert summary["Model"].tolist() == ["main", "fb (fallback rows only)", "Final (main + fb fallback)"]
     assert summary.iloc[2]["LR No exact %"] == 100.0 and summary.iloc[0]["LR No exact %"] == 50.0
 
+
+
+def test_model_store_drive_then_local(tmp_path, monkeypatch):
+    from lr_verify.config import Settings
+    from lr_verify.fields import store
+    from lr_verify.fields.reader import FieldReader
+
+    calls = []
+
+    def fake_download(repo, target):
+        calls.append(("download", repo))
+        target.mkdir(parents=True)
+        (target / "model.safetensors").write_text("w")
+
+    def fake_quantise(source, target):
+        calls.append(("quantise", source.name))
+        target.mkdir(parents=True)
+        (target / "model.safetensors").write_text("w4")
+
+    monkeypatch.setattr(store, "_download", fake_download)
+    monkeypatch.setattr(store, "_quantise", fake_quantise)
+    drive, local = tmp_path / "drive_models", tmp_path / "local"
+    settings = Settings(raw={"paths": {"models_dir": str(drive)}, "fields": {"models": {
+        "big": {"repo": "Qwen/Qwen3-VL-8B-Instruct", "quant": "nf4"},
+        "small": {"repo": "Qwen/Qwen3-VL-4B-Instruct", "quant": "fp16"}}}})
+
+    assert store.ensure_local(settings, "big", local).name == "Qwen3-VL-8B-Instruct-nf4"
+    assert store.ensure_local(settings, "small", local).name == "Qwen3-VL-4B-Instruct"
+    assert (drive / "Qwen3-VL-8B-Instruct-nf4" / ".complete").exists()
+    assert (drive / "Qwen3-VL-4B-Instruct" / "model.safetensors").read_text() == "w"
+    assert not (local / "_download" / "Qwen3-VL-8B-Instruct").exists()          # scratch removed
+    assert calls == [("download", "Qwen/Qwen3-VL-8B-Instruct"), ("quantise", "Qwen3-VL-8B-Instruct"),
+                     ("download", "Qwen/Qwen3-VL-4B-Instruct")]
+
+    # next session: new local disk, Drive copy reused -> no download
+    calls.clear()
+    store.ensure_local(settings, "big", tmp_path / "local2")
+    assert calls == []
+
+    # a Drive copy cut off halfway (no .complete) is rebuilt
+    (drive / "Qwen3-VL-4B-Instruct" / ".complete").unlink()
+    store.build_store(settings, "small", tmp_path / "scratch")
+    assert calls == [("download", "Qwen/Qwen3-VL-4B-Instruct")]
+
+    monkeypatch.setenv("LR_MODELS_DIR", str(local))
+    path, pre = FieldReader(settings, "big").weights_path()
+    assert path.endswith("Qwen3-VL-8B-Instruct-nf4") and pre
+    path, pre = FieldReader(settings, "small").weights_path()
+    assert path.endswith("Qwen3-VL-4B-Instruct") and not pre
+    monkeypatch.setenv("LR_MODELS_DIR", str(tmp_path / "empty"))
+    assert FieldReader(settings, "big").weights_path() == ("Qwen/Qwen3-VL-8B-Instruct", False)
