@@ -108,7 +108,7 @@ SELECT
   COUNT(*)                                        AS package_count,
   COUNT(DISTINCT p.order_code)                    AS order_count,
   STRING_AGG(DISTINCT p.store_name, ' | ' LIMIT 5) AS store_names,
-  STRING_AGG(p.package_code, ',' ORDER BY p.package_code LIMIT 30) AS package_codes,
+  STRING_AGG(p.package_code, ', ' ORDER BY p.package_code) AS package_codes,
   ROUND(SUM(IFNULL(p.freight_charge, 0)), 2)      AS freight_amount,
   ROUND(ANY_VALUE(c.cn_amount), 2)                AS cn_amount,
   ANY_VALUE(c.cn_count)                           AS cn_count,

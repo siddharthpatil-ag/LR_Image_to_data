@@ -281,3 +281,42 @@ def test_checks_sheet_in_workbook(tmp_path):
     xl = pd.ExcelFile(path)
     assert xl.sheet_names[:2] == ["By FC", "LR check"]
     assert "Correct LR No" in pd.read_excel(path, sheet_name="LR check").columns
+
+
+def test_prefer_system_match_on_disagreement():
+    from lr_verify.fields.parse import merge_readings, prefer_system_match
+
+    main = clean_reading({"lr_number": "4064", "total_amount": "8600", "confidence": 0.9})
+    fb = clean_reading({"lr_number": "9793", "total_amount": "860"})
+    f = prefer_system_match(merge_readings(main, fb, "8b", "4b"), fb, "4b", "9793", [860.0, None])
+    assert f["lr_number"] == "9793" and f["lr_source"] == "4b" and f["lr_confidence"] == "fallback = system"
+    assert f["lr_amount"] == 860.0 and f["amount_confidence"] == "fallback = system"
+    f = prefer_system_match(merge_readings(main, fb, "8b", "4b"), fb, "4b", "1111", [5.0])
+    assert f["lr_number"] == "4064" and f["lr_confidence"] == "disagree"          # neither matches: keep main
+
+
+def test_ground_team_workbook(tmp_path):
+    from lr_verify.config import Settings
+    from lr_verify.fields import ground
+    from lr_verify.fields.match import build_checks
+    from lr_verify.fields.runner import FieldsRun
+
+    run = FieldsRun(Settings(raw={"paths": {"cache_dir": str(tmp_path)}, "fields": {"fallback_model": "fb"}}),
+                    ["main"])
+    df = pd.DataFrame([
+        {"manifest_id": 1, "fc": "RJ02", "state": "Rajasthan", "lr_number": "4549", "freight_amount": 790.0,
+         "cn_amount": 790.0, "image_path": "a.jpg", "package_codes": "PKG-1, PKG-2", "package_count": 2},
+        {"manifest_id": 2, "fc": "RJ02", "state": "Rajasthan", "lr_number": None, "freight_amount": 50.0,
+         "cn_amount": None, "image_path": "b.jpg", "package_codes": "PKG-3", "package_count": 1}])
+    results = {"main": {"a.jpg": {"data": {"lr_number": "4549", "total_amount": "490"}},
+                        "b.jpg": {"data": {"lr_number": "77", "total_amount": "50"}}}}
+    checks = build_checks(run.build_report(df, results), df)
+    path = ground.write(checks, df, tmp_path, "test")
+    xl = pd.read_excel(path, sheet_name=None)
+    assert list(xl) == ["Summary", "LR check", "Packages", "How to use"]
+    lrs = xl["LR check"].set_index("Manifest ID")
+    assert lrs.loc[1, "Action"] == "Check amount" and lrs.loc[1, "Package IDs"] == "PKG-1, PKG-2"
+    assert lrs.loc[1, "Reason"] == "LR amount Rs 490 is Rs 300 lower than system freight Rs 790"
+    assert lrs.loc[2, "Reason"] == "No LR number in system - photo shows 77"
+    assert list(xl["Packages"]["Package ID"]) == ["PKG-1", "PKG-2", "PKG-3"]
+    assert xl["Summary"].iloc[-1]["To act on"] == 2

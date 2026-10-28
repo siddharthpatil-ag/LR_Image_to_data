@@ -258,3 +258,21 @@ def merge_readings(main: dict[str, Any], fallback: dict[str, Any] | None,
     else:
         final["amount_confidence"] = "single read"
     return final
+
+
+def prefer_system_match(final: dict[str, Any], fallback: dict[str, Any] | None, fallback_name: str,
+                        system_lr: Any, system_amounts: list[Any]) -> dict[str, Any]:
+    """When the two models disagree and the fallback's value equals the system, take the fallback's:
+    two independent sources agree (2026-10-28: 8B read 4064 / 8600, the 4B read 9793 / 860 = system)."""
+    fb = fallback or {}
+    if final.get("lr_confidence") == "disagree" and fb.get("lr_number") \
+            and lr_digits(fb["lr_number"]) and lr_digits(fb["lr_number"]) == lr_digits(system_lr):
+        final.update(lr_number=fb["lr_number"], lr_number_raw=fb.get("lr_number_raw"),
+                     lr_source=fallback_name, lr_confidence="fallback = system")
+    amounts = [a for a in (parse_amount(v) for v in system_amounts) if a is not None and a == a]
+    if final.get("amount_confidence") == "disagree" and fb.get("lr_amount") is not None \
+            and any(abs(fb["lr_amount"] - a) <= 1 for a in amounts):
+        for key in ("lr_amount", "total_amount", "total_amount_raw", "freight", "other_charges", "sum_check"):
+            final[key] = fb.get(key)
+        final.update(amount_source=fallback_name, amount_confidence="fallback = system")
+    return final

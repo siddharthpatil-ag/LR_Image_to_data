@@ -20,7 +20,8 @@ from typing import Any
 import pandas as pd
 
 from ..config import Settings
-from .parse import clean_reading, merge_readings, needs_fallback, score_amount, score_lr
+from .parse import (clean_reading, merge_readings, needs_fallback, prefer_system_match, score_amount,
+                    score_lr)
 
 log = logging.getLogger(__name__)
 
@@ -167,6 +168,11 @@ class FieldsRun:
             from .match import build_checks
             checks = build_checks(report, full, self.settings)
         path = self.write(report, self.summary(report), checks)
+        if checks is not None:                                 # the reviewers' file, next to the detail
+            from . import ground
+            ground_path = ground.write(checks, full, path.parent, datetime.now().strftime("%Y%m%d_%H%M"))
+            log.info("ground-team workbook -> %s", ground_path)
+            print(f"ground-team workbook: {ground_path}")
         if not self.settings.get("storage.keep_images", False):
             for p in df["image_path"].dropna().unique():
                 Path(p).unlink(missing_ok=True)
@@ -192,6 +198,8 @@ class FieldsRun:
             if self.fallback:
                 main = self.models[0]
                 final = merge_readings(readings[main], readings.get(self.fallback), main, self.fallback)
+                final = prefer_system_match(final, readings.get(self.fallback), self.fallback, r.get("lr_number"),
+                                            [r.get("freight_amount"), r.get("cn_amount")])
                 p = "Final | "
                 row[p + "Second reader used"] = "yes" if readings.get(self.fallback) is not None else "no"
                 row[p + "LR No"] = final["lr_number_raw"]
