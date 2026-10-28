@@ -10,6 +10,8 @@ def test_amounts_as_written_on_lrs():
     assert parse_amount("1,250/-") == 1250.0
     assert parse_amount("Rs. 1250.00") == 1250.0
     assert parse_amount("250=00") == 250.0
+    assert parse_amount("740 00") == 740.0 and parse_amount("1,250 50") == 1250.5   # Rs | P columns
+    assert parse_amount("1 250") == 1250.0                                          # spaced thousands
     assert parse_amount("₹ 1,25,000") == 125000.0
     assert parse_amount("१२५०") == 1250.0            # Devanagari digits
     assert parse_amount("૩૫૦/-") == 350.0             # Gujarati digits

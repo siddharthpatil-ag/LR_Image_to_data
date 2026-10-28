@@ -74,6 +74,9 @@ def parse_amount(value: Any) -> float | None:
         return float(value) if value >= 0 else None
     text = ascii_digits(value).strip()
     text = re.sub(r"(?i)\b(rs|inr|rupees?)\b\.?|₹|/-+$|/=$|=/$", " ", text)
+    m = re.fullmatch(r"\s*(\d[\d,]*)\s+(\d{2})\s*", text)      # LR "Rs | P" columns: "740 00" = 740.00
+    if m:
+        return float(f"{m.group(1).replace(',', '')}.{m.group(2)}")
     text = re.sub(r"(?<=\d)[,\s](?=\d)", "", text).strip(" .-=/")
     m = _PAISE.match(text)
     if m:
