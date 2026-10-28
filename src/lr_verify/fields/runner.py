@@ -156,12 +156,17 @@ class FieldsRun:
         from ..data.loader import sample_rows
         from ..ingest.downloader import ImageDownloader
 
+        full = df                                              # every manifest: LR group totals
         if sample:
             df = sample_rows(df, sample, max_size=max(sample, 1), stratify_by="fc", seed=seed)
         df = ImageDownloader(self.settings).download_batch(df)
         results = self.read_all(df, use_cache=use_cache)
         report = self.build_report(df, results)
-        path = self.write(report, self.summary(report))
+        checks = None
+        if "Final | LR No" in report.columns:
+            from .match import build_checks
+            checks = build_checks(report, full, self.settings)
+        path = self.write(report, self.summary(report), checks)
         if not self.settings.get("storage.keep_images", False):
             for p in df["image_path"].dropna().unique():
                 Path(p).unlink(missing_ok=True)
@@ -195,6 +200,11 @@ class FieldsRun:
                 row[p + "LR Amount"] = final["lr_amount"]
                 row[p + "Amount from"] = final["amount_source"]
                 row[p + "Amount confidence"] = final["amount_confidence"]
+                row[p + "Freight"] = final.get("freight")
+                row[p + "Other charges"] = final.get("other_charges")
+                row[p + "LR Date"] = final.get("lr_date") or final.get("lr_date_raw")
+                row[p + "Boxes"] = final.get("boxes")
+                row[p + "Is LR"] = final.get("is_lorry_receipt")
                 row[p + "LR check"] = score_lr(final["lr_number_raw"], r.get("lr_number"))
                 row[p + "Amt vs Freight"] = score_amount(final, r.get("freight_amount"))
                 row[p + "Amt vs CN"] = score_amount(final, r.get("cn_amount"))
@@ -279,26 +289,40 @@ class FieldsRun:
             report = report_all
         return pd.DataFrame(out)
 
-    def write(self, report: pd.DataFrame, summary: pd.DataFrame) -> Path:
+    def write(self, report: pd.DataFrame, summary: pd.DataFrame, checks: pd.DataFrame | None = None) -> Path:
+        """Daily run: By FC + LR check (what ops act on) first, then the model detail sheets."""
+        from openpyxl.styles import PatternFill
+
+        from .match import action_summary
+
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         kind = "lr_v2_bakeoff" if len(self.models) > 1 else "lr_v2_fields"
         path = self.settings.path("paths.output_dir") / f"{kind}_{stamp}.xlsx"
+        sheets: list[tuple[str, pd.DataFrame, str | None]] = []
+        if checks is not None:
+            sheets += [("By FC", action_summary(checks), "B2"), ("LR check", checks, "G2")]
+        sheets += [("Summary", summary, "B2"), ("LRs", report, "H2"), ("How to read", _legend(), None)]
         with pd.ExcelWriter(path, engine="openpyxl") as xl:
-            summary.to_excel(xl, sheet_name="Summary", index=False)
-            report.to_excel(xl, sheet_name="LRs", index=False)
-            _legend().to_excel(xl, sheet_name="How to read", index=False)
-            for name in ("Summary", "LRs", "How to read"):
+            for name, frame, freeze in sheets:
+                frame.to_excel(xl, sheet_name=name, index=False)
                 ws = xl.sheets[name]
-                ws.freeze_panes = "B2" if name == "Summary" else ("H2" if name == "LRs" else None)
+                ws.freeze_panes = freeze
                 for col in ws.columns:
                     width = max(len(str(c.value or "")) for c in col[:60])
                     ws.column_dimensions[col[0].column_letter].width = min(max(width + 2, 9), 45)
-            ws = xl.sheets["LRs"]
-            link_col = next((c for c in ws[1] if c.value == "lr_image_link"), None)
-            if link_col is not None:
-                for cell in ws[link_col.column_letter][1:]:
-                    if cell.value:
-                        cell.hyperlink, cell.style = cell.value, "Hyperlink"
+                link_col = next((c for c in ws[1] if c.value == "lr_image_link"), None)
+                if link_col is not None:
+                    for cell in ws[link_col.column_letter][1:]:
+                        if cell.value:
+                            cell.hyperlink, cell.style = cell.value, "Hyperlink"
+            if checks is not None:
+                ws = xl.sheets["LR check"]
+                fills = {"Re-upload photo": "F4B6B6", "Check LR number": "F8CBAD", "Check amount": "FFE699",
+                         "Fill LR number": "BDD7EE", "Review": "E2EFDA"}
+                act_col = next(c for c in ws[1] if c.value == "Action").column_letter
+                for cell in ws[act_col][1:]:
+                    if cell.value in fills:
+                        cell.fill = PatternFill("solid", fgColor=fills[cell.value])
         log.info("v2 report -> %s", path)
         return path
 
@@ -351,6 +375,15 @@ def _legend() -> pd.DataFrame:
         ("Date gap", "LR date read from the photo minus the system dispatch date, in days"),
         ("Note: garbled", "the model answered '!!!' (fp16 overflow on the T4) even on the retry"),
         ("Photo turned (deg)", "the photo was turned by this angle before reading (sideways photos)"),
+        ("LR check: Action", "Re-upload photo (not an LR / missing / unreadable) > Check LR number (photo and "
+                             "system differ) > Check amount (differs by more than Rs 50 and 10%) > Fill LR "
+                             "number (system has none; take it from the photo) > Review (small doubt) > OK"),
+        ("LR check: Manifests on this LR", "manifests that share this LR (same photo, or same FC + transporter + "
+                                           "LR number within 3 days); the LR amount is compared with their total"),
+        ("LR check: Amount check", "match | match (LR covers N manifests) | freight matches, LR adds charges "
+                                   "(hamali etc.) | LR higher / LR lower by 'Difference (Rs)'"),
+        ("LR check: Correct LR No / Correct Amount", "fill in when the photo reading is wrong: these become the "
+                                                     "training labels for our own model"),
         ("Final | Second reader used", "yes = the 4B re-read this photo because the 8B left the LR number or "
                                        "amount empty or rated its answer low"),
         ("Final | ... confidence", "agreed = both models read the same; disagree = both read, different values "

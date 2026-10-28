@@ -209,3 +209,75 @@ def test_model_store_drive_then_local(tmp_path, monkeypatch):
     assert path.endswith("Qwen3-VL-4B-Instruct") and not pre
     monkeypatch.setenv("LR_MODELS_DIR", str(tmp_path / "empty"))
     assert FieldReader(settings, "big").weights_path() == ("Qwen/Qwen3-VL-8B-Instruct", False)
+
+
+def test_lr_groups_shared_photo_and_lr_number():
+    from lr_verify.fields.match import assign_groups, group_totals
+
+    full = pd.DataFrame([
+        {"manifest_id": 1, "fc": "GNT01", "transport_name": "Sai Krupa", "lr_number": "5501",
+         "dispatch_on": "2026-10-20", "lr_image_path": "a.jpg", "freight_amount": 540.0, "cn_amount": None},
+        {"manifest_id": 2, "fc": "GNT01", "transport_name": "SAI KRUPA", "lr_number": "LR-5501",
+         "dispatch_on": "2026-10-21", "lr_image_path": "b.jpg", "freight_amount": 540.0, "cn_amount": None},
+        {"manifest_id": 3, "fc": "GNT01", "transport_name": "Sai Krupa", "lr_number": "5501",
+         "dispatch_on": "2026-10-28", "lr_image_path": "c.jpg", "freight_amount": 100.0, "cn_amount": None},
+        {"manifest_id": 4, "fc": "AKD02", "transport_name": "X", "lr_number": "X Roadlines",
+         "dispatch_on": "2026-10-20", "lr_image_path": "a.jpg", "freight_amount": 60.0, "cn_amount": 60.0},
+        {"manifest_id": 5, "fc": "AKD02", "transport_name": "X", "lr_number": "X Roadlines",
+         "dispatch_on": "2026-10-20", "lr_image_path": "e.jpg", "freight_amount": 70.0, "cn_amount": None},
+        {"manifest_id": 6, "fc": "AKD02", "transport_name": "X", "lr_number": "X Roadlines",
+         "dispatch_on": "2026-10-20", "lr_image_path": "f.jpg", "freight_amount": 80.0, "cn_amount": None},
+    ])
+    g = assign_groups(full, read_lr={5: "LR 7781", 6: "7781"})
+    assert list(g) == [1, 1, 3, 1, 5, 5]      # 1+2 same LR in 3 days, 4 same photo, 3 a week later, 5+6 read LR
+    t = group_totals(full, g).set_index("manifest_id")
+    assert t.loc[2, "group_manifests"] == 3 and t.loc[2, "group_freight"] == 1140.0
+    assert t.loc[1, "group_cn"] == 60.0 and t.loc[3, "group_manifests"] == 1
+
+
+def test_amount_check_and_action():
+    from lr_verify.fields.match import action, amount_check
+
+    assert amount_check(540, None, 540, None, 1, None, None) == ("match", 0.0)
+    assert amount_check(1080, None, 540, 540, 2, 1080, None)[0] == "match (LR covers 2 manifests)"
+    assert amount_check(640, 540, 540, None, 1, None, None) == ("freight matches, LR adds charges", 100.0)
+    assert amount_check(870, 420, 430, None, 1, None, None, lr_other=430)[0].startswith("system amount is on")
+    assert amount_check(24570, None, 245, 245, 1, None, None)[0] == "doubtful reading"      # 245.70
+    assert amount_check(43875, None, 430, None, 1, None, None)[0] == "doubtful reading"     # tax invoice
+    assert amount_check(24535, None, 70, None, 1, None, None, lr_number="24535")[0] == "not read"
+    assert amount_check(0, 0, 80, 80, 1, None, None)[0] == "not read"
+    assert amount_check(300, None, 150, None, 1, None, None)[0].startswith("LR higher (2x")
+    assert amount_check(490, None, 790, 790, 1, None, None) == ("LR lower", -300.0)
+    assert amount_check(500, None, None, None, 1, None, None)[0] == "no system amount"
+
+    assert action("not an LR", "match", "match", 0, 100, []) == "Re-upload photo"
+    assert action("ok", "different", "match", 0, 100, []) == "Check LR number"
+    assert action("ok", "match", "LR lower", -300.0, 790, []) == "Check amount"
+    assert action("ok", "match", "LR higher", 30.0, 400, []) == "Review"                    # small difference
+    assert action("ok", "missing in system", "match", 0, 100, []) == "Fill LR number"
+    assert action("ok", "match", "doubtful reading", 9e3, 100, []) == "Review"
+    assert action("ok", "match", "match", 0, 100, ["agreed", "disagree"]) == "Review"
+    assert action("ok", "match", "freight matches, LR adds charges", 100, 540, []) == "OK"
+
+
+def test_checks_sheet_in_workbook(tmp_path):
+    from lr_verify.config import Settings
+    from lr_verify.fields.runner import FieldsRun
+
+    settings = Settings(raw={"paths": {"cache_dir": str(tmp_path), "output_dir": str(tmp_path)},
+                             "fields": {"fallback_model": "fb"}})
+    run = FieldsRun(settings, ["main"])
+    df = pd.DataFrame([{"manifest_id": 1, "fc": "RJ02", "lr_number": "4549", "freight_amount": 4080.0,
+                        "cn_amount": 4080.0, "image_path": "a.jpg"},
+                       {"manifest_id": 2, "fc": "RJ02", "lr_number": None, "freight_amount": 50.0,
+                        "cn_amount": None, "image_path": "b.jpg"}])
+    results = {"main": {"a.jpg": {"data": {"lr_number": "4549", "total_amount": "4080"}},
+                        "b.jpg": {"data": {"lr_number": "77", "total_amount": "50"}}}}
+    report = run.build_report(df, results)
+    from lr_verify.fields.match import build_checks
+    checks = build_checks(report, df, settings)
+    assert dict(zip(checks["manifest_id"], checks["Action"])) == {1: "OK", 2: "Fill LR number"}
+    path = run.write(report, run.summary(report), checks)
+    xl = pd.ExcelFile(path)
+    assert xl.sheet_names[:2] == ["By FC", "LR check"]
+    assert "Correct LR No" in pd.read_excel(path, sheet_name="LR check").columns
