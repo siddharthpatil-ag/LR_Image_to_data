@@ -144,7 +144,9 @@ class FieldsRun:
             if self.settings.get("fields.cross_check_all", False):
                 todo = images
             else:
-                todo = [img for img in images if needs_fallback(clean_reading((main.get(img) or {}).get("data")))]
+                below = self.settings.get("fields.fallback_below_confidence")
+                todo = [img for img in images
+                        if needs_fallback(clean_reading((main.get(img) or {}).get("data")), below)]
             log.info("fallback %s: re-reading %d of %d photos", self.fallback, len(todo), len(images))
             results[self.fallback] = self._read_model(self.fallback, todo, use_cache) if todo else {}
         return results
@@ -186,6 +188,7 @@ class FieldsRun:
                 main = self.models[0]
                 final = merge_readings(readings[main], readings.get(self.fallback), main, self.fallback)
                 p = "Final | "
+                row[p + "Second reader used"] = "yes" if readings.get(self.fallback) is not None else "no"
                 row[p + "LR No"] = final["lr_number_raw"]
                 row[p + "LR No from"] = final["lr_source"]
                 row[p + "LR No confidence"] = final["lr_confidence"]
@@ -265,12 +268,12 @@ class FieldsRun:
             })
             if model == "Final":
                 # is the confidence flag worth trusting? accuracy per confidence level
-                for label in ("agreed", "single read"):
+                for label in ("agreed", "disagree", "single read"):
                     part = lr_scored[report.loc[lr_scored.index, p + "LR No confidence"] == label]
                     out[-1][f"LR No exact % when '{label}' ({len(part)})"] = _pct(part.isin(["exact", "digits"]), part)
                 conf = report[p + "Amount confidence"]
                 hit = (fr == "equal") | (cn == "equal")
-                for label in ("sum checked", "agreed", "single read"):
+                for label in ("sum checked", "agreed", "disagree", "single read"):
                     part = hit[(conf == label) & ((fr != "no_system") | (cn != "no_system"))]
                     out[-1][f"Amount = system % when '{label}' ({len(part)})"] = _pct(part, part)
             report = report_all
@@ -348,6 +351,11 @@ def _legend() -> pd.DataFrame:
         ("Date gap", "LR date read from the photo minus the system dispatch date, in days"),
         ("Note: garbled", "the model answered '!!!' (fp16 overflow on the T4) even on the retry"),
         ("Photo turned (deg)", "the photo was turned by this angle before reading (sideways photos)"),
+        ("Final | Second reader used", "yes = the 4B re-read this photo because the 8B left the LR number or "
+                                       "amount empty or rated its answer low"),
+        ("Final | ... confidence", "agreed = both models read the same; disagree = both read, different values "
+                                   "(check the photo); single read = one model only; sum checked = freight + "
+                                   "charges add up to the total on the LR"),
         ("cn_amount", "sum of the freight credit notes of the LR's orders (empty = no CN yet)"),
         ("freight_amount", "sum of delivery_shippingpackage.freight_charge of the LR's packages"),
     ], columns=["Column / value", "Meaning"])

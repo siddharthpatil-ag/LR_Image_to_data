@@ -123,6 +123,18 @@ def test_fallback_and_confidence():
     assert f["lr_confidence"] == "not read" and f["amount_confidence"] == "not read"
 
 
+def test_low_confidence_fallback_and_disagree():
+    from lr_verify.fields.parse import merge_readings, needs_fallback
+
+    unsure = clean_reading({"lr_number": "5426", "total_amount": "540", "confidence": 0.3})
+    assert needs_fallback(unsure, 0.95) and not needs_fallback(unsure)          # threshold off = old rule
+    assert not needs_fallback(clean_reading({"lr_number": "5426", "total_amount": "540",
+                                             "confidence": 0.95}), 0.95)
+    f = merge_readings(unsure, clean_reading({"lr_number": "1161", "total_amount": "1080"}), "8b", "4b")
+    assert f["lr_number"] == "5426" and f["lr_source"] == "8b"                  # main value kept
+    assert f["lr_confidence"] == "disagree" and f["amount_confidence"] == "disagree"
+
+
 def test_final_columns_in_report(tmp_path):
     from lr_verify.config import Settings
     from lr_verify.fields.runner import FieldsRun
@@ -138,6 +150,7 @@ def test_final_columns_in_report(tmp_path):
     report = run.build_report(df, results)
     assert list(report["Final | LR check"]) == ["exact", "exact"]
     assert list(report["Final | LR No from"]) == ["fb", "main"]
+    assert list(report["Final | Second reader used"]) == ["yes", "no"]
     assert report.loc[0, "Final | Seconds"] == 38.0
     summary = run.summary(report)
     assert summary["Model"].tolist() == ["main", "fb (fallback rows only)", "Final (main + fb fallback)"]

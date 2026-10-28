@@ -202,11 +202,16 @@ def score_amount(reading: dict[str, Any], system_amount: Any, tolerance: float =
 
 
 # ---- final reading: main model + fallback ------------------------------------
-def needs_fallback(rd: dict[str, Any]) -> bool:
-    """Main model left the LR number or the amount empty on something that may be an LR."""
+def needs_fallback(rd: dict[str, Any], below_confidence: float | None = None) -> bool:
+    """Main model left the LR number or the amount empty on something that may be an LR,
+    or rated its own answer below `below_confidence` (the 8B says 0.95 on almost every photo;
+    lower than that it was wrong on 4 of 4 scored LRs in the 2026-10-27 bake-off)."""
     if rd.get("is_lorry_receipt") is False:
         return False
-    return not rd.get("lr_number") or rd.get("lr_amount") is None
+    if not rd.get("lr_number") or rd.get("lr_amount") is None:
+        return True
+    conf = rd.get("confidence")
+    return below_confidence is not None and conf is not None and conf < below_confidence
 
 
 def merge_readings(main: dict[str, Any], fallback: dict[str, Any] | None,
@@ -215,8 +220,10 @@ def merge_readings(main: dict[str, Any], fallback: dict[str, Any] | None,
 
     Adds:
       lr_source / amount_source : which model the value came from
-      lr_confidence     : agreed (both models read the same digits) | single read | not read
-      amount_confidence : sum checked (freight + charges = total on the LR) | agreed | single read | not read
+      lr_confidence     : agreed (both models read the same digits) | disagree (both read, different
+                          digits: check the photo) | single read | not read
+      amount_confidence : sum checked (freight + charges = total on the LR) | agreed | disagree |
+                          single read | not read
     """
     final = dict(main)
     fb = fallback or {}
@@ -233,6 +240,8 @@ def merge_readings(main: dict[str, Any], fallback: dict[str, Any] | None,
     both_lr = main.get("lr_number") and fb.get("lr_number")
     if both_lr and lr_digits(main["lr_number"]) == lr_digits(fb["lr_number"]):
         final["lr_confidence"] = "agreed"
+    elif both_lr:
+        final["lr_confidence"] = "disagree"
     else:
         final["lr_confidence"] = "single read" if final.get("lr_number") else "not read"
 
@@ -241,9 +250,8 @@ def merge_readings(main: dict[str, Any], fallback: dict[str, Any] | None,
         final["amount_confidence"] = "not read"
     elif final.get("sum_check"):
         final["amount_confidence"] = "sum checked"
-    elif (main.get("lr_amount") is not None and fb.get("lr_amount") is not None
-          and abs(main["lr_amount"] - fb["lr_amount"]) <= 1):
-        final["amount_confidence"] = "agreed"
+    elif main.get("lr_amount") is not None and fb.get("lr_amount") is not None:
+        final["amount_confidence"] = "agreed" if abs(main["lr_amount"] - fb["lr_amount"]) <= 1 else "disagree"
     else:
         final["amount_confidence"] = "single read"
     return final

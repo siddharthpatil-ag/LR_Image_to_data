@@ -112,11 +112,12 @@ fields:
   # second reader for the photos where the main model left the LR number or amount empty;
   # null = off. Only used when ONE main model runs (a bake-off compares models as they are).
   fallback_model: qwen3-vl-4b
-  # true = the fallback also reads EVERY photo, so each value gets a confidence flag
-  # (replay of the 168-LR bake-off: LR no right 88% when both agree vs 62% single read;
-  # amount 58-62% when agreed / sum checked vs 21% single read). Costs ~19 s per photo
-  # (150-row daily sample ~1.7 h in total); set false for very large runs.
-  cross_check_all: true
+  # daily (decision 2026-10-28): the 4B re-reads only photos where the 8B left the LR number or
+  # amount empty, or rated itself below fallback_below_confidence (~13% of the bake-off photos).
+  fallback_below_confidence: 0.95
+  # true = the 4B reads EVERY photo, so each value gets agreed/disagree (LR no right 88% when
+  # both agree vs 62% single read). Costs ~19 s more per photo: audits / small batches only.
+  cross_check_all: false
   max_image_side_px: 1600              # handwriting needs pixels; 1600 px ~ 1,900 vision tokens
   retry_image_side_px: 1024            # second try when the answer is garbled ('!!!' fp16 overflow)
   max_new_tokens: 400
