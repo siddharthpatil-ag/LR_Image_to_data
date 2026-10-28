@@ -136,8 +136,7 @@ fields:
   # already shrunk as <repo name>-nf4, others as published) and copies them to the Colab disk.
   models:
     qwen3-vl-8b:   {repo: Qwen/Qwen3-VL-8B-Instruct,   quant: nf4}    # ~6 GB on the GPU
-    qwen3-vl-4b:   {repo: Qwen/Qwen3-VL-4B-Instruct,   quant: fp16}   # ~9 GB
-    qwen2.5-vl-3b: {repo: Qwen/Qwen2.5-VL-3B-Instruct, quant: fp16}   # v1 second reader (baseline)
+    qwen3-vl-4b:   {repo: Qwen/Qwen3-VL-4B-Instruct,   quant: fp16}   # ~9 GB    qwen2.5-vl-3b: {repo: Qwen/Qwen2.5-VL-3B-Instruct, quant: fp16}   # v1 second reader (baseline)
     qwen2.5-vl-7b: {repo: Qwen/Qwen2.5-VL-7B-Instruct, quant: nf4}
 
 extraction:

@@ -99,7 +99,11 @@ class FieldReader:
                     load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
                     bnb_4bit_compute_dtype=torch.float16)
         else:
-            kwargs["dtype"] = torch.float32
+            if self.quant == "nf4":
+                raise RuntimeError(f"{self.key} is stored 4 bit (nf4), which needs an NVIDIA GPU; "
+                                   "on a CPU use --models qwen3-vl-4b --no-fallback")
+            kwargs["dtype"] = torch.bfloat16                     # fp32 4B = 17 GB, too big for a 16 GB laptop
+            kwargs["device_map"] = "cpu"                         # "auto" spills layers to disk: hours per photo
             log.warning("fields: no CUDA device - expect minutes per image")
         if self.attn:
             kwargs["attn_implementation"] = self.attn
