@@ -6,8 +6,9 @@ openpyxl>=3.1
 easyocr>=1.7.2
 indic-transliteration>=2.3
 rapidfuzz>=3.9
-# second reader (Qwen2.5-VL); Colab already has transformers/accelerate, pip only tops them up
-transformers>=4.49
+# Qwen2.5-VL second reader (v1) and Qwen3-VL field reader (v2; needs transformers 4.57+);
+# Colab already has transformers/accelerate, pip only tops them up
+transformers>=4.57
 accelerate>=1.0
 bitsandbytes>=0.43
 qwen-vl-utils>=0.0.10

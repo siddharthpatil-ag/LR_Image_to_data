@@ -95,7 +95,7 @@ def load_settings(path: str | Path | None = None) -> Settings:
             break
     for key in PATH_KEYS:
         settings.path(key).mkdir(parents=True, exist_ok=True)
-    for sub in ("incoming", "processed"):
+    for sub in ("incoming", "processed", "incoming_v2"):
         (settings.path("paths.raw_dir") / sub).mkdir(exist_ok=True)
     return settings
 

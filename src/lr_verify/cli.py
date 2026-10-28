@@ -9,6 +9,9 @@
     lr-verify clean                                               # delete LR photos that are already OCR'd
     lr-verify ocr     path/to/image.jpg [--state MH] [--engine ...]
     lr-verify match   --system "OM TRANSPORT JBL-101756" --ocr "ॐ ट्रांसपोर्ट"
+    lr-verify fields  --models qwen3-vl-8b,qwen3-vl-4b,qwen2.5-vl-3b --sample 150   # v2 bake-off
+    lr-verify fields  --models qwen3-vl-8b                                         # v2 extraction
+    lr-verify models  --local-dir /content/hf_models     # v2 weights: Drive copy (built once) -> local disk
 """
 from __future__ import annotations
 
@@ -147,6 +150,62 @@ def cmd_match(args, settings) -> int:
     return 0
 
 
+def cmd_fields(args, settings) -> int:
+    """v2: read LR number, date, boxes and amounts from the photos (one or several models)."""
+    from .fields.runner import FieldsRun, load_v2_csv
+    from .ingest.downloader import ImageServerDown
+
+    if args.input:
+        source = Path(args.input)
+    else:
+        incoming = settings.path("paths.raw_dir") / "incoming_v2"
+        candidates = sorted(incoming.glob("*.csv"), key=lambda p: p.stat().st_mtime, reverse=True)
+        if not candidates:
+            print(f"error: no CSV in {incoming} - export sql/lr_v2_amounts_console.sql from the BigQuery "
+                  "console and drop the file there (or pass --input)", file=sys.stderr)
+            return 2
+        source = candidates[0]
+        print(f"using newest CSV: {source}")
+    models = [m.strip() for m in (args.models or settings.get("fields.default_models", "")).split(",") if m.strip()]
+    df = load_v2_csv(source)
+    if args.limit:
+        df = df.head(args.limit)
+    try:
+        if args.cross_check_all is not None:
+            settings.raw.setdefault("fields", {})["cross_check_all"] = args.cross_check_all
+        path = FieldsRun(settings, models, fallback=not args.no_fallback).run(
+            df, sample=args.sample, use_cache=not args.no_cache, seed=args.seed)
+    except ImageServerDown as exc:
+        logging.getLogger(__name__).error("%s", exc)
+        return 3
+    print(f"report: {path}")
+    return 0
+
+
+def cmd_models(args, settings) -> int:
+    """v2: model weights into Drive (paths.models_dir) once, then onto the local disk for reading."""
+    from .fields.store import ensure_local, preset, stored_name
+
+    keys = [m.strip() for m in (args.models or settings.get("fields.default_models", "")).split(",") if m.strip()]
+    fallback = settings.get("fields.fallback_model")
+    if len(keys) == 1 and fallback and fallback not in keys:
+        keys.append(fallback)                                  # same rule as `fields`: one main model + fallback
+    for key in keys:
+        if args.local_dir:
+            path = ensure_local(settings, key, Path(args.local_dir))
+        else:
+            import tempfile
+
+            from .fields.store import build_store
+            path = build_store(settings, key, Path(tempfile.gettempdir()))   # download scratch, not Drive
+        print(f"{key}: {path}")
+    print("Drive models folder:", settings.path("paths.models_dir"))
+    for key in keys:
+        store = settings.path("paths.models_dir") / stored_name(*preset(settings, key))
+        print(f"  {store.name}: {'complete' if (store / '.complete').exists() else 'MISSING'}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="lr-verify", description="LR transporter-name verification")
     p.add_argument("--settings", help="path to settings.yaml (default: config/settings.yaml)")
@@ -199,6 +258,26 @@ def build_parser() -> argparse.ArgumentParser:
     m.add_argument("--system", required=True)
     m.add_argument("--ocr", required=True)
     m.set_defaults(func=cmd_match)
+
+    v = sub.add_parser("fields", help="v2: read LR number / date / boxes / amount from the photos")
+    v.add_argument("--input", help="csv of sql/lr_v2_amounts_console.sql (default: newest in raw/incoming_v2)")
+    v.add_argument("--models", help="comma-separated keys of fields.models in settings.yaml "
+                   "(several = bake-off); default fields.default_models")
+    v.add_argument("--sample", type=int, help="read a stratified sample of N LRs (spread over FCs)")
+    v.add_argument("--seed", type=int, default=20261027, help="sample seed (same seed = same photos)")
+    v.add_argument("--limit", type=int)
+    v.add_argument("--no-cache", action="store_true", help="read again even if a cached answer exists")
+    v.add_argument("--no-fallback", action="store_true", help="do not re-read empty answers with fields.fallback_model")
+    v.add_argument("--cross-check-all", action=argparse.BooleanOptionalAction, default=None,
+                   help="the fallback model reads every photo (confidence 'agreed') / only the empty ones "
+                        "(default: fields.cross_check_all)")
+    v.set_defaults(func=cmd_fields)
+
+    w = sub.add_parser("models", help="v2: keep the model weights in Drive and copy them to the local disk")
+    w.add_argument("--models", help="keys of fields.models (default: fields.default_models + fallback_model)")
+    w.add_argument("--local-dir", help="copy the models here for reading (Colab: /content/hf_models); "
+                   "without it the Drive copy is only built")
+    w.set_defaults(func=cmd_models)
     return p
 
 

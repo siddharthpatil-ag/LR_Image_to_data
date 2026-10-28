@@ -11,6 +11,56 @@ BigQuery (merged query)  ─►  download LR image  ─►  OCR / vision model  
                                                report: MATCH / REVIEW / MISMATCH
 ```
 
+## v2: LR number and amount from the photo (branch `v2-extraction`, started 2026-10-27)
+
+v1 checks the transporter name. v2 reads the **numbers** written on the LR, most of them by
+hand: LR number, LR date, boxes, freight, other charges, total, payment type. Later they
+are matched to the system LR number and amounts; for now the report shows them side by side.
+
+* **Model:** an open vision-language model on the Colab T4, never an API. The candidates
+  (`fields.models` in `config/settings.yaml`) are **Qwen3-VL-8B** (4-bit nf4), Qwen3-VL-4B
+  (fp16) and Qwen2.5-VL-3B (fp16, the v1 second reader as baseline). A bake-off picks
+  the winner. The model is not told the system values.
+* **Input:** `sql/lr_v2_amounts_console.sql`, one row per LR, with
+  `freight_amount` (sum of the packages' `freight_charge`) and `cn_amount` (sum of the
+  orders' freight credit notes: `wallet_creditwallettransaction`, reason 27, credit, not
+  cancelled, `reference_id = order_management_order.sales_order_id`). The CSV goes into
+  `raw/incoming_v2/`. On 1-10 Oct 2026: 5,515 LRs, 93% with a CN, and CN = freight on
+  5,132 of the 5,138 LRs that have both.
+* **Bake-off:** `sql/lr_v2_bakeoff_sample_console.sql` (12 LRs per FC, 1-10 Oct, 168 LRs)
+  -> Drive `raw/incoming_v2/` -> `notebooks/LR_v2_fields_colab.ipynb`. The workbook
+  `output/lr_v2_bakeoff_<stamp>.xlsx` has a Summary sheet per model: LR number equal to the
+  system's, amount equal to freight / CN, sum check, garbled answers, seconds per photo.
+* **CLI:** `lr-verify fields --models qwen3-vl-8b,qwen3-vl-4b,qwen2.5-vl-3b`
+  (one model = the normal v2 report). Answers are cached in `cache/fields/<model>/`.
+* **Clean-up in code** (`src/lr_verify/fields/parse.py`): the model copies numbers as
+  written; Python turns `1,250/-`, `250=00`, `१२५०` into 1250 / 250 / 1250, reads dates,
+  and checks `freight + other charges = total`.
+* **T4 '!!!' answers** (fp16 overflow): the photo is read again at 1024 px with contrast
+  enhancement; the Summary counts what is still garbled.
+* **Sideways photos** (~30%) are turned upright first: EasyOCR (en) reads 0/90/270 degrees and
+  the most readable angle wins (`fields/orient.py`, `fields.orientation`).
+
+### Final v2 reader (decision 2026-10-27, after the 168-LR bake-off)
+
+| 168 LRs, 14 FCs | Qwen3-VL-8B | Qwen3-VL-4B | Qwen2.5-VL-3B |
+|---|---|---|---|
+| LR number = system | **81.2%** | 74.6% | 73.9% |
+| amount = system freight or CN | **51.2%** | 48.2% | 48.8% |
+| garbled `!!!` answers | 0 | 0 | 19 |
+| seconds per photo (T4) | 21.4 | 19.1 | 15.0 |
+
+* **Qwen3-VL-8B** (`fields.default_models`) reads every photo; **Qwen3-VL-4B**
+  (`fields.fallback_model`) reads it again (`fields.cross_check_all: true`), fills what the 8B
+  left empty and gives each value a confidence: LR number *agreed* / *single read*, amount
+  *sum checked* / *agreed* / *single read*. In the replay of the bake-off an *agreed* LR number
+  was right 88% of the time vs 62% for a *single read*. Report columns `Final | ...`.
+* Prompt v3: read only the transporter's receipt, ignore the tax invoice, declared value,
+  weights, phone numbers and side notes (the 8B had taken an invoice grand total of 43,875).
+* Most amount differences are real, not misreads: one LR often covers several manifests or
+  invoices, and the system freight/CN is sometimes higher than the LR. Matching (next step)
+  must add up the manifests that share one LR before comparing.
+
 ## Repository layout
 
 ```

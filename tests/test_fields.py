@@ -1,0 +1,211 @@
+from datetime import date
+
+import pandas as pd
+
+from lr_verify.fields.parse import (clean_reading, is_degenerate, lr_digits, norm_lr, parse_amount,
+                                    parse_date, parse_json_answer, score_amount, score_lr)
+
+
+def test_amounts_as_written_on_lrs():
+    assert parse_amount("1,250/-") == 1250.0
+    assert parse_amount("Rs. 1250.00") == 1250.0
+    assert parse_amount("250=00") == 250.0
+    assert parse_amount("740 00") == 740.0 and parse_amount("1,250 50") == 1250.5   # Rs | P columns
+    assert parse_amount("1 250") == 1250.0                                          # spaced thousands
+    assert parse_amount("₹ 1,25,000") == 125000.0
+    assert parse_amount("१२५०") == 1250.0            # Devanagari digits
+    assert parse_amount("૩૫૦/-") == 350.0             # Gujarati digits
+    assert parse_amount(480) == 480.0
+    assert parse_amount(None) is None and parse_amount("") is None and parse_amount("nil") is None
+
+
+def test_lr_numbers():
+    assert norm_lr(" gr no. 0123/A ") == "GRNO0123A"
+    assert lr_digits("Nitin Road Lines -43978") == "43978"
+    assert lr_digits("००४५६") == "456"
+    assert score_lr(norm_lr("16868"), "16868") == "exact"
+    assert score_lr(norm_lr("LR-016868"), "16868") == "digits"
+    assert score_lr(norm_lr("16858"), "16868") == "close"
+    assert score_lr(norm_lr("99"), "16868") == "wrong"
+    assert score_lr(None, "16868") == "not_read"
+    assert score_lr("123", None) == "no_system"
+    assert score_lr("123", "Maharaj Transport") == "no_system"
+    assert score_lr(norm_lr("5802"), "GNT/5802") == "digits"
+    assert score_lr("95445-3", "BLY95445-3") == "digits"
+
+
+def test_dates():
+    assert parse_date("12/10/26") == date(2026, 10, 12)
+    assert parse_date("12 - 10 - 2026") == date(2026, 10, 12)
+    assert parse_date("१२/१०/२०२६") == date(2026, 10, 12)
+    assert parse_date("yesterday") is None
+
+
+def test_model_answers():
+    assert is_degenerate("!!!!!!!!!!") and is_degenerate("  ") and not is_degenerate('{"a": 1}')
+    assert parse_json_answer('```json\n{"lr_number": "123"}\n```') == {"lr_number": "123"}
+    cut = parse_json_answer('{"lr_number": "4521", "total_amount": "1,200/-", "boxes": "1')
+    assert cut["lr_number"] == "4521" and cut["total_amount"] == "1,200/-" and cut["_salvaged"]
+
+
+def test_clean_reading_and_amount_scoring():
+    rd = clean_reading({"lr_number": "4521", "freight": "1,100", "other_charges": "100",
+                        "total_amount": "1200/-", "boxes": "6", "lr_date": "05/10/26"})
+    assert rd["lr_amount"] == 1200.0 and rd["sum_check"] is True and rd["boxes"] == 6
+    assert score_amount(rd, 1200) == "equal"
+    assert score_amount(rd, 1100) == "in_lr"           # system = freight only, LR total adds hamali
+    assert score_amount(rd, 900) == "differs"
+    assert score_amount(rd, None) == "no_system" and score_amount(rd, float("nan")) == "no_system"
+    only_freight = clean_reading({"freight": "350"})
+    assert only_freight["lr_amount"] == 350.0 and only_freight["sum_check"] is None
+    assert score_amount(clean_reading({}), 350) == "not_read"
+
+
+def test_report_and_summary(tmp_path):
+    from lr_verify.config import Settings
+    from lr_verify.fields.runner import FieldsRun
+
+    settings = Settings(raw={"paths": {"cache_dir": str(tmp_path), "output_dir": str(tmp_path)}})
+    run = FieldsRun(settings, ["m1"])
+    df = pd.DataFrame([
+        {"manifest_id": 1, "fc": "A", "lr_number": "4521", "freight_amount": 1200.0, "cn_amount": 1200.0,
+         "dispatch_on": "2026-10-05", "image_path": "a.jpg"},
+        {"manifest_id": 2, "fc": "B", "lr_number": "777", "freight_amount": 500.0, "cn_amount": None,
+         "dispatch_on": "2026-10-05", "image_path": "b.jpg"},
+    ])
+    results = {"m1": {
+        "a.jpg": {"data": {"lr_number": "4521", "total_amount": "1,200/-", "lr_date": "06/10/26"}, "seconds": 9.0},
+        "b.jpg": {"data": None, "degenerate": True, "seconds": 20.0},
+    }}
+    report = run.build_report(df, results)
+    assert list(report["m1 | LR check"]) == ["exact", "not_read"]
+    assert report.loc[0, "m1 | Date gap (days)"] == 1
+    assert "garbled" in report.loc[1, "m1 | Note"]
+    s = run.summary(report).iloc[0]
+    assert s["LR No exact %"] == 50.0 and s["Amount = CN %"] == 100.0 and s["Garbled answers ('!!!')"] == 1
+    path = run.write(report, run.summary(report))
+    assert path.exists() and pd.read_excel(path, sheet_name="Summary").shape[0] == 1
+
+
+def test_summary_when_no_date_was_read(tmp_path):
+    """Colab 2026-10-27: no date parsed on any photo -> object column -> abs() crashed."""
+    from lr_verify.config import Settings
+    from lr_verify.fields.runner import FieldsRun
+
+    run = FieldsRun(Settings(raw={"paths": {"cache_dir": str(tmp_path)}}), ["m1"])
+    df = pd.DataFrame([{"manifest_id": 1, "lr_number": "5", "dispatch_on": "2026-10-05", "image_path": "a.jpg"}])
+    report = run.build_report(df, {"m1": {"a.jpg": {"data": {"lr_number": "5"}, "seconds": None}}})
+    s = run.summary(report).iloc[0]
+    assert s["Date read %"] == 0.0 and s["Date within 7 days %"] is None and s["Median s/photo"] is None
+
+
+def test_orientation_picks_the_most_readable_angle():
+    from lr_verify.fields.orient import Orienter
+
+    assert Orienter.best({0: 36, 90: 83, 270: 475}) == 270      # Colab photo 2436771
+    assert Orienter.best({0: 20, 90: 1, 270: 4}) == 0
+    assert Orienter.best({0: 0, 90: 0, 270: 0}) == 0              # unreadable: leave as is
+    assert Orienter.best({}) == 0
+
+
+def test_fallback_and_confidence():
+    from lr_verify.fields.parse import merge_readings, needs_fallback
+
+    main = clean_reading({"lr_number": "1161", "total_amount": "245", "freight": "195", "other_charges": "50"})
+    assert not needs_fallback(main)
+    assert needs_fallback(clean_reading({"lr_number": "1161"}))                 # amount missing
+    assert not needs_fallback(clean_reading({"is_lorry_receipt": False}))       # not an LR: no second read
+    f = merge_readings(main, clean_reading({"lr_number": "LR 1161", "total_amount": "245"}), "8b", "4b")
+    assert f["lr_confidence"] == "agreed" and f["amount_confidence"] == "sum checked" and f["lr_source"] == "8b"
+    empty = clean_reading({"lr_number": None, "total_amount": "300"})
+    f = merge_readings(empty, clean_reading({"lr_number": "4549", "total_amount": "300"}), "8b", "4b")
+    assert f["lr_number"] == "4549" and f["lr_source"] == "4b" and f["lr_confidence"] == "single read"
+    assert f["amount_confidence"] == "agreed"
+    f = merge_readings(clean_reading({}), None)
+    assert f["lr_confidence"] == "not read" and f["amount_confidence"] == "not read"
+
+
+def test_low_confidence_fallback_and_disagree():
+    from lr_verify.fields.parse import merge_readings, needs_fallback
+
+    unsure = clean_reading({"lr_number": "5426", "total_amount": "540", "confidence": 0.3})
+    assert needs_fallback(unsure, 0.95) and not needs_fallback(unsure)          # threshold off = old rule
+    assert not needs_fallback(clean_reading({"lr_number": "5426", "total_amount": "540",
+                                             "confidence": 0.95}), 0.95)
+    f = merge_readings(unsure, clean_reading({"lr_number": "1161", "total_amount": "1080"}), "8b", "4b")
+    assert f["lr_number"] == "5426" and f["lr_source"] == "8b"                  # main value kept
+    assert f["lr_confidence"] == "disagree" and f["amount_confidence"] == "disagree"
+
+
+def test_final_columns_in_report(tmp_path):
+    from lr_verify.config import Settings
+    from lr_verify.fields.runner import FieldsRun
+
+    settings = Settings(raw={"paths": {"cache_dir": str(tmp_path)}, "fields": {"fallback_model": "fb"}})
+    run = FieldsRun(settings, ["main"])
+    assert run.fallback == "fb" and FieldsRun(settings, ["main", "x"]).fallback is None
+    df = pd.DataFrame([{"manifest_id": 1, "lr_number": "4549", "cn_amount": 4080.0, "image_path": "a.jpg"},
+                       {"manifest_id": 2, "lr_number": "77", "cn_amount": 50.0, "image_path": "b.jpg"}])
+    results = {"main": {"a.jpg": {"data": {"lr_number": None, "total_amount": "4080"}, "seconds": 20.0},
+                        "b.jpg": {"data": {"lr_number": "77", "total_amount": "50"}, "seconds": 20.0}},
+               "fb": {"a.jpg": {"data": {"lr_number": "4549", "total_amount": "4080"}, "seconds": 18.0}}}
+    report = run.build_report(df, results)
+    assert list(report["Final | LR check"]) == ["exact", "exact"]
+    assert list(report["Final | LR No from"]) == ["fb", "main"]
+    assert list(report["Final | Second reader used"]) == ["yes", "no"]
+    assert report.loc[0, "Final | Seconds"] == 38.0
+    summary = run.summary(report)
+    assert summary["Model"].tolist() == ["main", "fb (fallback rows only)", "Final (main + fb fallback)"]
+    assert summary.iloc[2]["LR No exact %"] == 100.0 and summary.iloc[0]["LR No exact %"] == 50.0
+
+
+
+def test_model_store_drive_then_local(tmp_path, monkeypatch):
+    from lr_verify.config import Settings
+    from lr_verify.fields import store
+    from lr_verify.fields.reader import FieldReader
+
+    calls = []
+
+    def fake_download(repo, target):
+        calls.append(("download", repo))
+        target.mkdir(parents=True)
+        (target / "model.safetensors").write_text("w")
+
+    def fake_quantise(source, target):
+        calls.append(("quantise", source.name))
+        target.mkdir(parents=True)
+        (target / "model.safetensors").write_text("w4")
+
+    monkeypatch.setattr(store, "_download", fake_download)
+    monkeypatch.setattr(store, "_quantise", fake_quantise)
+    drive, local = tmp_path / "drive_models", tmp_path / "local"
+    settings = Settings(raw={"paths": {"models_dir": str(drive)}, "fields": {"models": {
+        "big": {"repo": "Qwen/Qwen3-VL-8B-Instruct", "quant": "nf4"},
+        "small": {"repo": "Qwen/Qwen3-VL-4B-Instruct", "quant": "fp16"}}}})
+
+    assert store.ensure_local(settings, "big", local).name == "Qwen3-VL-8B-Instruct-nf4"
+    assert store.ensure_local(settings, "small", local).name == "Qwen3-VL-4B-Instruct"
+    assert (drive / "Qwen3-VL-8B-Instruct-nf4" / ".complete").exists()
+    assert (drive / "Qwen3-VL-4B-Instruct" / "model.safetensors").read_text() == "w"
+    assert not (local / "_download" / "Qwen3-VL-8B-Instruct").exists()          # scratch removed
+    assert calls == [("download", "Qwen/Qwen3-VL-8B-Instruct"), ("quantise", "Qwen3-VL-8B-Instruct"),
+                     ("download", "Qwen/Qwen3-VL-4B-Instruct")]
+
+    # next session: new local disk, Drive copy reused -> no download
+    calls.clear()
+    store.ensure_local(settings, "big", tmp_path / "local2")
+    assert calls == []
+
+    # a Drive copy cut off halfway (no .complete) is rebuilt
+    (drive / "Qwen3-VL-4B-Instruct" / ".complete").unlink()
+    store.build_store(settings, "small", tmp_path / "scratch")
+    assert calls == [("download", "Qwen/Qwen3-VL-4B-Instruct")]
+
+    monkeypatch.setenv("LR_MODELS_DIR", str(local))
+    path, pre = FieldReader(settings, "big").weights_path()
+    assert path.endswith("Qwen3-VL-8B-Instruct-nf4") and pre
+    path, pre = FieldReader(settings, "small").weights_path()
+    assert path.endswith("Qwen3-VL-4B-Instruct") and not pre
+    monkeypatch.setenv("LR_MODELS_DIR", str(tmp_path / "empty"))
+    assert FieldReader(settings, "big").weights_path() == ("Qwen/Qwen3-VL-8B-Instruct", False)
