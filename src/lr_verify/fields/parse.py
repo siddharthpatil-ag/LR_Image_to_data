@@ -95,6 +95,16 @@ def norm_lr(value: Any) -> str:
     return re.sub(r"[^0-9A-Z]", "", ascii_digits(value).upper())
 
 
+# AgroStar / ULink package and invoice codes ('UIMHP2-27-7743'): printed on our own invoice and in
+# chat screenshots, never an LR number (2026-10-29 run: 8B returned one from a WhatsApp screenshot;
+# the system also holds them in lr_number, e.g. 'UICTR1-27-4430')
+_OWN_CODE = re.compile(r"UI[A-Z]{3}\d{1,2}\s*-?\s*\d{2}\s*-?\s*\d{3,}")
+
+
+def is_own_code(value: Any) -> bool:
+    return bool(value) and bool(_OWN_CODE.search(ascii_digits(value).upper()))
+
+
 def lr_digits(value: Any) -> str:
     """The longest run of digits (system values like 'Nitin Road Lines -43978' -> '43978')."""
     runs = re.findall(r"\d+", ascii_digits(value))
@@ -136,10 +146,15 @@ FIELD_KEYS = ("lr_number", "lr_date", "boxes", "freight", "other_charges", "tota
 def clean_reading(data: dict[str, Any] | None) -> dict[str, Any]:
     """Model JSON -> typed values the report and the scoring use."""
     data = data or {}
+    lr_raw = data.get("lr_number")
+    own_code = is_own_code(lr_raw)
+    if own_code:
+        lr_raw = None
     out: dict[str, Any] = {
         "is_lorry_receipt": data.get("is_lorry_receipt"),
-        "lr_number_raw": data.get("lr_number"),
-        "lr_number": norm_lr(data.get("lr_number")) or None,
+        "lr_number_raw": lr_raw,
+        "lr_number": norm_lr(lr_raw) or None,
+        "own_code_as_lr": own_code,
         "lr_date_raw": data.get("lr_date"),
         "lr_date": parse_date(data.get("lr_date")),
         "boxes": parse_count(data.get("boxes")),
@@ -172,7 +187,7 @@ def score_lr(read: Any, system: Any) -> str:
     System values look like '16868', 'GNT/5802', 'BLY95445-3', 'FOUR WAY TRANS 101923' or
     only a transporter name ('Maharaj Transport' = no LR number in the system)."""
     sys_norm, sys_digits = norm_lr(system), lr_digits(system)
-    if not sys_digits:
+    if not sys_digits or is_own_code(system):
         return "no_system"
     if not norm_lr(read):
         return "not_read"
@@ -239,6 +254,8 @@ def merge_readings(main: dict[str, Any], fallback: dict[str, Any] | None,
         for key in ("lr_amount", "total_amount", "total_amount_raw", "freight", "other_charges", "sum_check"):
             final[key] = fb.get(key)
         final["amount_source"] = fallback_name
+    if fb.get("is_lorry_receipt") is False and not final.get("lr_number") and final.get("lr_amount") is None:
+        final["is_lorry_receipt"] = False                      # main read nothing, fallback says no LR
 
     both_lr = main.get("lr_number") and fb.get("lr_number")
     if both_lr and lr_digits(main["lr_number"]) == lr_digits(fb["lr_number"]):

@@ -367,6 +367,8 @@ def _note(res: dict, rd: dict) -> str:
         notes.append("answer cut off, fields salvaged")
     if rd.get("is_lorry_receipt") is False:
         notes.append("model says: not an LR")
+    if rd.get("own_code_as_lr"):
+        notes.append("LR No was an AgroStar package / invoice code - dropped")
     return "; ".join(notes)
 
 

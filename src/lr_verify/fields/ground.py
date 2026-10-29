@@ -54,6 +54,8 @@ def reason(r: pd.Series) -> str:
     if act == "Check amount":
         word = "higher" if (diff or 0) > 0 else "lower"
         extra = " - LR may cover other manifests" if "x system" in amt else ""
+        if lr == "one digit off":
+            extra += f"; LR number also differs by one digit (photo {p_lr}, system {s_lr})"
         return f"LR amount {_rs(r['Photo LR Amount'])} is {_rs(abs(diff or 0))} {word} than {ref_name} {_rs(ref)}{extra}"
     if act == "Fill LR number":
         return f"No LR number in system - photo shows {p_lr}"
@@ -83,6 +85,14 @@ def reason(r: pd.Series) -> str:
     return "OK - LR number and amount match"
 
 
+def _system_lr(value: Any, check: str) -> Any:
+    """The system often holds a transporter name or a package code instead of an LR number:
+    say so, so the reviewer does not read 'Nikoshe Transport' as the LR number."""
+    if check == "missing in system":
+        return "not filled" if _blank(value) else f"not filled ({str(value).strip()})"
+    return value
+
+
 def lr_sheet(checks: pd.DataFrame, full: pd.DataFrame) -> pd.DataFrame:
     pk = full.set_index("manifest_id")
     get = lambda mid, col: pk.at[mid, col] if (col in pk.columns and mid in pk.index) else None  # noqa: E731
@@ -95,7 +105,7 @@ def lr_sheet(checks: pd.DataFrame, full: pd.DataFrame) -> pd.DataFrame:
         "Manifest ID": checks["manifest_id"],
         "Transporter": checks["transport_name"],
         "Dispatch date": checks["dispatch_on"],
-        "LR No (system)": checks["System LR No"],
+        "LR No (system)": [_system_lr(v, c) for v, c in zip(checks["System LR No"], checks["LR No check"])],
         "LR No (on photo)": checks["Photo LR No"],
         "LR Amount (on photo)": checks["Photo LR Amount"],
         "Freight (system)": checks["System Freight"],

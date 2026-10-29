@@ -29,10 +29,12 @@ from .parse import is_degenerate, parse_json_answer
 log = logging.getLogger(__name__)
 
 # bump when PROMPT changes: cached answers of an older prompt are read again
-PROMPT_VERSION = 3
+PROMPT_VERSION = 4
 
 PROMPT = """This photo should be an Indian Lorry Receipt (LR / bilty / GR / GC note / consignment note) issued by a road transporter. Most numbers on it are handwritten.
 Read ONLY the transporter's receipt. The photo often also shows other papers - a ULink / AgroStar tax invoice, an e-way bill, a keyboard, other slips: ignore them completely. Never take the invoice grand total, the declared / goods / invoice value, the weight, a phone number or a circled side note as an amount.
+Amounts come ONLY from the freight / किराया / भाड़ा / hamali / total column or boxes. A number written in the goods description (माल का विवरण / said to contain) or weight column is NOT an amount, even if it looks like one. If the freight and total boxes are empty, use null.
+A code like "UIMHP2-27-7743" (UI + letters + digits) is an AgroStar order / invoice code, never the lr_number. A chat or screen screenshot is not a lorry receipt.
 Return ONE JSON object with exactly these keys:
 {
   "is_lorry_receipt": true|false,        // false for a tax invoice, e-way bill or any other document

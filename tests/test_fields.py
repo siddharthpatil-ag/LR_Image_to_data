@@ -318,5 +318,35 @@ def test_ground_team_workbook(tmp_path):
     assert lrs.loc[1, "Action"] == "Check amount" and lrs.loc[1, "Package IDs"] == "PKG-1, PKG-2"
     assert lrs.loc[1, "Reason"] == "LR amount Rs 490 is Rs 300 lower than system freight Rs 790"
     assert lrs.loc[2, "Reason"] == "No LR number in system - photo shows 77"
+    assert lrs.loc[2, "LR No (system)"] == "not filled"
     assert list(xl["Packages"]["Package ID"]) == ["PKG-1", "PKG-2", "PKG-3"]
     assert xl["Summary"].iloc[-1]["To act on"] == 2
+
+
+def test_agrostar_codes_are_never_lr_numbers():
+    """2026-10-29 run: the 8B read 'LR No UIMHP2-27-7743' off a WhatsApp screenshot, and the
+    system had the package code 'UICTR1-27-4430' as its LR number."""
+    from lr_verify.fields.parse import is_own_code, merge_readings
+
+    assert is_own_code("LR No UIMHP2-27-7743") and is_own_code("uictr1 27 4430")
+    assert not is_own_code("GNT/2670") and not is_own_code("BRY6846-2") and not is_own_code(None)
+    rd = clean_reading({"is_lorry_receipt": True, "lr_number": "LR No UIMHP2-27-7743"})
+    assert rd["lr_number"] is None and rd["lr_number_raw"] is None and rd["own_code_as_lr"]
+    assert score_lr("4430", "UICTR1-27-4430") == "no_system"
+    # the main model read nothing usable and the fallback says "not an LR" -> not an LR
+    final = merge_readings(rd, clean_reading({"is_lorry_receipt": False}))
+    assert final["is_lorry_receipt"] is False
+    # ... but a fallback "not an LR" does not overrule a main reading that found values
+    found = clean_reading({"is_lorry_receipt": True, "lr_number": "15040", "total_amount": "480"})
+    assert merge_readings(found, clean_reading({"is_lorry_receipt": False}))["is_lorry_receipt"] is True
+
+
+def test_reason_mentions_lr_digit_when_amount_differs():
+    from lr_verify.fields.ground import reason
+
+    r = pd.Series({"Action": "Check amount", "Photo check": "ok", "LR No check": "one digit off",
+                   "Amount check": "LR lower", "Photo LR No": "10126", "System LR No": "10128",
+                   "Manifests on this LR": 1, "Difference (Rs)": -300.0, "Group Freight": None,
+                   "System Freight": 2120.0, "System CN": None, "Photo LR Amount": 1820.0})
+    assert reason(r) == ("LR amount Rs 1,820 is Rs 300 lower than system freight Rs 2,120; "
+                         "LR number also differs by one digit (photo 10126, system 10128)")
