@@ -22,8 +22,46 @@ import pandas as pd
 
 from .parse import lr_digits
 
-ACTIONS = ["Re-upload photo", "Check LR number", "Check amount", "Fill LR number", "Review", "OK"]
-REVIEW_COLUMNS = ["Correct LR No", "Correct Amount", "Reviewer Note"]
+ACTIONS = ["Re-upload photo", "Check LR number", "Check amount", "Check transporter", "Fill LR number",
+           "Review", "OK"]
+REVIEW_COLUMNS = ["Correct LR No", "Correct Amount", "Correct Transporter", "Reviewer Note"]
+
+# Adherence = did the ground team put the photo's information into the system?
+# Each part earns its weight when met; a part the model could not read is left out and the score is
+# scaled to 100 over the parts that were checked. A bad photo (not an LR / missing / unreadable) = 0.
+DEFAULT_WEIGHTS = {"amount": 40.0, "lr_no": 30.0, "transporter": 30.0}
+LR_CREDIT = {"match": 1.0, "one digit off": 0.5, "different": 0.0, "missing in system": 0.0}
+NAME_CREDIT = {"match": 1.0, "close": 0.5, "different": 0.0, "no system name": 0.0}
+
+
+def amount_credit(verdict: str, diff: float | None, ref: float | None,
+                  small_pct: float = 10.0, small_rs: float = 50.0) -> float | None:
+    """1 = system amount agrees with the LR (within the Rs 50 / 10% band), 0 = not, None = not checked."""
+    if verdict in ("not read", "doubtful reading"):
+        return None                                            # the model's problem, not the ground team's
+    if verdict == "no system amount":
+        return 0.0                                             # neither freight nor CN entered
+    if verdict.startswith(("LR higher", "LR lower")):
+        if diff is None:
+            return 0.0
+        return 1.0 if abs(diff) <= small_rs or (ref and abs(diff) / ref * 100 <= small_pct) else 0.0
+    return 1.0                                                 # match / covers N / adds charges / other line
+
+
+def adherence(photo: str, lr: str, amt_credit: float | None, name: str,
+              weights: dict[str, float] | None = None) -> dict[str, Any]:
+    w = {**DEFAULT_WEIGHTS, **(weights or {})}
+    if photo != "ok":
+        parts = {"amount": 0.0, "lr_no": 0.0, "transporter": 0.0}
+    else:
+        parts = {"amount": amt_credit, "lr_no": LR_CREDIT.get(lr), "transporter": NAME_CREDIT.get(name)}
+    checked = {k: v for k, v in parts.items() if v is not None}
+    total_w = sum(w[k] for k in checked)
+    score = round(sum(w[k] * v for k, v in checked.items()) / total_w * 100, 1) if total_w else None
+    pts = lambda k: None if parts[k] is None else round(w[k] * parts[k], 1)  # noqa: E731
+    return {"Amount points": pts("amount"), "LR No points": pts("lr_no"),
+            "Transporter points": pts("transporter"), "Adherence %": score,
+            "Parts checked": "+".join({"amount": "Amt", "lr_no": "LR", "transporter": "Name"}[k] for k in checked)}
 
 
 def _num(value: Any) -> float | None:
@@ -148,7 +186,7 @@ def amount_check(lr_amount: Any, lr_freight: Any, freight: Any, cn: Any, n: int,
 
 
 def action(photo: str, lr: str, amount: str, diff: float | None, ref: float | None,
-           flags: list[str], small_pct: float = 10.0, small_rs: float = 50.0) -> str:
+           flags: list[str], small_pct: float = 10.0, small_rs: float = 50.0, name: str = "match") -> str:
     if photo != "ok":
         return "Re-upload photo"
     if lr == "different":
@@ -158,9 +196,11 @@ def action(photo: str, lr: str, amount: str, diff: float | None, ref: float | No
         small = abs(diff) <= small_rs or (ref and abs(diff) / ref * 100 <= small_pct)
         if not small:
             return "Check amount"
+    if name in ("different", "no system name"):
+        return "Check transporter"
     if lr == "missing in system":
         return "Fill LR number"
-    if lr in ("one digit off", "not read") or differs or "disagree" in flags \
+    if lr in ("one digit off", "not read") or differs or "disagree" in flags or name == "close" \
             or amount in ("not read", "doubtful reading", "system amount is on the LR (another line)"):
         return "Review"
     return "OK"
@@ -176,9 +216,15 @@ def photo_check(row: pd.Series) -> str:
     return "ok"
 
 
-def build_checks(report: pd.DataFrame, full: pd.DataFrame, settings=None) -> pd.DataFrame:
-    """The ops sheet: one row per manifest read, photo values next to system values + Action."""
+def build_checks(report: pd.DataFrame, full: pd.DataFrame, settings=None, names=None) -> pd.DataFrame:
+    """The ops sheet: one row per manifest read, photo values next to system values + Action.
+
+    `names` = a NameChecker (built from settings when None)."""
     get = (lambda k, d: settings.get(k, d)) if settings is not None else (lambda k, d: d)  # noqa: E731
+    if names is None:
+        from .name_check import NameChecker
+        names = NameChecker(settings)
+    weights = get("fields.adherence.weights", None)
     tol = float(get("fields.match.amount_tolerance_rs", 1.0))
     window = int(get("fields.match.window_days", 3))
     small_pct = float(get("fields.match.small_difference_pct", 10.0))
@@ -205,12 +251,17 @@ def build_checks(report: pd.DataFrame, full: pd.DataFrame, settings=None) -> pd.
                                  lr_other=r.get("Final | Other charges"), lr_number=r.get("Final | LR No"),
                                  doubtful_ratio=float(get("fields.match.doubtful_ratio", 20.0)))
         ref = _num(g["group_freight"]) if (g is not None and n > 1) else _num(r.get("freight_amount"))
+        ref = ref or _num(r.get("cn_amount"))
         flags = [str(r.get("Final | LR No confidence")), str(r.get("Final | Amount confidence"))]
+        name, name_score, photo_name = names.check(r.get("Final | Transporter"), r.get("transport_name"))
         rows.append({
             "manifest_id": r["manifest_id"], "fc": r.get("fc"), "state": r.get("state"),
             "transport_name": r.get("transport_name"), "dispatch_on": r.get("dispatch_on"),
-            "Action": action(photo, lr, amt, diff, ref or _num(r.get("cn_amount")), flags, small_pct, small_rs),
+            "Action": action(photo, lr, amt, diff, ref, flags, small_pct, small_rs, name),
             "Photo check": photo,
+            "Photo Transporter": photo_name or r.get("Final | Transporter"),
+            "Transporter check": name, "Name score": name_score,
+            **adherence(photo, lr, amount_credit(amt, diff, ref, small_pct, small_rs), name, weights),
             "System LR No": r.get("lr_number"), "Photo LR No": r.get("Final | LR No"), "LR No check": lr,
             "Photo LR Date": r.get("Final | LR Date"), "Photo Boxes": r.get("Final | Boxes"),
             "System packages": r.get("package_count"),

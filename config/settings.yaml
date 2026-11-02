@@ -124,6 +124,10 @@ fields:
     small_difference_rs: 50            # LR vs system differences up to Rs 50 or 10% -> Review, not Check amount
     small_difference_pct: 10
     doubtful_ratio: 20                 # photo amount 20x above/below system = a misread, goes to Review
+    name_match_score: 85               # transporter on photo vs system (v1 NameMatcher score): >= match
+    name_close_score: 60               # >= close (half points, Review); below = different (Check transporter)
+  adherence:                           # "Adherence" sheet: was the LR entered correctly in the system?
+    weights: {amount: 40, lr_no: 30, transporter: 30}   # = 100; a part not readable is left out
   max_image_side_px: 1600              # handwriting needs pixels; 1600 px ~ 1,900 vision tokens
   retry_image_side_px: 1024            # second try when the answer is garbled ('!!!' fp16 overflow)
   max_new_tokens: 400

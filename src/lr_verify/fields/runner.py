@@ -213,6 +213,8 @@ class FieldsRun:
                 row[p + "LR Date"] = final.get("lr_date") or final.get("lr_date_raw")
                 row[p + "Boxes"] = final.get("boxes")
                 row[p + "Is LR"] = final.get("is_lorry_receipt")
+                row[p + "Transporter"] = (final.get("transporter_name")
+                                          or (readings.get(self.fallback) or {}).get("transporter_name"))
                 row[p + "LR check"] = score_lr(final["lr_number_raw"], r.get("lr_number"))
                 row[p + "Amt vs Freight"] = score_amount(final, r.get("freight_amount"))
                 row[p + "Amt vs CN"] = score_amount(final, r.get("cn_amount"))
@@ -235,6 +237,7 @@ class FieldsRun:
         row[p + "Payment"] = rd["payment_type"]
         row[p + "Is LR"] = rd["is_lorry_receipt"]
         row[p + "Handwritten LR/Amt"] = f"{_yn(rd['lr_number_handwritten'])}/{_yn(rd['amount_handwritten'])}"
+        row[p + "Transporter"] = rd.get("transporter_name")
         row[p + "Consignor"] = rd["consignor"]
         row[p + "Confidence"] = rd["confidence"]
         row[p + "LR check"] = score_lr(rd["lr_number_raw"], r.get("lr_number"))
@@ -325,8 +328,7 @@ class FieldsRun:
                             cell.hyperlink, cell.style = cell.value, "Hyperlink"
             if checks is not None:
                 ws = xl.sheets["LR check"]
-                fills = {"Re-upload photo": "F4B6B6", "Check LR number": "F8CBAD", "Check amount": "FFE699",
-                         "Fill LR number": "BDD7EE", "Review": "E2EFDA"}
+                from .ground import FILLS as fills
                 act_col = next(c for c in ws[1] if c.value == "Action").column_letter
                 for cell in ws[act_col][1:]:
                     if cell.value in fills:

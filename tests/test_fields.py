@@ -313,7 +313,7 @@ def test_ground_team_workbook(tmp_path):
     checks = build_checks(run.build_report(df, results), df)
     path = ground.write(checks, df, tmp_path, "test")
     xl = pd.read_excel(path, sheet_name=None)
-    assert list(xl) == ["Summary", "LR check", "Packages", "How to use"]
+    assert list(xl) == ["Adherence", "Summary", "LR check", "Packages", "How to use"]
     lrs = xl["LR check"].set_index("Manifest ID")
     assert lrs.loc[1, "Action"] == "Check amount" and lrs.loc[1, "Package IDs"] == "PKG-1, PKG-2"
     assert lrs.loc[1, "Reason"] == "LR amount Rs 490 is Rs 300 lower than system freight Rs 790"
@@ -350,3 +350,56 @@ def test_reason_mentions_lr_digit_when_amount_differs():
                    "System Freight": 2120.0, "System CN": None, "Photo LR Amount": 1820.0})
     assert reason(r) == ("LR amount Rs 1,820 is Rs 300 lower than system freight Rs 2,120; "
                          "LR number also differs by one digit (photo 10126, system 10128)")
+
+
+def test_transporter_check_and_adherence(tmp_path):
+    """v2: transporter on the photo vs system, and the 40/30/30 adherence score per LR and state."""
+    from lr_verify.config import Settings
+    from lr_verify.fields import ground
+    from lr_verify.fields.match import adherence, amount_credit, build_checks
+    from lr_verify.fields.name_check import NameChecker
+    from lr_verify.fields.runner import FieldsRun
+
+    names = NameChecker(name_map={"arional transport": "National Transport Company"})
+    assert names.check("Shree Maruti Courier", "B2B-Shree Maruti Courier Services-1234")[0] == "match"
+    assert names.check("Arional Transport", "National Transport Company")[0] == "match"   # hand map
+    assert names.check("Patel Roadways", "Maharaj Transport")[0] == "different"
+    assert names.check("AgroStar (ULink Agritech)", "Maharaj Transport")[0] == "not read"
+    assert names.check(None, "Maharaj Transport")[0] == "not read"
+    assert names.check("Patel Roadways", None)[0] == "no system name"
+
+    assert adherence("ok", "match", 1.0, "match")["Adherence %"] == 100
+    a = adherence("ok", "match", 0.0, "match")
+    assert a["Adherence %"] == 60 and a["Amount points"] == 0 and a["LR No points"] == 30
+    assert adherence("ok", "one digit off", 1.0, "different")["Adherence %"] == 55
+    a = adherence("ok", "match", 1.0, "not read")                  # name unreadable: out of 70, scaled
+    assert a["Adherence %"] == 100 and a["Parts checked"] == "Amt+LR" and a["Transporter points"] is None
+    assert adherence("not an LR", "not read", None, "not read")["Adherence %"] == 0
+    assert amount_credit("LR lower", -30.0, 790.0) == 1.0 and amount_credit("LR lower", -300.0, 790.0) == 0.0
+    assert amount_credit("doubtful reading", 9000.0, 790.0) is None
+    assert amount_credit("no system amount", None, None) == 0.0
+
+    run = FieldsRun(Settings(raw={"paths": {"cache_dir": str(tmp_path)}, "fields": {"fallback_model": "fb"}}),
+                    ["main"])
+    df = pd.DataFrame([
+        {"manifest_id": 1, "fc": "RJ02", "state": "Rajasthan", "transport_name": "Maharaj Transport",
+         "lr_number": "4549", "freight_amount": 790.0, "image_path": "a.jpg"},
+        {"manifest_id": 2, "fc": "MH01", "state": "Maharashtra", "transport_name": "Maharaj Transport",
+         "lr_number": "880", "freight_amount": 500.0, "image_path": "b.jpg"}])
+    results = {"main": {
+        "a.jpg": {"data": {"lr_number": "4549", "total_amount": "790", "transporter_name": "Maharaj Transport"}},
+        "b.jpg": {"data": {"lr_number": "880", "total_amount": "500", "transporter_name": "Patel Roadways"}}}}
+    report = run.build_report(df, results)
+    assert list(report["Final | Transporter"]) == ["Maharaj Transport", "Patel Roadways"]
+    checks = build_checks(report, df, names=names).set_index("manifest_id")
+    assert checks.loc[1, "Action"] == "OK" and checks.loc[1, "Adherence %"] == 100
+    assert checks.loc[2, "Action"] == "Check transporter" and checks.loc[2, "Adherence %"] == 70
+    path = ground.write(checks.reset_index(), df, tmp_path, "t")
+    xl = pd.read_excel(path, sheet_name=None)
+    lrs = xl["LR check"].set_index("Manifest ID")
+    assert lrs.loc[2, "Transporter (on photo)"] == "Patel Roadways"
+    assert lrs.loc[2, "Reason"] == "Transporter on photo 'Patel Roadways' is not system 'Maharaj Transport'"
+    adh = xl["Adherence"].set_index(["State", "FC"])
+    assert adh.loc[("Maharashtra", "All"), "Avg adherence %"] == 70
+    assert adh.loc[("All", "All"), "Avg adherence %"] == 85 and adh.loc[("All", "All"), "LRs 100% correct"] == 1
+    assert adh.loc[("All", "All"), "Transporter met % (30)"] == 50

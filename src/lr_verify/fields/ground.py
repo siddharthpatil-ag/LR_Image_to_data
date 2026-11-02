@@ -1,6 +1,7 @@
 """The ground-team workbook: only what a reviewer needs, one plain reason per LR.
 
     LR_check_<date>.xlsx
+      Adherence  - state-wise score: amount 40 + LR no 30 + transporter 30 = 100
       Summary    - actions per state / FC
       LR check   - one row per LR (manifest): packages, LR no and amount on the photo vs system,
                    Action + Reason, photo link, columns for the reviewer's correction
@@ -19,7 +20,7 @@ import pandas as pd
 from .match import ACTIONS, REVIEW_COLUMNS
 
 FILLS = {"Re-upload photo": "F4B6B6", "Check LR number": "F8CBAD", "Check amount": "FFE699",
-         "Fill LR number": "BDD7EE", "Review": "E2EFDA"}
+         "Check transporter": "D9C3E9", "Fill LR number": "BDD7EE", "Review": "E2EFDA"}
 
 
 def _blank(v: Any) -> bool:
@@ -57,9 +58,15 @@ def reason(r: pd.Series) -> str:
         if lr == "one digit off":
             extra += f"; LR number also differs by one digit (photo {p_lr}, system {s_lr})"
         return f"LR amount {_rs(r['Photo LR Amount'])} is {_rs(abs(diff or 0))} {word} than {ref_name} {_rs(ref)}{extra}"
+    if act == "Check transporter":
+        if r.get("Transporter check") == "no system name":
+            return f"No transporter in system - photo shows {r.get('Photo Transporter')}"
+        return f"Transporter on photo '{r.get('Photo Transporter')}' is not system '{r.get('transport_name')}'"
     if act == "Fill LR number":
         return f"No LR number in system - photo shows {p_lr}"
     doubts = []
+    if r.get("Transporter check") == "close":
+        doubts.append(f"transporter name on photo '{r.get('Photo Transporter')}' only partly matches system")
     if lr == "one digit off":
         doubts.append(f"LR number differs by one digit (photo {p_lr}, system {s_lr})")
     elif lr == "not read":
@@ -103,7 +110,9 @@ def lr_sheet(checks: pd.DataFrame, full: pd.DataFrame) -> pd.DataFrame:
         "FC": checks["fc"],
         "Package IDs": [get(m, "package_codes") for m in checks["manifest_id"]],
         "Manifest ID": checks["manifest_id"],
-        "Transporter": checks["transport_name"],
+        "Transporter (system)": checks["transport_name"],
+        "Transporter (on photo)": checks["Photo Transporter"],
+        "Transporter check": checks["Transporter check"],
         "Dispatch date": checks["dispatch_on"],
         "LR No (system)": [_system_lr(v, c) for v, c in zip(checks["System LR No"], checks["LR No check"])],
         "LR No (on photo)": checks["Photo LR No"],
@@ -112,6 +121,10 @@ def lr_sheet(checks: pd.DataFrame, full: pd.DataFrame) -> pd.DataFrame:
         "CN (system)": checks["System CN"],
         "Difference (Rs)": checks["Difference (Rs)"],
         "Manifests on this LR": checks["Manifests on this LR"],
+        "Adherence %": checks["Adherence %"],
+        "Amount pts (40)": checks["Amount points"],
+        "LR No pts (30)": checks["LR No points"],
+        "Transporter pts (30)": checks["Transporter points"],
         "Boxes (on photo)": checks["Photo Boxes"],
         "Packages (system)": checks["System packages"],
         "LR photo": checks["lr_image_link"],
@@ -130,7 +143,9 @@ def package_sheet(lrs: pd.DataFrame) -> pd.DataFrame:
         for code in codes or [None]:
             rows.append({"Package ID": code, "Manifest ID": r["Manifest ID"], "State": r["State"], "FC": r["FC"],
                          "LR No (system)": r["LR No (system)"], "LR No (on photo)": r["LR No (on photo)"],
-                         "LR Amount (on photo)": r["LR Amount (on photo)"], "Action": r["Action"],
+                         "LR Amount (on photo)": r["LR Amount (on photo)"],
+                         "Transporter (system)": r["Transporter (system)"],
+                         "Transporter (on photo)": r["Transporter (on photo)"], "Action": r["Action"],
                          "Reason": r["Reason"], "LR photo": r["LR photo"]})
     return pd.DataFrame(rows)
 
@@ -147,16 +162,56 @@ def summary_sheet(lrs: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([t, pd.DataFrame([total])], ignore_index=True)
 
 
+def _met(points: pd.Series, weight: float) -> pd.Series:
+    p = pd.to_numeric(points, errors="coerce")
+    return (p >= weight).where(p.notna())                      # NaN = part not checked
+
+
+def adherence_sheet(lrs: pd.DataFrame) -> pd.DataFrame:
+    """State-wise (then FC) adherence: amount 40 + LR no 30 + transporter 30."""
+    d = lrs.assign(_score=pd.to_numeric(lrs["Adherence %"], errors="coerce"),
+                   _amt=_met(lrs["Amount pts (40)"], 40), _lr=_met(lrs["LR No pts (30)"], 30),
+                   _name=_met(lrs["Transporter pts (30)"], 30),
+                   State=lrs["State"].fillna("-"), FC=lrs["FC"].fillna("-"))
+
+    def block(g: pd.DataFrame) -> dict:
+        pct = lambda s: round(s.dropna().astype(float).mean() * 100, 1) if s.notna().any() else None  # noqa: E731
+        scored = g["_score"].dropna()
+        return {"LRs": len(g), "LRs scored": len(scored),
+                "Avg adherence %": round(scored.mean(), 1) if len(scored) else None,
+                "LRs 100% correct": int((scored >= 100).sum()),
+                "100% correct share": round((scored >= 100).mean() * 100, 1) if len(scored) else None,
+                "Amount met % (40)": pct(g["_amt"]), "LR No met % (30)": pct(g["_lr"]),
+                "Transporter met % (30)": pct(g["_name"]),
+                "Bad photo": int((g["Action"] == "Re-upload photo").sum())}
+
+    rows = []
+    for state, gs in d.groupby("State", sort=True):
+        rows.append({"State": state, "FC": "All", **block(gs)})
+        for fc, gf in gs.groupby("FC", sort=True):
+            rows.append({"State": state, "FC": fc, **block(gf)})
+    rows.append({"State": "All", "FC": "All", **block(d)})
+    return pd.DataFrame(rows)
+
+
 HOW_TO = [
     ("Re-upload photo", "The photo is not an LR, is missing or cannot be read. Upload a clear photo of the LR."),
     ("Check LR number", "The LR number on the photo is different from the system. Correct the system or the photo."),
     ("Check amount", "The amount on the LR differs from the system freight / CN by more than Rs 50 and 10%."),
+    ("Check transporter", "The transporter name on the LR is not the transporter in the system. "
+                          "Correct the system (or write the right name in 'Correct Transporter')."),
     ("Fill LR number", "The system has no LR number. Enter the number shown in 'LR No (on photo)'."),
     ("Review", "Small doubt (one digit, small amount difference, hard-to-read photo). Open the photo and confirm."),
     ("OK", "LR number and amount on the photo agree with the system."),
     ("Manifests on this LR", "One LR can cover several manifests; the amount is compared with their total."),
     ("Correct LR No / Correct Amount", "If the value 'on photo' is read wrongly, write the right value here. "
                                        "Reviewed files go to the feedback folder; they teach the model."),
+    ("Adherence %", "How much of the LR is entered correctly in the system: amount 40 + LR number 30 + "
+                    "transporter 30 = 100. One digit off / name partly matching = half points. A part the "
+                    "model could not read is left out and the score is scaled to 100 over the rest. "
+                    "Bad photo (not an LR / missing / unreadable) = 0."),
+    ("Adherence sheet", "Per state and FC: average adherence %, LRs fully correct (100%), and how often each "
+                        "part was met (only LRs where that part could be checked)."),
     ("Reviewer Note", "Anything else, e.g. 'system amount wrong', 'LR belongs to another manifest'."),
 ]
 
@@ -166,10 +221,10 @@ def write(checks: pd.DataFrame, full: pd.DataFrame, folder: Path, stamp: str) ->
 
     lrs = lr_sheet(checks, full)
     path = Path(folder) / f"LR_check_{stamp}.xlsx"
-    sheets = [("Summary", summary_sheet(lrs), "C2"), ("LR check", lrs, "C2"),
+    sheets = [("Adherence", adherence_sheet(lrs), "C2"), ("Summary", summary_sheet(lrs), "C2"), ("LR check", lrs, "C2"),
               ("Packages", package_sheet(lrs), "B2"),
               ("How to use", pd.DataFrame(HOW_TO, columns=["Column / Action", "Meaning"]), None)]
-    widths = {"Reason": 60, "Package IDs": 30, "Transporter": 28, "LR photo": 18, "Meaning": 100,
+    widths = {"Reason": 60, "Package IDs": 30, "Transporter (system)": 28, "Transporter (on photo)": 28, "LR photo": 18, "Meaning": 100,
               "Reviewer Note": 30}
     with pd.ExcelWriter(path, engine="openpyxl") as xl:
         for name, frame, freeze in sheets:
