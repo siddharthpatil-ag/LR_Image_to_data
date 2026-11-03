@@ -65,6 +65,7 @@ class FieldsRun:
         self.fallback = fb if fb and fb != models[0] else None
         self.cache_root = settings.path("paths.cache_dir") / "fields"
         self.orientation: dict[str, dict] = {}
+        self.reviews = None                                    # fields.review.ReviewKnowledge, set by run()
 
     def _cache_file(self, model: str, image_path: Path) -> Path:
         return self.cache_root / model / f"{Path(image_path).stem}.json"
@@ -157,6 +158,12 @@ class FieldsRun:
         from ..data.loader import sample_rows
         from ..ingest.downloader import ImageDownloader
 
+        from . import review
+        self.reviews, learned = review.learn(self.settings)    # ground-team reviews -> knowledge first
+        if learned["workbooks"]:
+            print(f"learned from reviews: {', '.join(learned['workbooks'])}  (labels {learned['labels_total']}, "
+                  f"corrections {learned['corrections']}, photo names {learned['photo_names']}, "
+                  f"aliases {learned['aliases']})")
         full = df                                              # every manifest: LR group totals
         if sample:
             df = sample_rows(df, sample, max_size=max(sample, 1), stratify_by="fc", seed=seed)
@@ -166,7 +173,7 @@ class FieldsRun:
         checks = None
         if "Final | LR No" in report.columns:
             from .match import build_checks
-            checks = build_checks(report, full, self.settings)
+            checks = build_checks(report, full, self.settings, reviews=self.reviews)
         path = self.write(report, self.summary(report), checks)
         if checks is not None:                                 # the reviewers' file, next to the detail
             from . import ground
@@ -225,8 +232,28 @@ class FieldsRun:
                 secs = [res.get("seconds") for m in (main, self.fallback)
                         for res in [results.get(m, {}).get(r.get("image_path"))] if res and res.get("seconds")]
                 row[p + "Seconds"] = round(sum(secs), 1) if secs else None
+                self._apply_correction(row, r)
             rows.append(row)
         return pd.DataFrame(rows)
+
+    def _apply_correction(self, row: dict, r: pd.Series) -> None:
+        """A reviewer already corrected this manifest ('Photo read wrong'): use the true values."""
+        fix = self.reviews.correction(r.get("manifest_id")) if self.reviews is not None else None
+        if not fix:
+            return
+        p = "Final | "
+        if fix["lr_no"]:
+            row[p + "LR No"], row[p + "LR No from"], row[p + "LR No confidence"] = fix["lr_no"], "reviewer", "reviewer"
+            row[p + "LR check"] = score_lr(fix["lr_no"], r.get("lr_number"))
+        if fix["amount"] is not None:
+            row[p + "LR Amount"], row[p + "Amount from"] = fix["amount"], "reviewer"
+            row[p + "Amount confidence"] = "reviewer"
+            rd = {"lr_amount": fix["amount"]}
+            row[p + "Amt vs Freight"] = score_amount(rd, r.get("freight_amount"))
+            row[p + "Amt vs CN"] = score_amount(rd, r.get("cn_amount"))
+        if fix["transporter"]:
+            row[p + "Transporter"] = fix["transporter"]
+        row[p + "Is LR"] = True                                # the reviewer read an LR on it
 
     @staticmethod
     def _columns(row: dict, p: str, rd: dict, res: dict, r: pd.Series) -> None:
@@ -398,8 +425,11 @@ def _legend() -> pd.DataFrame:
                                            "LR number within 3 days); the LR amount is compared with their total"),
         ("LR check: Amount check", "match | match (LR covers N manifests) | freight matches, LR adds charges "
                                    "(hamali etc.) | LR higher / LR lower by 'Difference (Rs)'"),
+        ("LR check: Verdict", "the reviewer's verdict (System wrong - fixed / Photo read wrong / Flag not "
+                              "needed); learned at the start of the next run (fields/review.py)"),
         ("LR check: Correct LR No / Correct Amount", "fill in when the photo reading is wrong: these become the "
                                                      "training labels for our own model"),
+        ("Final | ... from = reviewer", "a reviewer corrected this manifest earlier; their value is used"),
         ("Final | Second reader used", "yes = the 4B re-read this photo because the 8B left the LR number or "
                                        "amount empty or rated its answer low"),
         ("Final | ... confidence", "agreed = both models read the same; disagree = both read, different values "

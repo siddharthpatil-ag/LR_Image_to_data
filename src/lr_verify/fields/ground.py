@@ -86,6 +86,10 @@ def reason(r: pd.Series) -> str:
         doubts.append("photo hard to read - two readings differ")
     if act == "Review":
         return "; ".join(doubts) or "check photo"
+    if r.get("Accepted by reviewer") is True:
+        return "OK - a reviewer marked this flag 'Flag not needed' earlier"
+    if "reviewer" in (str(r.get("LR No confidence")), str(r.get("Amount confidence"))):
+        return "OK - with the value a reviewer corrected earlier"
     if amt == "freight matches, LR adds charges":
         return f"OK - LR freight matches; LR total adds charges of {_rs(diff)}"
     if amt.startswith("match (LR covers"):
@@ -297,6 +301,12 @@ def adherence_sheet(lrs: pd.DataFrame) -> pd.DataFrame:
 
 
 HOW_TO = [
+    ("Verdict (dropdown)", "Pick one for every LR you checked. 'System wrong - fixed' = the flag was right and "
+                           "the system entry is corrected. 'Photo read wrong' = the model misread the photo: "
+                           "write the right value in Correct LR No / Correct Amount / Correct Transporter. "
+                           "'Flag not needed' = photo and system are both fine (e.g. same company under another "
+                           "name). Save the file as .xlsx in the Drive feedback folder (or leave it in output): "
+                           "the next run learns from it."),
     ("Re-upload photo", "The photo is not an LR, is missing or cannot be read. Upload a clear photo of the LR."),
     ("Check LR number", "The LR number on the photo is different from the system. Correct the system or the photo."),
     ("Check amount", "The amount on the LR differs from the system freight / CN by more than Rs 50 and 10%."),
@@ -332,7 +342,7 @@ def write(checks: pd.DataFrame, full: pd.DataFrame, folder: Path, stamp: str) ->
               ("LR check", lrs, "C2"),
               ("Packages", package_sheet(lrs), "B2"),
               ("How to use", pd.DataFrame(HOW_TO, columns=["Column / Action", "Meaning"]), None)]
-    widths = {"Reason": 60, "Package IDs": 30, "Transporter (system)": 28, "Transporter (on photo)": 28, "LR photo": 18, "Meaning": 100,
+    widths = {"Verdict": 22, "Reason": 60, "Package IDs": 30, "Transporter (system)": 28, "Transporter (on photo)": 28, "LR photo": 18, "Meaning": 100,
               "Reviewer Note": 30}
     with pd.ExcelWriter(path, engine="openpyxl") as xl:
         for name, frame, freeze in sheets:
@@ -361,4 +371,13 @@ def write(checks: pd.DataFrame, full: pd.DataFrame, folder: Path, stamp: str) ->
                         c.alignment = Alignment(wrap_text=True, vertical="top")
                 elif cell.value in REVIEW_COLUMNS:
                     cell.fill = PatternFill("solid", fgColor="FFF2CC")
+                if cell.value == "Verdict" and name == "LR check":
+                    from openpyxl.worksheet.datavalidation import DataValidation
+
+                    from .review import VERDICTS
+                    dv = DataValidation(type="list", formula1='"' + ",".join(VERDICTS) + '"', allow_blank=True,
+                                        showErrorMessage=True, errorTitle="Verdict",
+                                        error="Pick a verdict from the list")
+                    ws.add_data_validation(dv)
+                    dv.add(f"{cell.column_letter}2:{cell.column_letter}{max(ws.max_row, 2)}")
     return path

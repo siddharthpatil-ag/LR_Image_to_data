@@ -86,7 +86,9 @@ class Trainer:
         done = set()
         if self.ledger_path.exists():
             done = {ln.strip() for ln in self.ledger_path.read_text(encoding="utf-8").splitlines() if ln.strip()}
-        books = sorted(p for p in self.feedback_dir.glob("*.xlsx") if not p.name.startswith("~$"))
+        from ..fields.review import is_v2_review          # v2 reviews are learned by fields/review.py
+        books = sorted(p for p in self.feedback_dir.glob("*.xlsx")
+                       if not p.name.startswith("~$") and not is_v2_review(p))
         return [p for p in books if p.name not in done]
 
     def learn_all(self, max_batch: int = MAX_BATCH) -> list[dict]:

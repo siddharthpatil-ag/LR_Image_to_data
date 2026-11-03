@@ -39,7 +39,8 @@ def load_name_map(path: Path | None) -> dict[str, str]:
 
 
 class NameChecker:
-    def __init__(self, settings=None, matcher=None, memory=None, name_map: dict[str, str] | None = None):
+    def __init__(self, settings=None, matcher=None, memory=None, name_map: dict[str, str] | None = None,
+                 reviews=None):
         get = (lambda k, d: settings.get(k, d)) if settings is not None else (lambda k, d: d)  # noqa: E731
         if matcher is None:
             from ..match.fuzzy import NameMatcher
@@ -56,7 +57,9 @@ class NameChecker:
         self.memory = memory
         if name_map is None and settings is not None:
             name_map = load_name_map(Path(settings.root) / "config" / "photo_transporter_names.csv")
-        self.name_map = name_map or {}
+        # learned from ground-team reviews (fields/review.py); hand-checked config entries win
+        self.reviews = reviews
+        self.name_map = {**(reviews.name_map if reviews is not None else {}), **(name_map or {})}
 
     def photo_name(self, raw: Any) -> str | None:
         """The photo name to compare: hand-mapped spelling, or None when it is not a transporter."""
@@ -78,6 +81,8 @@ class NameChecker:
         if _blank(system_name):
             return "no system name", None, name
         system = str(system_name)
+        if self.reviews is not None and self.reviews.is_alias(system, name):
+            return "match", 100.0, name
         if self.memory is not None:
             if self.memory.is_negative(system, name):
                 return "different", 0.0, name

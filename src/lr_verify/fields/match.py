@@ -24,7 +24,7 @@ from .parse import lr_digits
 
 ACTIONS = ["Re-upload photo", "Check LR number", "Check amount", "Check transporter", "Fill LR number",
            "Review", "OK"]
-REVIEW_COLUMNS = ["Correct LR No", "Correct Amount", "Correct Transporter", "Reviewer Note"]
+REVIEW_COLUMNS = ["Verdict", "Correct LR No", "Correct Amount", "Correct Transporter", "Reviewer Note"]
 
 # Adherence = did the ground team put the photo's information into the system?
 # Each part earns its weight when met; a part the model could not read is left out and the score is
@@ -216,14 +216,28 @@ def photo_check(row: pd.Series) -> str:
     return "ok"
 
 
-def build_checks(report: pd.DataFrame, full: pd.DataFrame, settings=None, names=None) -> pd.DataFrame:
+def accept_flag(accepted: str, lr: str, amount: str, diff: float | None, name: str) -> tuple:
+    """A reviewer said 'Flag not needed' for this Action earlier: that part counts as fine."""
+    if accepted in ("Check LR number", "Fill LR number", "Review") and lr in ("different", "one digit off",
+                                                                             "missing in system"):
+        lr = "match"
+    if accepted in ("Check amount", "Review") and (amount.startswith(("LR higher", "LR lower")) or amount in (
+            "doubtful reading", "system amount is on the LR (another line)")):
+        amount, diff = "match (accepted by reviewer)", 0.0
+    if accepted in ("Check transporter", "Review") and name in ("different", "close", "no system name"):
+        name = "match"
+    return lr, amount, diff, name
+
+
+def build_checks(report: pd.DataFrame, full: pd.DataFrame, settings=None, names=None,
+                 reviews=None) -> pd.DataFrame:
     """The ops sheet: one row per manifest read, photo values next to system values + Action.
 
-    `names` = a NameChecker (built from settings when None)."""
+    `names` = a NameChecker (built from settings when None); `reviews` = fields.review.ReviewKnowledge."""
     get = (lambda k, d: settings.get(k, d)) if settings is not None else (lambda k, d: d)  # noqa: E731
     if names is None:
         from .name_check import NameChecker
-        names = NameChecker(settings)
+        names = NameChecker(settings, reviews=reviews)
     weights = get("fields.adherence.weights", None)
     tol = float(get("fields.match.amount_tolerance_rs", 1.0))
     window = int(get("fields.match.window_days", 3))
@@ -254,11 +268,18 @@ def build_checks(report: pd.DataFrame, full: pd.DataFrame, settings=None, names=
         ref = ref or _num(r.get("cn_amount"))
         flags = [str(r.get("Final | LR No confidence")), str(r.get("Final | Amount confidence"))]
         name, name_score, photo_name = names.check(r.get("Final | Transporter"), r.get("transport_name"))
+        accepted = reviews.accepted(r["manifest_id"]) if reviews is not None else None
+        act = action(photo, lr, amt, diff, ref, flags, small_pct, small_rs, name)
+        accepted = accepted if accepted == act else None       # only the same flag as reviewed
+        if accepted:
+            lr, amt, diff, name = accept_flag(accepted, lr, amt, diff, name)
+            flags = []
+            act = action(photo, lr, amt, diff, ref, flags, small_pct, small_rs, name)
         rows.append({
             "manifest_id": r["manifest_id"], "fc": r.get("fc"), "state": r.get("state"),
             "lr_group": g["lr_group"] if g is not None else r["manifest_id"],
             "transport_name": r.get("transport_name"), "dispatch_on": r.get("dispatch_on"),
-            "Action": action(photo, lr, amt, diff, ref, flags, small_pct, small_rs, name),
+            "Action": act, "Accepted by reviewer": bool(accepted),
             "Photo check": photo,
             "Photo Transporter": photo_name or r.get("Final | Transporter"),
             "Transporter check": name, "Name score": name_score,

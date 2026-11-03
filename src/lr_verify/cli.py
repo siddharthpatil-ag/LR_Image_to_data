@@ -97,8 +97,17 @@ def cmd_run(args, settings) -> int:
 def cmd_learn(args, settings) -> int:
     from .learn.trainer import Trainer
 
+    from .fields import review
+
     trainer = Trainer(settings)
     total = 0
+    v2_books = [Path(wb) for wb in (args.workbook or []) if review.is_v2_review(Path(wb))]
+    if not args.workbook or v2_books:                          # v2 ground-team reviews (LR_check_*.xlsx)
+        _, v2 = review.learn(settings, [p.parent for p in v2_books] or None)
+        print("v2 reviews:", json.dumps(v2, ensure_ascii=False))
+        args.workbook = [wb for wb in (args.workbook or []) if Path(wb) not in v2_books] or None
+        if v2_books and not args.workbook:
+            return 0
     if args.workbook:
         summaries = [trainer.learn(Path(wb), Path(args.source) if args.source else None, max_batch=args.max_batch)
                      for wb in args.workbook]

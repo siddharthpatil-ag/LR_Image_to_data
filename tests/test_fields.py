@@ -436,3 +436,65 @@ def test_transporter_check_and_adherence(tmp_path):
     assert adh.loc[("Maharashtra", "All"), "Avg adherence %"] == 70
     assert adh.loc[("All", "All"), "Avg adherence %"] == 85 and adh.loc[("All", "All"), "LRs 100% correct"] == 1
     assert adh.loc[("All", "All"), "Transporter met % (30)"] == 50
+
+
+def test_learn_from_ground_team_verdicts(tmp_path):
+    """Reviewer verdicts in LR_check_*.xlsx -> labels -> the next run uses them."""
+    from openpyxl import load_workbook
+
+    from lr_verify.config import Settings
+    from lr_verify.fields import ground, review
+    from lr_verify.fields.match import build_checks
+    from lr_verify.fields.name_check import NameChecker
+    from lr_verify.fields.runner import FieldsRun
+
+    settings = Settings(raw={"paths": {"cache_dir": str(tmp_path / "cache"), "feedback_dir": str(tmp_path / "fb"),
+                                       "output_dir": str(tmp_path / "out"), "knowledge_dir": str(tmp_path / "k")},
+                             "fields": {"fallback_model": "fb"}})
+    (tmp_path / "out").mkdir()
+    run = FieldsRun(settings, ["main"])
+    df = pd.DataFrame([
+        {"manifest_id": 1, "fc": "RJ02", "state": "RJ", "transport_name": "Maharaj Transport",
+         "lr_number": "4549", "freight_amount": 790.0, "image_path": "a.jpg"},     # amount misread
+        {"manifest_id": 2, "fc": "RJ02", "state": "RJ", "transport_name": "Maharaj Transport",
+         "lr_number": "880", "freight_amount": 500.0, "image_path": "b.jpg"},      # same company, other name
+        {"manifest_id": 3, "fc": "RJ02", "state": "RJ", "transport_name": "Shiv Cargo",
+         "lr_number": "123", "freight_amount": 1000.0, "image_path": "c.jpg"}])    # legit higher LR amount
+    results = {"main": {
+        "a.jpg": {"data": {"lr_number": "4549", "total_amount": "190", "transporter_name": "Maharaj Transport"}},
+        "b.jpg": {"data": {"lr_number": "880", "total_amount": "500", "transporter_name": "MR Logistics"}},
+        "c.jpg": {"data": {"lr_number": "123", "total_amount": "1600", "transporter_name": "Shiv Cargo"}}}}
+    names = NameChecker(name_map={})
+    checks = build_checks(run.build_report(df, results), df, names=names).set_index("manifest_id")
+    assert list(checks.loc[[1, 2, 3], "Action"]) == ["Check amount", "Check transporter", "Check amount"]
+    path = ground.write(checks.reset_index(), df, tmp_path / "out", "20261103_0900")
+
+    wb = load_workbook(path)
+    ws = wb["LR check"]
+    assert any(dv.formula1.startswith('"System wrong') for dv in ws.data_validations.dataValidation)
+    head = {c.value: c.column for c in ws[1]}
+    for row in range(2, ws.max_row + 1):
+        mid = ws.cell(row, head["Manifest ID"]).value
+        v = {1: ("Photo read wrong", {"Correct Amount": 790}), 2: ("Flag not needed", {}),
+             3: ("flag not needed", {"Reviewer Note": "LR has hamali"})}[mid]
+        ws.cell(row, head["Verdict"]).value = v[0]
+        for col, val in v[1].items():
+            ws.cell(row, head[col]).value = val
+    wb.save(path)
+
+    knowledge, summary = review.learn(settings)
+    assert summary["labels_total"] == 3 and summary["corrections"] == 1 and summary["aliases"] == 1
+    assert review.learn(settings)[1]["workbooks"] == []                      # unchanged file: not re-read
+    rep = pd.read_excel(tmp_path / "out" / review.REPORT_FILE, sheet_name="By field").set_index("Field")
+    assert rep.loc["Amount", "Model misread"] == 1 and rep.loc["LR number", "Model misread"] == 0
+
+    run.reviews = knowledge
+    report = run.build_report(df, results)
+    assert report.set_index("manifest_id").loc[1, "Final | Amount from"] == "reviewer"
+    again = build_checks(report, df, names=NameChecker(name_map={}, reviews=knowledge),
+                         reviews=knowledge).set_index("manifest_id")
+    assert list(again.loc[[1, 2, 3], "Action"]) == ["OK", "OK", "OK"]
+    assert again.loc[3, "Accepted by reviewer"] and again.loc[2, "Adherence %"] == 100
+    lrs = ground.lr_sheet(again.reset_index(), df).set_index("Manifest ID")
+    assert lrs.loc[1, "Reason"] == "OK - with the value a reviewer corrected earlier"
+    assert lrs.loc[3, "Reason"] == "OK - a reviewer marked this flag 'Flag not needed' earlier"
