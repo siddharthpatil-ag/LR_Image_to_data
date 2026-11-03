@@ -256,6 +256,7 @@ def build_checks(report: pd.DataFrame, full: pd.DataFrame, settings=None, names=
         name, name_score, photo_name = names.check(r.get("Final | Transporter"), r.get("transport_name"))
         rows.append({
             "manifest_id": r["manifest_id"], "fc": r.get("fc"), "state": r.get("state"),
+            "lr_group": g["lr_group"] if g is not None else r["manifest_id"],
             "transport_name": r.get("transport_name"), "dispatch_on": r.get("dispatch_on"),
             "Action": action(photo, lr, amt, diff, ref, flags, small_pct, small_rs, name),
             "Photo check": photo,

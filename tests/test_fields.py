@@ -320,7 +320,40 @@ def test_ground_team_workbook(tmp_path):
     assert lrs.loc[2, "Reason"] == "No LR number in system - photo shows 77"
     assert lrs.loc[2, "LR No (system)"] == "not filled"
     assert list(xl["Packages"]["Package ID"]) == ["PKG-1", "PKG-2", "PKG-3"]
-    assert xl["Summary"].iloc[-1]["To act on"] == 2
+    summ = xl["Summary"]
+    assert list(summ.columns) == ["State", "Unique packages", "Unique LR", "Name mismatch",
+                                  "LR number mismatch", "Amount mismatch"]
+    assert summ.iloc[-1].to_dict() == {"State": "All", "Unique packages": 3, "Unique LR": 2, "Name mismatch": 0,
+                                       "LR number mismatch": 1, "Amount mismatch": 1}
+
+
+def test_day_wise_master(tmp_path):
+    """Each run adds to the history; a manifest seen again replaces its old row (no double count)."""
+    from lr_verify.fields import ground
+
+    def checks(rows):
+        return pd.DataFrame([{"manifest_id": m, "state": st, "lr_group": g, "dispatch_on": d, "Photo check": ph,
+                              "Transporter check": nm, "LR No check": lr, "Amount points": ap}
+                             for m, st, g, d, ph, nm, lr, ap in rows])
+    full = pd.DataFrame({"manifest_id": [1, 2, 3, 4], "package_codes": ["P1, P2", "P3", "P4", None],
+                         "package_count": [2, 1, 1, 3]})
+    day1 = checks([(1, "MH", 1, "2026-11-01", "ok", "different", "match", 40.0),
+                   (2, "MH", 1, "2026-11-01", "ok", "match", "different", 40.0),   # same LR as 1
+                   (3, "RJ", 3, "2026-11-01", "not an LR", "different", "not read", 0.0)])
+    ground.update_master(ground.lr_flags(checks=day1, full=full), tmp_path, "r1")
+    day2 = checks([(3, "RJ", 3, "2026-11-01", "ok", "match", "match", 40.0),         # re-run fixes manifest 3
+                   (4, "RJ", 4, None, "ok", "match", "missing in system", 0.0)])
+    path = ground.update_master(ground.lr_flags(day2, full, "2026-11-02"), tmp_path, "r2")
+    d = pd.read_excel(path, sheet_name="Day-wise", dtype={"Date": str}).set_index(["Date", "State"])
+    assert d.loc[("2026-11-01", "MH")].to_dict() == {"Unique packages": 3, "Unique LR": 1, "Name mismatch": 1,
+                                                     "LR number mismatch": 1, "Amount mismatch": 0}
+    assert d.loc[("2026-11-01", "RJ"), "Name mismatch"] == 0 and d.loc[("2026-11-01", "All"), "Unique LR"] == 2
+    assert d.loc[("2026-11-02", "RJ")].to_dict() == {"Unique packages": 3, "Unique LR": 1, "Name mismatch": 0,
+                                                     "LR number mismatch": 1, "Amount mismatch": 1}
+    m = pd.read_excel(path, sheet_name="Month-wise").set_index(["Month", "State"])
+    assert m.loc[("2026-11", "RJ"), "Unique LR"] == 2 and m.loc[("All", "All"), "Unique LR"] == 3
+    t = pd.read_excel(path, sheet_name="Trend - Amount mismatch").set_index("State")
+    assert t.loc["RJ", "2026-11-02"] == 1 and list(t.index)[-1] == "All"
 
 
 def test_agrostar_codes_are_never_lr_numbers():

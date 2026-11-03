@@ -2,11 +2,14 @@
 
     LR_check_<date>.xlsx
       Adherence  - state-wise score: amount 40 + LR no 30 + transporter 30 = 100
-      Summary    - actions per state / FC
+      Summary    - per state, plain counts: unique packages, unique LR, name / LR no / amount mismatch
       LR check   - one row per LR (manifest): packages, LR no and amount on the photo vs system,
                    Action + Reason, photo link, columns for the reviewer's correction
       Packages   - one row per package -> its manifest, LR and Action (look up any package)
       How to use - what each Action means
+
+Every run also adds its LRs to LR_check_history.csv and rebuilds LR_check_master.xlsx
+(day-wise and month-wise counts per state + trend sheets) in the same folder.
 
 The full model detail stays in lr_v2_fields_<stamp>.xlsx (for tuning, not for the field).
 """
@@ -150,16 +153,115 @@ def package_sheet(lrs: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def summary_sheet(lrs: pd.DataFrame) -> pd.DataFrame:
-    t = pd.crosstab([lrs["State"].fillna("-"), lrs["FC"].fillna("-")], lrs["Action"]) \
-        .reindex(columns=ACTIONS, fill_value=0)
-    t["LRs"] = t.sum(axis=1)
-    t["To act on"] = t["LRs"] - t["OK"] - t["Review"]
-    t["OK %"] = (t["OK"] / t["LRs"] * 100).round(1)
-    t = t.reset_index()
-    total = {"State": "All", "FC": "All", **{c: int(t[c].sum()) for c in ACTIONS + ["LRs", "To act on"]}}
-    total["OK %"] = round(total["OK"] / total["LRs"] * 100, 1) if total["LRs"] else 0
-    return pd.concat([t, pd.DataFrame([total])], ignore_index=True)
+SUMMARY_COLUMNS = ["Unique packages", "Unique LR", "Name mismatch", "LR number mismatch", "Amount mismatch"]
+NAME_MISMATCH = ("different", "no system name")                # 'close' / 'not read' = not counted
+LR_MISMATCH = ("different", "missing in system")              # 'one digit off' / 'not read' = not counted
+HISTORY_FILE = "LR_check_history.csv"                          # one row per manifest, every run
+MASTER_FILE = "LR_check_master.xlsx"                           # day-wise / month-wise per state
+
+
+def _codes(v: Any) -> list[str]:
+    return [] if _blank(v) else [c.strip() for c in str(v).split(",") if c.strip() and c.strip() != "nan"]
+
+
+def lr_flags(checks: pd.DataFrame, full: pd.DataFrame, run_date: str | None = None) -> pd.DataFrame:
+    """One row per manifest with the three mismatch flags. Bad photos (not an LR / missing /
+    unreadable) are never a mismatch: nothing could be compared. Feeds the Summary and the master."""
+    pk = full.drop_duplicates("manifest_id").set_index("manifest_id")
+    get = lambda mid, col: pk.at[mid, col] if (col in pk.columns and mid in pk.index) else None  # noqa: E731
+    ok = checks["Photo check"] == "ok"
+    amt_pts = pd.to_numeric(checks["Amount points"], errors="coerce")
+    day = pd.to_datetime(checks["dispatch_on"], errors="coerce", utc=True).dt.tz_localize(None).dt.normalize()
+    if run_date:
+        day = day.fillna(pd.Timestamp(run_date))
+    packages = []
+    for mid in checks["manifest_id"]:
+        codes = _codes(get(mid, "package_codes"))
+        if not codes:                                          # no codes in the CSV: one placeholder per box
+            n = pd.to_numeric(get(mid, "package_count"), errors="coerce")
+            codes = [f"{mid}#{i}" for i in range(int(n) if pd.notna(n) and n > 0 else 1)]
+        packages.append(",".join(codes))
+    return pd.DataFrame({
+        "Date": day.dt.strftime("%Y-%m-%d"),
+        "State": checks["state"].fillna("-").astype(str).values,
+        "manifest_id": checks["manifest_id"].astype(str).values,
+        "lr_group": (checks["lr_group"] if "lr_group" in checks.columns else checks["manifest_id"]).astype(str).values,
+        "packages": packages,
+        "name_mismatch": (ok & checks["Transporter check"].isin(NAME_MISMATCH)).values,
+        "lr_mismatch": (ok & checks["LR No check"].isin(LR_MISMATCH)).values,
+        "amount_mismatch": (ok & (amt_pts == 0)).values,
+    })
+
+
+def count_by(flags: pd.DataFrame, keys: list[str], total: bool = True) -> pd.DataFrame:
+    """Absolute counts per key. An LR that covers several manifests is counted once, and is a
+    mismatch when any of its manifests is."""
+    def block(g: pd.DataFrame) -> dict:
+        lr = g.groupby("lr_group")[["name_mismatch", "lr_mismatch", "amount_mismatch"]].any()
+        pkgs = {c for v in g["packages"] for c in _codes(v)}
+        return {"Unique packages": len(pkgs), "Unique LR": len(lr),
+                "Name mismatch": int(lr["name_mismatch"].sum()), "LR number mismatch": int(lr["lr_mismatch"].sum()),
+                "Amount mismatch": int(lr["amount_mismatch"].sum())}
+
+    if flags.empty:
+        return pd.DataFrame(columns=keys + SUMMARY_COLUMNS)
+    rows = [{**dict(zip(keys, k if isinstance(k, tuple) else (k,))), **block(g)}
+            for k, g in flags.groupby(keys, sort=True)]
+    if total:
+        rows.append({**{k: "All" for k in keys}, **block(flags)})
+    return pd.DataFrame(rows, columns=keys + SUMMARY_COLUMNS)
+
+
+def summary_sheet(flags: pd.DataFrame) -> pd.DataFrame:
+    return count_by(flags, ["State"])
+
+
+def update_master(flags: pd.DataFrame, folder: Path, stamp: str) -> Path:
+    """Append this run to the history (a manifest seen again replaces its older row, so re-runs
+    and overlapping CSVs never double count) and rebuild the master workbook from it."""
+    from openpyxl.styles import Alignment, Font
+
+    folder = Path(folder)
+    hist_path = folder / HISTORY_FILE
+    new = flags.assign(run=stamp)
+    if hist_path.exists():
+        old = pd.read_csv(hist_path, dtype=str, keep_default_na=False)
+        for c in ("name_mismatch", "lr_mismatch", "amount_mismatch"):
+            old[c] = old[c].str.lower() == "true"
+        new = pd.concat([old[~old["manifest_id"].isin(set(new["manifest_id"]))], new], ignore_index=True)
+    new = new.sort_values(["Date", "State", "manifest_id"], kind="stable").reset_index(drop=True)
+    new.to_csv(hist_path, index=False, encoding="utf-8")
+
+    daily = count_by(new, ["Date", "State"], total=False)
+    day_all = count_by(new, ["Date"], total=False).assign(State="All")
+    daily = pd.concat([daily, day_all], ignore_index=True)
+    daily["_all"] = daily["State"] == "All"
+    daily = daily.sort_values(["Date", "_all", "State"], kind="stable").drop(columns="_all")
+    monthly = count_by(new.assign(Month=new["Date"].str[:7]), ["Month", "State"])
+    trend = {}
+    for col in ("Name mismatch", "LR number mismatch", "Amount mismatch", "Unique LR"):
+        t = daily.pivot(index="State", columns="Date", values=col).fillna(0).astype(int)
+        trend[col] = t.reindex([s for s in t.index if s != "All"] + ["All"]).reset_index()
+
+    path = folder / MASTER_FILE
+    sheets = [("Day-wise", daily, "C2"), ("Month-wise", monthly, "C2")] + \
+             [(f"Trend - {k}"[:31], v, "B2") for k, v in trend.items()]
+    try:
+        with pd.ExcelWriter(path, engine="openpyxl") as xl:
+            for name, frame, freeze in sheets:
+                frame.to_excel(xl, sheet_name=name, index=False)
+                ws = xl.sheets[name]
+                ws.freeze_panes = freeze
+                if ws.max_row > 1:
+                    ws.auto_filter.ref = ws.dimensions
+                for cell in ws[1]:
+                    cell.font = Font(bold=True)
+                    cell.alignment = Alignment(wrap_text=True, vertical="top")
+                    ws.column_dimensions[cell.column_letter].width = min(max(len(str(cell.value)) + 2, 11), 24)
+    except PermissionError:                                    # open in Excel: history is saved, rebuild next run
+        import logging
+        logging.getLogger(__name__).warning("%s is open - close it; it is rebuilt on the next run", path)
+    return path
 
 
 def _met(points: pd.Series, weight: float) -> pd.Series:
@@ -212,7 +314,12 @@ HOW_TO = [
                     "Bad photo (not an LR / missing / unreadable) = 0."),
     ("Adherence sheet", "Per state and FC: average adherence %, LRs fully correct (100%), and how often each "
                         "part was met (only LRs where that part could be checked)."),
-    ("Reviewer Note", "Anything else, e.g. 'system amount wrong', 'LR belongs to another manifest'."),
+    ("Summary sheet", "Per state, plain counts (no %): unique packages, unique LRs (an LR covering several "
+                      "manifests counts once), and LRs with a transporter name mismatch (different / not in "
+                      "system), LR number mismatch (different / not filled in system) or amount mismatch "
+                      "(differs by more than Rs 50 and 10%, or no amount in system). Bad photos are not "
+                      "counted as mismatches. Day-wise history: LR_check_master.xlsx in the same folder."),
+    ("Reviewer Note","Anything else, e.g. 'system amount wrong', 'LR belongs to another manifest'."),
 ]
 
 
@@ -221,7 +328,8 @@ def write(checks: pd.DataFrame, full: pd.DataFrame, folder: Path, stamp: str) ->
 
     lrs = lr_sheet(checks, full)
     path = Path(folder) / f"LR_check_{stamp}.xlsx"
-    sheets = [("Adherence", adherence_sheet(lrs), "C2"), ("Summary", summary_sheet(lrs), "C2"), ("LR check", lrs, "C2"),
+    sheets = [("Adherence", adherence_sheet(lrs), "C2"), ("Summary", summary_sheet(lr_flags(checks, full)), "B2"),
+              ("LR check", lrs, "C2"),
               ("Packages", package_sheet(lrs), "B2"),
               ("How to use", pd.DataFrame(HOW_TO, columns=["Column / Action", "Meaning"]), None)]
     widths = {"Reason": 60, "Package IDs": 30, "Transporter (system)": 28, "Transporter (on photo)": 28, "LR photo": 18, "Meaning": 100,
