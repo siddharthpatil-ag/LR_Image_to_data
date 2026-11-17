@@ -11,6 +11,13 @@ Drive (marker file .complete), otherwise downloaded from Hugging Face.
 The model is NOT given the system LR number or amount: it must report what is written,
 otherwise it would "find" the expected value.
 
+v3 speed (branch v3-speed, notebooks/LR_v3_speed_colab.ipynb):
+  * shorter answer: the fields no check uses (handwritten flags, amount in words, payment type,
+    consignor / consignee) are no longer asked, and the JSON comes on one line. Writing the
+    answer token by token is most of the ~16 s per photo on the T4.
+  * several photos per generate() call (fields.batch_size): the 4-bit weights are unpacked once
+    per token for the whole batch instead of once per photo.
+
 pip install "transformers>=4.57" accelerate bitsandbytes
 """
 from __future__ import annotations
@@ -29,31 +36,25 @@ from .parse import is_degenerate, parse_json_answer
 log = logging.getLogger(__name__)
 
 # bump when PROMPT changes: cached answers of an older prompt are read again
-PROMPT_VERSION = 4
+PROMPT_VERSION = "v3-short-1"
 
 PROMPT = """This photo should be an Indian Lorry Receipt (LR / bilty / GR / GC note / consignment note) issued by a road transporter. Most numbers on it are handwritten.
 Read ONLY the transporter's receipt. The photo often also shows other papers - a ULink / AgroStar tax invoice, an e-way bill, a keyboard, other slips: ignore them completely. Never take the invoice grand total, the declared / goods / invoice value, the weight, a phone number or a circled side note as an amount.
 Amounts come ONLY from the freight / किराया / भाड़ा / hamali / total column or boxes. A number written in the goods description (माल का विवरण / said to contain) or weight column is NOT an amount, even if it looks like one. If the freight and total boxes are empty, use null.
 A code like "UIMHP2-27-7743" (UI + letters + digits) is an AgroStar order / invoice code, never the lr_number. A chat or screen screenshot is not a lorry receipt.
-Return ONE JSON object with exactly these keys:
+Return ONE JSON object on a single line with exactly these keys:
 {
   "is_lorry_receipt": true|false,        // false for a tax invoice, e-way bill or any other document
   "lr_number": string|null,              // the receipt's own number: "LR No", "G.R. No", "C.N. No", "AWB No", "Docket No", "Bilty No", "बिल्टी नं", "क्रमांक"; often printed (red or black) at the top. NOT the invoice no, e-way bill, phone, GSTIN or vehicle number
-  "lr_number_handwritten": true|false,
   "lr_date": string|null,                // the LR date as written, e.g. "12/10/26"
   "boxes": string|null,                  // number of packages / articles / nag / cartons
   "freight": string|null,                // the freight (भाड़ा / किराया) charge of this receipt as written
   "other_charges": string|null,          // hamali + GC/bilty charge + other charges added together, as written
   "total_amount": string|null,           // the final total / grand total as written (often the last, underlined figure of a small sum like 195 + 50 = 245/-)
-  "amount_handwritten": true|false,
-  "amount_in_words": string|null,
-  "payment_type": "to_pay"|"paid"|"tbb"|null,
-  "consignor": string|null,
-  "consignee": string|null,
   "transporter_name": string|null,
   "confidence": number                   // 0..1, how sure you are of lr_number and total_amount
 }
-Copy numbers exactly as written (keep commas, "/-", "=00"). Use null when a field is missing or unreadable - never guess. JSON only, no markdown."""
+Copy numbers exactly as written (keep commas, "/-", "=00"). Use null when a field is missing or unreadable - never guess. Compact JSON on one line, no comments, no markdown."""
 
 
 class FieldReader:
@@ -67,6 +68,7 @@ class FieldReader:
         self.max_new_tokens = int(settings.get("fields.max_new_tokens", 400))
         self.retry_side = int(settings.get("fields.retry_image_side_px", 1024))
         self.attn = preset.get("attn_implementation") or settings.get("fields.attn_implementation")
+        self.batch_size = max(1, int(settings.get("fields.batch_size", 4) or 1))
         self.models_dir = settings.path("paths.models_dir")
         self._model = None
         self._processor = None
@@ -113,6 +115,9 @@ class FieldReader:
         log.info("loading %s from %s (%s%s)", self.key, path, self.quant, ", saved 4 bit" if prequantised else "")
         self._model = AutoModelForImageTextToText.from_pretrained(path, **kwargs).eval()
         self._processor = AutoProcessor.from_pretrained(path)
+        tok = getattr(self._processor, "tokenizer", None)
+        if tok is not None:
+            tok.padding_side = "left"                            # batched generate() needs left padding
         self.load_seconds = round(time.time() - t0, 1)
         log.info("%s ready in %.0f s", self.key, self.load_seconds)
 
@@ -139,6 +144,70 @@ class FieldReader:
             out = self._model.generate(**inputs, max_new_tokens=self.max_new_tokens, do_sample=False)
         trimmed = out[:, inputs["input_ids"].shape[1]:]
         return self._processor.batch_decode(trimmed, skip_special_tokens=True)[0]
+
+    def _ask_many(self, pil_images: list) -> list[str]:
+        """One generate() call for several photos (left-padded batch)."""
+        import torch
+
+        if len(pil_images) == 1:
+            return [self._ask(pil_images[0])]
+        conversations = [[{"role": "user", "content": [{"type": "image", "image": im},
+                                                       {"type": "text", "text": PROMPT}]}] for im in pil_images]
+        inputs = self._processor.apply_chat_template(
+            conversations, tokenize=True, add_generation_prompt=True, return_dict=True,
+            return_tensors="pt", padding=True).to(self._model.device)
+        with torch.inference_mode():
+            out = self._model.generate(**inputs, max_new_tokens=self.max_new_tokens, do_sample=False)
+        trimmed = out[:, inputs["input_ids"].shape[1]:]
+        return self._processor.batch_decode(trimmed, skip_special_tokens=True)
+
+    def read_many(self, image_paths: list[Path], rotations: list[int] | None = None) -> list[dict[str, Any]]:
+        """read() for several photos with one generate() call. Garbled answers are retried one by
+        one (smaller image, as in read()); out of GPU memory -> the batch is read one by one."""
+        from PIL import Image
+
+        rotations = rotations or [0] * len(image_paths)
+        if self.batch_size <= 1 or len(image_paths) <= 1:
+            return [self.read(Path(p), rotation=r) for p, r in zip(image_paths, rotations)]
+        self.load()
+        t0 = time.time()
+        results, images, slots = [], [], []
+        for p, rot in zip(image_paths, rotations):
+            res: dict[str, Any] = {"model": self.key, "repo": self.repo, "retried": False, "error": None,
+                                   "rotation": rot, "prompt_version": PROMPT_VERSION, "batch": len(image_paths)}
+            try:
+                img, _ = load_image(Path(p), self.max_side, enhance=False)
+                images.append(Image.fromarray(rotate(img, rot)[:, :, ::-1]))
+                slots.append(len(results))
+            except Exception as exc:  # noqa: BLE001
+                res.update(answer=None, data=None, degenerate=False, error=f"{type(exc).__name__}: {exc}")
+            results.append(res)
+        try:
+            answers = self._ask_many(images) if images else []
+        except Exception as exc:  # noqa: BLE001
+            log.warning("batch of %d failed (%s) - reading one by one", len(images), exc)
+            if "out of memory" in str(exc).lower():
+                self.close()
+                self.batch_size = max(1, self.batch_size // 2)  # smaller batches from now on
+                log.warning("batch size lowered to %d", self.batch_size)
+            return [self.read(Path(p), rotation=r) for p, r in zip(image_paths, rotations)]
+        each = round((time.time() - t0) / max(len(images), 1), 1)
+        for i, answer in zip(slots, answers):
+            res = results[i]
+            if is_degenerate(answer):                            # fp16 overflow: single read, smaller image
+                single = self.read(Path(image_paths[i]), rotation=rotations[i])
+                single["batch"] = len(image_paths)
+                results[i] = single
+                continue
+            res["answer"] = answer
+            res["degenerate"] = False
+            res["data"] = parse_json_answer(answer)
+            if res["data"] is None:
+                res["error"] = f"no JSON in answer: {answer[:120]!r}"
+            res["seconds"] = each
+        for res in results:
+            res.setdefault("seconds", each)
+        return results
 
     def read(self, image_path: Path, rotation: int = 0) -> dict[str, Any]:
         """{'answer': model text, 'data': parsed dict | None, 'seconds', 'retried', 'error'}

@@ -531,3 +531,52 @@ def test_amount_is_checked_against_the_lr_amount_entered(tmp_path):
     lrs = ground.lr_sheet(checks, df).set_index("Manifest ID")
     assert lrs.loc[2504315, "LR Amount (system)"] == 1110 and lrs.loc[2504315, "Freight (system)"] == 1710
     assert lrs.loc[2, "Reason"] == "LR amount Rs 1,500 is Rs 600 higher than LR amount entered in system Rs 900"
+
+
+def test_v3_batched_reading_and_compare(tmp_path, monkeypatch):
+    """v3 speed: several photos per generate() call; garbled ones re-read alone; OOM -> one by one."""
+    import json
+
+    from PIL import Image
+
+    from lr_verify.config import Settings
+    from lr_verify.fields import reader as rd
+    from lr_verify.fields.reader import FieldReader
+
+    paths = []
+    for i in range(3):
+        p = tmp_path / f"p{i}.jpg"
+        Image.new("RGB", (60, 40), "white").save(p)
+        paths.append(p)
+    r = FieldReader(Settings(raw={"fields": {"batch_size": 3}, "paths": {"models_dir": str(tmp_path)}}), "x")
+    r._model = object()                                        # load() is a no-op
+    calls = []
+    monkeypatch.setattr(r, "_ask_many", lambda ims: calls.append(len(ims)) or
+                        ['{"lr_number": "11"}', "!!!!!!!!!!!!!!!!!!!!", '{"lr_number": "33"}'])
+    monkeypatch.setattr(r, "read", lambda p, rotation=0: {"data": {"lr_number": "22"}, "seconds": 1.0,
+                                                          "prompt_version": rd.PROMPT_VERSION})
+    out = r.read_many(paths, [0, 0, 0])
+    assert calls == [3] and [o["data"]["lr_number"] for o in out] == ["11", "22", "33"]
+    assert out[0]["batch"] == 3 and out[1]["batch"] == 3
+
+    def oom(ims):
+        raise RuntimeError("CUDA out of memory")
+    monkeypatch.setattr(r, "_ask_many", oom)
+    monkeypatch.setattr(r, "close", lambda: None)
+    out = r.read_many(paths, [0, 0, 0])
+    assert r.batch_size == 1 and [o["data"]["lr_number"] for o in out] == ["22", "22", "22"]
+
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("cmp", "scripts/compare_v3_speed.py")
+    cmp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cmp)
+    for sub, lr, secs in (("v2", "4549", 16.0), ("v3", "4549", 6.0)):
+        (tmp_path / sub).mkdir()
+        for stem, amt in (("a", "790"), ("b", "500")):
+            (tmp_path / sub / f"{stem}.json").write_text(json.dumps(
+                {"data": {"lr_number": lr, "total_amount": amt if (sub, stem) != ("v3", "b") else "50"},
+                 "seconds": secs, "answer": "x" * (300 if sub == "v2" else 120)}), encoding="utf-8")
+    summary, detail = cmp.compare(tmp_path / "v2", tmp_path / "v3")
+    s = dict(zip(summary["Measure"], summary["Value"]))
+    assert s["Photos read by both"] == 2 and s["Amount same %"] == 50 and s["Speed-up"] == 2.67
+    assert detail.iloc[0]["photo"] == "b"                      # differences first

@@ -182,6 +182,8 @@ def cmd_fields(args, settings) -> int:
     try:
         if args.cross_check_all is not None:
             settings.raw.setdefault("fields", {})["cross_check_all"] = args.cross_check_all
+        if getattr(args, "batch_size", None):
+            settings.raw.setdefault("fields", {})["batch_size"] = args.batch_size
         path = FieldsRun(settings, models, fallback=not args.no_fallback).run(
             df, sample=args.sample, use_cache=not args.no_cache, seed=args.seed)
     except ImageServerDown as exc:
@@ -280,6 +282,7 @@ def build_parser() -> argparse.ArgumentParser:
     v.add_argument("--cross-check-all", action=argparse.BooleanOptionalAction, default=None,
                    help="the fallback model reads every photo (confidence 'agreed') / only the empty ones "
                         "(default: fields.cross_check_all)")
+    v.add_argument("--batch-size", type=int, help="photos per GPU call (default: fields.batch_size)")
     v.set_defaults(func=cmd_fields)
 
     w = sub.add_parser("models", help="v2: keep the model weights in Drive and copy them to the local disk")
