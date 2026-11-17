@@ -5,12 +5,15 @@ Reading the photo is the main job; this module is the cross-check that ops act o
     LR No check  : match | one digit off | different | missing in system | not read
     Amount check : match | match (LR covers N manifests) | freight matches, LR adds charges |
                    LR higher / LR lower (+ difference in Rs) | not read | no system amount
+                   The photo amount is compared with the LR amount the team entered at upload
+                   (delivery_shippingmanifest.lorry_amount = CSV system_lr_amount). Only when none
+                   was entered: with the freight (which includes the Rs 10/20/30 per-box extra) / CN.
     Action       : Re-upload photo > Check LR number > Check amount > Fill LR number > Review > OK
 
 One LR often covers several manifests (2026-10 data: 11% of manifests share a photo, 16% share
 an LR number). Manifests are grouped when they share the photo, or have the same FC + transporter
 + LR number (system or read from the photo) within `fields.match.window_days`; the LR amount is
-then compared with the group's freight / CN total. Group totals come from the whole CSV, so a
+then compared with the group's LR amount (or freight / CN) total. Group totals come from the whole CSV, so a
 sampled run still sees the manifests that were not read.
 """
 from __future__ import annotations
@@ -26,42 +29,24 @@ ACTIONS = ["Re-upload photo", "Check LR number", "Check amount", "Check transpor
            "Review", "OK"]
 REVIEW_COLUMNS = ["Verdict", "Correct LR No", "Correct Amount", "Correct Transporter", "Reviewer Note"]
 
-# Adherence = did the ground team put the photo's information into the system?
-# Each part earns its weight when met; a part the model could not read is left out and the score is
-# scaled to 100 over the parts that were checked. A bad photo (not an LR / missing / unreadable) = 0.
-DEFAULT_WEIGHTS = {"amount": 40.0, "lr_no": 30.0, "transporter": 30.0}
-LR_CREDIT = {"match": 1.0, "one digit off": 0.5, "different": 0.0, "missing in system": 0.0}
-NAME_CREDIT = {"match": 1.0, "close": 0.5, "different": 0.0, "no system name": 0.0}
+SOURCE_LR = "LR amount (system)"
+SOURCE_FREIGHT = "freight (no LR amount in system)"
+SOURCE_CN = "CN (no LR amount in system)"
 
 
-def amount_credit(verdict: str, diff: float | None, ref: float | None,
-                  small_pct: float = 10.0, small_rs: float = 50.0) -> float | None:
-    """1 = system amount agrees with the LR (within the Rs 50 / 10% band), 0 = not, None = not checked."""
+def amount_mismatch(verdict: str, diff: float | None, ref: float | None,
+                    small_pct: float = 10.0, small_rs: float = 50.0) -> bool | None:
+    """True = the system amount does not agree with the LR (beyond the Rs 50 / 10% band) or no amount
+    is in the system; None = not checked (amount not readable on the photo)."""
     if verdict in ("not read", "doubtful reading"):
         return None                                            # the model's problem, not the ground team's
     if verdict == "no system amount":
-        return 0.0                                             # neither freight nor CN entered
+        return True
     if verdict.startswith(("LR higher", "LR lower")):
         if diff is None:
-            return 0.0
-        return 1.0 if abs(diff) <= small_rs or (ref and abs(diff) / ref * 100 <= small_pct) else 0.0
-    return 1.0                                                 # match / covers N / adds charges / other line
-
-
-def adherence(photo: str, lr: str, amt_credit: float | None, name: str,
-              weights: dict[str, float] | None = None) -> dict[str, Any]:
-    w = {**DEFAULT_WEIGHTS, **(weights or {})}
-    if photo != "ok":
-        parts = {"amount": 0.0, "lr_no": 0.0, "transporter": 0.0}
-    else:
-        parts = {"amount": amt_credit, "lr_no": LR_CREDIT.get(lr), "transporter": NAME_CREDIT.get(name)}
-    checked = {k: v for k, v in parts.items() if v is not None}
-    total_w = sum(w[k] for k in checked)
-    score = round(sum(w[k] * v for k, v in checked.items()) / total_w * 100, 1) if total_w else None
-    pts = lambda k: None if parts[k] is None else round(w[k] * parts[k], 1)  # noqa: E731
-    return {"Amount points": pts("amount"), "LR No points": pts("lr_no"),
-            "Transporter points": pts("transporter"), "Adherence %": score,
-            "Parts checked": "+".join({"amount": "Amt", "lr_no": "LR", "transporter": "Name"}[k] for k in checked)}
+            return True
+        return not bool(abs(diff) <= small_rs or (ref and abs(diff) / ref * 100 <= small_pct))
+    return False                                               # match / covers N / adds charges / other line
 
 
 def _num(value: Any) -> float | None:
@@ -132,10 +117,13 @@ def assign_groups(full: pd.DataFrame, read_lr: dict | None = None, window_days: 
 
 
 def group_totals(full: pd.DataFrame, groups: pd.Series) -> pd.DataFrame:
-    """Per manifest: manifests in its LR group and the group's freight / CN totals."""
+    """Per manifest: manifests in its LR group and the group's LR amount / freight / CN totals."""
     g = full.assign(lr_group=groups.values)
+    for col in ("system_lr_amount", "freight_amount", "cn_amount"):     # older CSVs lack the LR amount
+        g[col] = pd.to_numeric(g[col], errors="coerce") if col in g.columns else float("nan")
     agg = g.groupby("lr_group").agg(
         group_manifests=("manifest_id", "count"),
+        group_lr_amount=("system_lr_amount", lambda s: s.where(s > 0).sum(min_count=1)),
         group_freight=("freight_amount", lambda s: s.sum(min_count=1)),
         group_cn=("cn_amount", lambda s: s.sum(min_count=1)),
         group_manifest_ids=("manifest_id", lambda s: ", ".join(str(x) for x in sorted(s))))
@@ -147,19 +135,40 @@ def lr_check(score: Any) -> str:
             "not_read": "not read", "no_system": "missing in system"}.get(score, "not read")
 
 
+def _pos(value: Any) -> float | None:
+    f = _num(value)
+    return f if f and f > 0 else None
+
+
+def system_amounts(freight: Any, cn: Any, n: int, group_freight: Any, group_cn: Any,
+                   system_lr: Any = None, group_lr: Any = None) -> tuple[list, list, str]:
+    """(single amounts, group amounts, source) the photo amount is compared with: the LR amount the
+    team entered when there is one, else freight / CN."""
+    if _pos(system_lr) or (n > 1 and _pos(group_lr)):
+        return ([x for x in (_pos(system_lr),) if x],
+                [x for x in (_pos(group_lr),) if x] if n > 1 else [], SOURCE_LR)
+    single = [x for x in (_pos(freight), _pos(cn)) if x]
+    group = [x for x in (_pos(group_freight), _pos(group_cn)) if x] if n > 1 else []
+    return single, group, SOURCE_FREIGHT if (_pos(freight) or (n > 1 and _pos(group_freight))) else SOURCE_CN
+
+
 def amount_check(lr_amount: Any, lr_freight: Any, freight: Any, cn: Any, n: int,
                  group_freight: Any, group_cn: Any, tolerance: float = 1.0,
                  lr_other: Any = None, lr_number: Any = None,
-                 doubtful_ratio: float = 20.0) -> tuple[str, float | None]:
+                 doubtful_ratio: float = 20.0, system_lr: Any = None,
+                 group_lr: Any = None) -> tuple[str, float | None]:
     """(verdict, LR amount minus the system amount it is compared with).
+
+    `system_lr` / `group_lr` = the LR amount the team entered (manifest / LR group). When entered, the
+    photo is compared with that only; freight / CN only when no LR amount is in the system (freight
+    carries the per-box extra, so it is above the entered LR amount on ~15% of LRs).
 
     'doubtful reading' = the photo amount is far too large/small to be this LR's freight: paise read
     as rupees (24570 for 245.70), the tax-invoice total, a phone/LR number. Those go to Review, not
     to ops as an amount difference (2026-10-28 run: 16 of 50 'Check amount' rows were such reads).
     """
     amt, fr_lr, oth_lr = _num(lr_amount), _num(lr_freight), _num(lr_other)
-    single = [x for x in (_num(freight), _num(cn)) if x]
-    group = [x for x in (_num(group_freight), _num(group_cn)) if x] if n > 1 else []
+    single, group, _ = system_amounts(freight, cn, n, group_freight, group_cn, system_lr, group_lr)
     if not amt or (lr_digits(lr_number) and lr_digits(str(int(amt))) == lr_digits(lr_number)):
         return "not read", None                                # 0, or the LR number taken as the amount
     if not single and not group:
@@ -174,7 +183,7 @@ def amount_check(lr_amount: Any, lr_freight: Any, freight: Any, cn: Any, n: int,
             return "freight matches, LR adds charges", round(amt - s, 2)
         if near(oth_lr, s):
             return "system amount is on the LR (another line)", round(amt - s, 2)
-    ref = (group or single)[0]                                 # freight first, CN when no freight
+    ref = (group or single)[0]                                 # LR amount, else freight, else CN
     diff = round(amt - ref, 2)
     if any(near(amt / k, s) for k in (10, 100, 1000) for s in single + group) \
             or amt / ref >= doubtful_ratio or amt / ref <= 1 / doubtful_ratio:
@@ -238,7 +247,6 @@ def build_checks(report: pd.DataFrame, full: pd.DataFrame, settings=None, names=
     if names is None:
         from .name_check import NameChecker
         names = NameChecker(settings, reviews=reviews)
-    weights = get("fields.adherence.weights", None)
     tol = float(get("fields.match.amount_tolerance_rs", 1.0))
     window = int(get("fields.match.window_days", 3))
     small_pct = float(get("fields.match.small_difference_pct", 10.0))
@@ -248,9 +256,8 @@ def build_checks(report: pd.DataFrame, full: pd.DataFrame, settings=None, names=
     full = full.copy()
     if "lr_image_path" not in full.columns:
         full["lr_image_path"] = None
-    for col in ("freight_amount", "cn_amount"):
-        if col not in full.columns:
-            full[col] = None
+    for col in ("system_lr_amount", "freight_amount", "cn_amount"):
+        full[col] = pd.to_numeric(full[col], errors="coerce") if col in full.columns else float("nan")
     groups = group_totals(full, assign_groups(full, read_lr, window)).set_index("manifest_id")
 
     rows = []
@@ -259,13 +266,16 @@ def build_checks(report: pd.DataFrame, full: pd.DataFrame, settings=None, names=
         n = int(g["group_manifests"]) if g is not None else 1
         photo = photo_check(r)
         lr = lr_check(r.get("Final | LR check"))
+        gv = lambda k: g[k] if g is not None else None          # noqa: E731
+        sys_lr = r.get("system_lr_amount")
         amt, diff = amount_check(r.get("Final | LR Amount"), r.get("Final | Freight"), r.get("freight_amount"),
-                                 r.get("cn_amount"), n, g["group_freight"] if g is not None else None,
-                                 g["group_cn"] if g is not None else None, tol,
+                                 r.get("cn_amount"), n, gv("group_freight"), gv("group_cn"), tol,
                                  lr_other=r.get("Final | Other charges"), lr_number=r.get("Final | LR No"),
-                                 doubtful_ratio=float(get("fields.match.doubtful_ratio", 20.0)))
-        ref = _num(g["group_freight"]) if (g is not None and n > 1) else _num(r.get("freight_amount"))
-        ref = ref or _num(r.get("cn_amount"))
+                                 doubtful_ratio=float(get("fields.match.doubtful_ratio", 20.0)),
+                                 system_lr=sys_lr, group_lr=gv("group_lr_amount"))
+        single, group, source = system_amounts(r.get("freight_amount"), r.get("cn_amount"), n, gv("group_freight"),
+                                               gv("group_cn"), sys_lr, gv("group_lr_amount"))
+        ref = (group or single or [None])[0]
         flags = [str(r.get("Final | LR No confidence")), str(r.get("Final | Amount confidence"))]
         name, name_score, photo_name = names.check(r.get("Final | Transporter"), r.get("transport_name"))
         accepted = reviews.accepted(r["manifest_id"]) if reviews is not None else None
@@ -283,14 +293,17 @@ def build_checks(report: pd.DataFrame, full: pd.DataFrame, settings=None, names=
             "Photo check": photo,
             "Photo Transporter": photo_name or r.get("Final | Transporter"),
             "Transporter check": name, "Name score": name_score,
-            **adherence(photo, lr, amount_credit(amt, diff, ref, small_pct, small_rs), name, weights),
+            "Amount mismatch": amount_mismatch(amt, diff, ref, small_pct, small_rs) if photo == "ok" else None,
             "System LR No": r.get("lr_number"), "Photo LR No": r.get("Final | LR No"), "LR No check": lr,
             "Photo LR Date": r.get("Final | LR Date"), "Photo Boxes": r.get("Final | Boxes"),
             "System packages": r.get("package_count"),
             "Photo Freight": r.get("Final | Freight"), "Photo Other charges": r.get("Final | Other charges"),
             "Photo LR Amount": r.get("Final | LR Amount"),
-            "System Freight": r.get("freight_amount"), "System CN": r.get("cn_amount"),
+            "System LR Amount": _pos(sys_lr), "System Freight": r.get("freight_amount"),
+            "System CN": r.get("cn_amount"),
+            "Amount compared with": source, "System amount used": ref,
             "Manifests on this LR": n,
+            "Group LR Amount": g["group_lr_amount"] if g is not None and n > 1 else None,
             "Group Freight": g["group_freight"] if g is not None and n > 1 else None,
             "Group CN": g["group_cn"] if g is not None and n > 1 else None,
             "Group manifests": g["group_manifest_ids"] if g is not None and n > 1 else None,

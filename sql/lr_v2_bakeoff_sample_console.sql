@@ -11,7 +11,7 @@ WITH pkg AS (
   WHERE updated_on >= '2026-01-01'
 ),
 manifest AS (
-  SELECT code, selected_transport_type, lorry_receipt_no, lr_image_url, created_on, updated_on
+  SELECT code, selected_transport_type, lorry_receipt_no, lorry_amount, lr_image_url, created_on, updated_on
   FROM `agrostar-data.prod_db_views.delivery_shippingmanifest`
   WHERE created_on >= '2026-01-01'
 ),
@@ -98,6 +98,7 @@ SELECT
   COUNT(DISTINCT p.order_code)                    AS order_count,
   STRING_AGG(DISTINCT p.store_name, ' | ' LIMIT 5) AS store_names,
   STRING_AGG(p.package_code, ',' ORDER BY p.package_code LIMIT 30) AS package_codes,
+  ANY_VALUE(m.lorry_amount)                       AS system_lr_amount,
   ROUND(SUM(IFNULL(p.freight_charge, 0)), 2)      AS freight_amount,
   ROUND(ANY_VALUE(c.cn_amount), 2)                AS cn_amount,
   ANY_VALUE(c.cn_count)                           AS cn_count,

@@ -41,7 +41,8 @@ SHEET = "LR check"
 _COLS = {"Manifest ID": "manifest_id", "Action": "action", "State": "state", "FC": "fc",
          "Transporter (system)": "system_transporter", "Transporter (on photo)": "photo_transporter",
          "LR No (system)": "system_lr_no", "LR No (on photo)": "photo_lr_no",
-         "LR Amount (on photo)": "photo_amount", "Freight (system)": "system_freight", "CN (system)": "system_cn",
+         "LR Amount (on photo)": "photo_amount", "LR Amount (system)": "system_lr_amount",
+         "Freight (system)": "system_freight", "CN (system)": "system_cn",
          "Verdict": "verdict", "Correct LR No": "correct_lr_no", "Correct Amount": "correct_amount",
          "Correct Transporter": "correct_transporter", "Reviewer Note": "note"}
 
@@ -78,7 +79,7 @@ def is_v2_review(path: Path) -> bool:
         wb = load_workbook(path, read_only=True)
         names = set(wb.sheetnames)
         wb.close()
-        return SHEET in names and "Adherence" in names
+        return SHEET in names and "Packages" in names
     except Exception:  # noqa: BLE001
         return False
 

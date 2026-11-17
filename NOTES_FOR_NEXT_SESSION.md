@@ -1,3 +1,16 @@
+# Update 2026-11-17 - amount checked against the entered LR amount; adherence removed
+- RCA (user, UIMPJ2-27-11287 / manifest 2504315): report showed system 1710 but the team
+  entered 1110 (= photo). We compared with SUM(package.freight_charge), which includes the
+  Rs 10/20/30 per-box extra. The entered amount is `delivery_shippingmanifest.lorry_amount`
+  (not in the BQ view's column list, but queryable). 15-Oct..17-Nov: 14,367 LRs, freight
+  above lorry_amount on 2,093 (never below), lorry_amount empty/0 on 994.
+- Fix: SQL exports `system_lr_amount`; match.py compares the photo with it (group total when an
+  LR covers several manifests - it is usually split per manifest); freight / CN only when empty.
+  LR check sheet: "LR Amount (system)" + "Amount compared with"; freight / CN kept for info.
+- 40/30/30 adherence removed everywhere (Adherence sheet, %/pts columns, settings weights).
+  Summary "Amount mismatch" now comes from match.amount_mismatch.
+- Needs a fresh CSV export (old CSVs have no system_lr_amount -> falls back to freight).
+
 # Update 2026-10-28 - daily mode + model weights in Drive
 - Final 168-LR test of 2026-10-27 never produced a workbook (run stopped); to be re-run.
 - Daily mode (user decision): 8B reads every photo; 4B only when the 8B leaves LR no / amount

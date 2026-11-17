@@ -1,9 +1,9 @@
 """The ground-team workbook: only what a reviewer needs, one plain reason per LR.
 
     LR_check_<date>.xlsx
-      Adherence  - state-wise score: amount 40 + LR no 30 + transporter 30 = 100
       Summary    - per state, plain counts: unique packages, unique LR, name / LR no / amount mismatch
-      LR check   - one row per LR (manifest): packages, LR no and amount on the photo vs system,
+      LR check   - one row per LR (manifest): packages, LR no and amount on the photo vs system
+                   (amount = the LR amount the team entered at upload; freight / CN only if none),
                    Action + Reason, photo link, columns for the reviewer's correction
       Packages   - one row per package -> its manifest, LR and Action (look up any package)
       How to use - what each Action means
@@ -38,15 +38,30 @@ def _rs(v: Any) -> str:
     return f"Rs {f:,.0f}" if f == int(f) else f"Rs {f:,.2f}"
 
 
+def _reference(r: pd.Series, n: int) -> tuple[str, Any]:
+    """(words, amount) of the system amount the LR amount was compared with."""
+    source = str(r.get("Amount compared with") or "")
+    used = r.get("System amount used")
+    if source.startswith("LR amount") and not _blank(used):
+        return (f"LR amount entered on the {n} manifests on this LR" if n > 1 and not _blank(r.get("Group LR Amount"))
+                else "LR amount entered in system"), used
+    if source.startswith("CN") and not _blank(used):
+        return "system CN (no LR amount entered)", used
+    if not _blank(used):
+        return (f"freight of the {n} manifests on this LR (no LR amount entered)" if n > 1 and
+                not _blank(r.get("Group Freight")) else "system freight (no LR amount entered)"), used
+    group = n > 1 and not _blank(r.get("Group Freight"))         # rows built before the LR amount existed
+    if group:
+        return f"freight of the {n} manifests on this LR", r.get("Group Freight")
+    return "system freight", (r["System Freight"] if not _blank(r.get("System Freight")) else r.get("System CN"))
+
+
 def reason(r: pd.Series) -> str:
     """One sentence a reviewer can act on."""
     act, photo, lr, amt = r["Action"], r["Photo check"], r["LR No check"], str(r["Amount check"])
     p_lr, s_lr, n = r["Photo LR No"], r["System LR No"], int(r.get("Manifests on this LR") or 1)
     diff = r.get("Difference (Rs)")
-    group = n > 1 and not _blank(r.get("Group Freight"))
-    ref_name = f"freight of the {n} manifests on this LR" if group else "system freight"
-    ref = r.get("Group Freight") if group else (r["System Freight"] if not _blank(r["System Freight"])
-                                                else r["System CN"])
+    ref_name, ref = _reference(r, n)
     if photo == "not an LR":
         return "Photo is not an LR (invoice / other document) - upload the LR"
     if photo == "photo missing":
@@ -91,11 +106,11 @@ def reason(r: pd.Series) -> str:
     if "reviewer" in (str(r.get("LR No confidence")), str(r.get("Amount confidence"))):
         return "OK - with the value a reviewer corrected earlier"
     if amt == "freight matches, LR adds charges":
-        return f"OK - LR freight matches; LR total adds charges of {_rs(diff)}"
+        return f"OK - LR freight matches the {ref_name}; LR total adds charges of {_rs(diff)}"
     if amt.startswith("match (LR covers"):
         return f"OK - LR amount matches the total of the {n} manifests on this LR"
     if amt == "no system amount":
-        return "OK - LR number matches (no freight / CN in system to compare)"
+        return "OK - LR number matches (no LR amount / freight / CN in system to compare)"
     return "OK - LR number and amount match"
 
 
@@ -124,14 +139,12 @@ def lr_sheet(checks: pd.DataFrame, full: pd.DataFrame) -> pd.DataFrame:
         "LR No (system)": [_system_lr(v, c) for v, c in zip(checks["System LR No"], checks["LR No check"])],
         "LR No (on photo)": checks["Photo LR No"],
         "LR Amount (on photo)": checks["Photo LR Amount"],
+        "LR Amount (system)": checks["System LR Amount"] if "System LR Amount" in checks.columns else None,
+        "Amount compared with": checks["Amount compared with"] if "Amount compared with" in checks.columns else None,
         "Freight (system)": checks["System Freight"],
         "CN (system)": checks["System CN"],
         "Difference (Rs)": checks["Difference (Rs)"],
         "Manifests on this LR": checks["Manifests on this LR"],
-        "Adherence %": checks["Adherence %"],
-        "Amount pts (40)": checks["Amount points"],
-        "LR No pts (30)": checks["LR No points"],
-        "Transporter pts (30)": checks["Transporter points"],
         "Boxes (on photo)": checks["Photo Boxes"],
         "Packages (system)": checks["System packages"],
         "LR photo": checks["lr_image_link"],
@@ -151,6 +164,7 @@ def package_sheet(lrs: pd.DataFrame) -> pd.DataFrame:
             rows.append({"Package ID": code, "Manifest ID": r["Manifest ID"], "State": r["State"], "FC": r["FC"],
                          "LR No (system)": r["LR No (system)"], "LR No (on photo)": r["LR No (on photo)"],
                          "LR Amount (on photo)": r["LR Amount (on photo)"],
+                         "LR Amount (system)": r["LR Amount (system)"],
                          "Transporter (system)": r["Transporter (system)"],
                          "Transporter (on photo)": r["Transporter (on photo)"], "Action": r["Action"],
                          "Reason": r["Reason"], "LR photo": r["LR photo"]})
@@ -174,7 +188,7 @@ def lr_flags(checks: pd.DataFrame, full: pd.DataFrame, run_date: str | None = No
     pk = full.drop_duplicates("manifest_id").set_index("manifest_id")
     get = lambda mid, col: pk.at[mid, col] if (col in pk.columns and mid in pk.index) else None  # noqa: E731
     ok = checks["Photo check"] == "ok"
-    amt_pts = pd.to_numeric(checks["Amount points"], errors="coerce")
+    amt_bad = checks["Amount mismatch"].map(lambda v: v is True or str(v).lower() == "true")
     day = pd.to_datetime(checks["dispatch_on"], errors="coerce", utc=True).dt.tz_localize(None).dt.normalize()
     if run_date:
         day = day.fillna(pd.Timestamp(run_date))
@@ -193,7 +207,7 @@ def lr_flags(checks: pd.DataFrame, full: pd.DataFrame, run_date: str | None = No
         "packages": packages,
         "name_mismatch": (ok & checks["Transporter check"].isin(NAME_MISMATCH)).values,
         "lr_mismatch": (ok & checks["LR No check"].isin(LR_MISMATCH)).values,
-        "amount_mismatch": (ok & (amt_pts == 0)).values,
+        "amount_mismatch": (ok & amt_bad).values,
     })
 
 
@@ -268,38 +282,6 @@ def update_master(flags: pd.DataFrame, folder: Path, stamp: str) -> Path:
     return path
 
 
-def _met(points: pd.Series, weight: float) -> pd.Series:
-    p = pd.to_numeric(points, errors="coerce")
-    return (p >= weight).where(p.notna())                      # NaN = part not checked
-
-
-def adherence_sheet(lrs: pd.DataFrame) -> pd.DataFrame:
-    """State-wise (then FC) adherence: amount 40 + LR no 30 + transporter 30."""
-    d = lrs.assign(_score=pd.to_numeric(lrs["Adherence %"], errors="coerce"),
-                   _amt=_met(lrs["Amount pts (40)"], 40), _lr=_met(lrs["LR No pts (30)"], 30),
-                   _name=_met(lrs["Transporter pts (30)"], 30),
-                   State=lrs["State"].fillna("-"), FC=lrs["FC"].fillna("-"))
-
-    def block(g: pd.DataFrame) -> dict:
-        pct = lambda s: round(s.dropna().astype(float).mean() * 100, 1) if s.notna().any() else None  # noqa: E731
-        scored = g["_score"].dropna()
-        return {"LRs": len(g), "LRs scored": len(scored),
-                "Avg adherence %": round(scored.mean(), 1) if len(scored) else None,
-                "LRs 100% correct": int((scored >= 100).sum()),
-                "100% correct share": round((scored >= 100).mean() * 100, 1) if len(scored) else None,
-                "Amount met % (40)": pct(g["_amt"]), "LR No met % (30)": pct(g["_lr"]),
-                "Transporter met % (30)": pct(g["_name"]),
-                "Bad photo": int((g["Action"] == "Re-upload photo").sum())}
-
-    rows = []
-    for state, gs in d.groupby("State", sort=True):
-        rows.append({"State": state, "FC": "All", **block(gs)})
-        for fc, gf in gs.groupby("FC", sort=True):
-            rows.append({"State": state, "FC": fc, **block(gf)})
-    rows.append({"State": "All", "FC": "All", **block(d)})
-    return pd.DataFrame(rows)
-
-
 HOW_TO = [
     ("Verdict (dropdown)", "Pick one for every LR you checked. 'System wrong - fixed' = the flag was right and "
                            "the system entry is corrected. 'Photo read wrong' = the model misread the photo: "
@@ -309,25 +291,24 @@ HOW_TO = [
                            "the next run learns from it."),
     ("Re-upload photo", "The photo is not an LR, is missing or cannot be read. Upload a clear photo of the LR."),
     ("Check LR number", "The LR number on the photo is different from the system. Correct the system or the photo."),
-    ("Check amount", "The amount on the LR differs from the system freight / CN by more than Rs 50 and 10%."),
+    ("Check amount", "The amount on the LR photo differs from the LR amount entered in the system at upload "
+                     "by more than Rs 50 and 10%. Only when no LR amount was entered, the photo is compared "
+                     "with the system freight / CN ('Amount compared with')."),
     ("Check transporter", "The transporter name on the LR is not the transporter in the system. "
                           "Correct the system (or write the right name in 'Correct Transporter')."),
     ("Fill LR number", "The system has no LR number. Enter the number shown in 'LR No (on photo)'."),
     ("Review", "Small doubt (one digit, small amount difference, hard-to-read photo). Open the photo and confirm."),
     ("OK", "LR number and amount on the photo agree with the system."),
     ("Manifests on this LR", "One LR can cover several manifests; the amount is compared with their total."),
+    ("LR Amount (system)", "The LR amount the team typed when uploading the LR (Edit LR screen). Freight (system) "
+                           "is shown for information: it includes the Rs 10/20/30 per-box extra, so it is often "
+                           "higher than the LR."),
     ("Correct LR No / Correct Amount", "If the value 'on photo' is read wrongly, write the right value here. "
                                        "Reviewed files go to the feedback folder; they teach the model."),
-    ("Adherence %", "How much of the LR is entered correctly in the system: amount 40 + LR number 30 + "
-                    "transporter 30 = 100. One digit off / name partly matching = half points. A part the "
-                    "model could not read is left out and the score is scaled to 100 over the rest. "
-                    "Bad photo (not an LR / missing / unreadable) = 0."),
-    ("Adherence sheet", "Per state and FC: average adherence %, LRs fully correct (100%), and how often each "
-                        "part was met (only LRs where that part could be checked)."),
     ("Summary sheet", "Per state, plain counts (no %): unique packages, unique LRs (an LR covering several "
                       "manifests counts once), and LRs with a transporter name mismatch (different / not in "
                       "system), LR number mismatch (different / not filled in system) or amount mismatch "
-                      "(differs by more than Rs 50 and 10%, or no amount in system). Bad photos are not "
+                      "(photo differs from the system LR amount by more than Rs 50 and 10%, or no amount in system). Bad photos are not "
                       "counted as mismatches. Day-wise history: LR_check_master.xlsx in the same folder."),
     ("Reviewer Note","Anything else, e.g. 'system amount wrong', 'LR belongs to another manifest'."),
 ]
@@ -338,7 +319,7 @@ def write(checks: pd.DataFrame, full: pd.DataFrame, folder: Path, stamp: str) ->
 
     lrs = lr_sheet(checks, full)
     path = Path(folder) / f"LR_check_{stamp}.xlsx"
-    sheets = [("Adherence", adherence_sheet(lrs), "C2"), ("Summary", summary_sheet(lr_flags(checks, full)), "B2"),
+    sheets = [("Summary", summary_sheet(lr_flags(checks, full)), "B2"),
               ("LR check", lrs, "C2"),
               ("Packages", package_sheet(lrs), "B2"),
               ("How to use", pd.DataFrame(HOW_TO, columns=["Column / Action", "Meaning"]), None)]

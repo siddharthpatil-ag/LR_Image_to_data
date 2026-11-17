@@ -2,7 +2,7 @@
 
     one model  -> the v2 extraction report
     several    -> the bake-off: the same photos read by every model, scored against the
-                  system LR number and the system freight / CN amounts
+                  system LR number and the system LR amount / freight / CN amounts
 
 Input is the CSV of sql/lr_v2_amounts_console.sql (one row per LR). The answers of each
 model are cached per photo in cache/fields/<model>/, so a bake-off that stops (Colab
@@ -26,7 +26,7 @@ from .parse import (clean_reading, merge_readings, needs_fallback, prefer_system
 log = logging.getLogger(__name__)
 
 SYSTEM_COLUMNS = ["manifest_id", "fc", "state", "transport_name", "dispatch_on", "lr_number",
-                  "package_count", "freight_amount", "cn_amount", "cn_count", "orders_without_cn",
+                  "package_count", "system_lr_amount", "freight_amount", "cn_amount", "cn_count", "orders_without_cn",
                   "lr_image_link"]
 
 
@@ -49,7 +49,7 @@ def load_v2_csv(path: str | Path) -> pd.DataFrame:
                                                     IMAGE_API + df["manifest_id"].astype(str))
     if "lr_image_path" not in df.columns:
         df["lr_image_path"] = None
-    for col in ("freight_amount", "cn_amount"):
+    for col in ("system_lr_amount", "freight_amount", "cn_amount"):
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="coerce")
     log.info("loaded %d LRs from %s", len(df), path)
@@ -210,7 +210,8 @@ class FieldsRun:
                 main = self.models[0]
                 final = merge_readings(readings[main], readings.get(self.fallback), main, self.fallback)
                 final = prefer_system_match(final, readings.get(self.fallback), self.fallback, r.get("lr_number"),
-                                            [r.get("freight_amount"), r.get("cn_amount")])
+                                            [r.get("system_lr_amount"), r.get("freight_amount"),
+                                             r.get("cn_amount")])
                 p = "Final | "
                 row[p + "Second reader used"] = "yes" if readings.get(self.fallback) is not None else "no"
                 row[p + "LR No"] = final["lr_number_raw"]
@@ -227,6 +228,7 @@ class FieldsRun:
                 row[p + "Transporter"] = (final.get("transporter_name")
                                           or (readings.get(self.fallback) or {}).get("transporter_name"))
                 row[p + "LR check"] = score_lr(final["lr_number_raw"], r.get("lr_number"))
+                row[p + "Amt vs LR Amount"] = score_amount(final, r.get("system_lr_amount"))
                 row[p + "Amt vs Freight"] = score_amount(final, r.get("freight_amount"))
                 row[p + "Amt vs CN"] = score_amount(final, r.get("cn_amount"))
                 secs = [res.get("seconds") for m in (main, self.fallback)
@@ -249,6 +251,7 @@ class FieldsRun:
             row[p + "LR Amount"], row[p + "Amount from"] = fix["amount"], "reviewer"
             row[p + "Amount confidence"] = "reviewer"
             rd = {"lr_amount": fix["amount"]}
+            row[p + "Amt vs LR Amount"] = score_amount(rd, r.get("system_lr_amount"))
             row[p + "Amt vs Freight"] = score_amount(rd, r.get("freight_amount"))
             row[p + "Amt vs CN"] = score_amount(rd, r.get("cn_amount"))
         if fix["transporter"]:
@@ -272,6 +275,7 @@ class FieldsRun:
         row[p + "Consignor"] = rd["consignor"]
         row[p + "Confidence"] = rd["confidence"]
         row[p + "LR check"] = score_lr(rd["lr_number_raw"], r.get("lr_number"))
+        row[p + "Amt vs LR Amount"] = score_amount(rd, r.get("system_lr_amount"))
         row[p + "Amt vs Freight"] = score_amount(rd, r.get("freight_amount"))
         row[p + "Amt vs CN"] = score_amount(rd, r.get("cn_amount"))
         row[p + "Date gap (days)"] = _date_gap(rd["lr_date"], r.get("dispatch_on"))
@@ -294,6 +298,8 @@ class FieldsRun:
             fr = report[p + "Amt vs Freight"]
             cn = report[p + "Amt vs CN"]
             fr_scored, cn_scored = fr[fr != "no_system"], cn[cn != "no_system"]
+            la = col("Amt vs LR Amount")
+            la_scored = la[la.notna() & (la != "no_system")]
             secs = pd.to_numeric(report[p + "Seconds"], errors="coerce").dropna()
             amount_any = ((fr == "equal") | (cn == "equal"))[(fr != "no_system") | (cn != "no_system")]
             out.append({
@@ -303,6 +309,7 @@ class FieldsRun:
                 "LR No exact %": _pct((lr_scored == "exact") | (lr_scored == "digits"), lr_scored),
                 "LR No one digit off %": _pct(lr_scored == "close", lr_scored),
                 "LR No not read %": _pct(lr_scored == "not_read", lr_scored),
+                "Amount = system LR amount %": _pct(la_scored == "equal", la_scored),
                 "Amount = Freight %": _pct(fr_scored == "equal", fr_scored),
                 "Amount = CN %": _pct(cn_scored == "equal", cn_scored),
                 "Amount = Freight or CN %": _pct(amount_any, amount_any),
@@ -411,7 +418,10 @@ def _legend() -> pd.DataFrame:
         ("LR check = close", "one digit different - usually a misread handwritten digit (or a typo in the system)"),
         ("LR check = wrong / not_read", "a different number was read / nothing was read"),
         ("LR Amount", "the total written on the LR; the freight when no total is written"),
-        ("Amt vs Freight / CN = equal", "LR Amount equals the system freight / CN amount (within Rs 1)"),
+        ("Amt vs LR Amount = equal", "LR Amount on the photo equals the LR amount the team entered in the "
+                                     "system at upload (within Rs 1) - the main amount check"),
+        ("Amt vs Freight / CN = equal", "LR Amount equals the system freight / CN amount (within Rs 1); freight "
+                                        "includes the Rs 10/20/30 per-box extra, so it is often higher"),
         ("= in_lr", "the system amount is on the LR as the freight or total, but the LR Amount is the other one"),
         ("= differs", "the LR shows a different amount (extra charges added, or a misread)"),
         ("Sum ok", "freight + other charges = total on the LR (a self-check of the reading)"),
@@ -419,10 +429,13 @@ def _legend() -> pd.DataFrame:
         ("Note: garbled", "the model answered '!!!' (fp16 overflow on the T4) even on the retry"),
         ("Photo turned (deg)", "the photo was turned by this angle before reading (sideways photos)"),
         ("LR check: Action", "Re-upload photo (not an LR / missing / unreadable) > Check LR number (photo and "
-                             "system differ) > Check amount (differs by more than Rs 50 and 10%) > Fill LR "
+                             "system differ) > Check amount (differs from the system LR amount by more than "
+                             "Rs 50 and 10%) > Fill LR "
                              "number (system has none; take it from the photo) > Review (small doubt) > OK"),
         ("LR check: Manifests on this LR", "manifests that share this LR (same photo, or same FC + transporter + "
                                            "LR number within 3 days); the LR amount is compared with their total"),
+        ("LR check: Amount compared with", "LR amount (system) = what the team entered at upload; freight / CN "
+                                           "only when no LR amount was entered"),
         ("LR check: Amount check", "match | match (LR covers N manifests) | freight matches, LR adds charges "
                                    "(hamali etc.) | LR higher / LR lower by 'Difference (Rs)'"),
         ("LR check: Verdict", "the reviewer's verdict (System wrong - fixed / Photo read wrong / Flag not "
@@ -436,5 +449,7 @@ def _legend() -> pd.DataFrame:
                                    "(check the photo); single read = one model only; sum checked = freight + "
                                    "charges add up to the total on the LR"),
         ("cn_amount", "sum of the freight credit notes of the LR's orders (empty = no CN yet)"),
-        ("freight_amount", "sum of delivery_shippingpackage.freight_charge of the LR's packages"),
+        ("freight_amount", "sum of delivery_shippingpackage.freight_charge of the LR's packages (after the "
+                           "per-box extra)"),
+        ("system_lr_amount", "delivery_shippingmanifest.lorry_amount: the LR amount entered at upload"),
     ], columns=["Column / value", "Meaning"])

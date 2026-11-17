@@ -22,7 +22,11 @@ are matched to the system LR number and amounts; for now the report shows them s
   (fp16) and Qwen2.5-VL-3B (fp16, the v1 second reader as baseline). A bake-off picks
   the winner. The model is not told the system values.
 * **Input:** `sql/lr_v2_amounts_console.sql`, one row per LR, with
-  `freight_amount` (sum of the packages' `freight_charge`) and `cn_amount` (sum of the
+  `system_lr_amount` (`delivery_shippingmanifest.lorry_amount`: the LR amount the team
+  types when uploading the LR. **The photo amount is checked against this.** Freight / CN
+  are used only when it is empty), `freight_amount` (sum of the packages'
+  `freight_charge`, which includes the Rs 10/20/30 per-box extra, so it is above the LR on
+  ~15% of LRs) and `cn_amount` (sum of the
   orders' freight credit notes: `wallet_creditwallettransaction`, reason 27, credit, not
   cancelled, `reference_id = order_management_order.sales_order_id`). The CSV goes into
   `raw/incoming_v2/`. On 1-10 Oct 2026: 5,515 LRs, 93% with a CN, and CN = freight on

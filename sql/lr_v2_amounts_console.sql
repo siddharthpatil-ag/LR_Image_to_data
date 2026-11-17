@@ -5,12 +5,17 @@
 --   2. Run  ->  "Save results"  ->  "CSV (local file)"
 --   3. drop the file into  raw/incoming_v2/  (Drive LR_verify/raw/incoming_v2 for Colab)
 --
--- freight_amount = SUM(delivery_shippingpackage.freight_charge) over the LR's packages
+-- system_lr_amount = delivery_shippingmanifest.lorry_amount: the "LR Amount" the team types
+--                  when uploading the LR (Edit LR screen). THIS is what the photo is checked
+--                  against. When one LR covers several manifests it is usually split over them.
+-- freight_amount = SUM(delivery_shippingpackage.freight_charge) over the LR's packages - after
+--                  the extra Rs 10/20/30 per box, so often above the LR; kept for information
+--                  and used only when no LR amount was entered.
 -- cn_amount      = SUM of the to-pay freight credit notes of the LR's orders
 --                  (wallet_creditwallettransaction reason 27, credit, not cancelled;
 --                   reference_id = order_management_order.sales_order_id)
--- Neither is expected to equal the amount written on the LR exactly (the LR total adds
--- hamali / GC / other charges), so the report keeps all three side by side.
+-- Freight / CN are not expected to equal the amount written on the LR exactly (freight adds
+-- the per-box extra, the LR total may add hamali / GC), so the report keeps them side by side.
 -- A CN belongs to an ORDER; when one order went out on two LRs its CN shows on both
 -- (orders_on_other_lrs > 0 flags that).
 -- ---------------------------------------------------------------------------
@@ -21,7 +26,7 @@ WITH pkg AS (
   WHERE updated_on >= '2026-01-01'
 ),
 manifest AS (
-  SELECT code, selected_transport_type, lorry_receipt_no, lr_image_url, created_on, updated_on
+  SELECT code, selected_transport_type, lorry_receipt_no, lorry_amount, lr_image_url, created_on, updated_on
   FROM `agrostar-data.prod_db_views.delivery_shippingmanifest`
   WHERE created_on >= '2026-01-01'
 ),
@@ -109,6 +114,7 @@ SELECT
   COUNT(DISTINCT p.order_code)                    AS order_count,
   STRING_AGG(DISTINCT p.store_name, ' | ' LIMIT 5) AS store_names,
   STRING_AGG(p.package_code, ', ' ORDER BY p.package_code) AS package_codes,
+  ANY_VALUE(m.lorry_amount)                       AS system_lr_amount,
   ROUND(SUM(IFNULL(p.freight_charge, 0)), 2)      AS freight_amount,
   ROUND(ANY_VALUE(c.cn_amount), 2)                AS cn_amount,
   ANY_VALUE(c.cn_count)                           AS cn_count,
