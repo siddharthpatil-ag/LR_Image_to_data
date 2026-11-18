@@ -5,8 +5,9 @@
                   system LR number and the system LR amount / freight / CN amounts
 
 Input is the CSV of sql/lr_v2_amounts_console.sql (one row per LR). The answers of each
-model are cached per photo in cache/fields/<model>/, so a bake-off that stops (Colab
-timeout) continues where it left off, and adding a model later only reads with that model.
+model are cached per photo in cache/fields_v3/<model>/ (v3 speed branch: kept apart from the
+daily v2 answers in cache/fields/, which it never overwrites; the photo orientation cache is
+shared), so a run that stops (Colab timeout) continues where it left off.
 """
 from __future__ import annotations
 
@@ -63,7 +64,8 @@ class FieldsRun:
         # one main model (production) = add the fallback reader; several = plain bake-off
         fb = settings.get("fields.fallback_model") if fallback and len(models) == 1 else None
         self.fallback = fb if fb and fb != models[0] else None
-        self.cache_root = settings.path("paths.cache_dir") / "fields"
+        self.cache_root = settings.path("paths.cache_dir") / settings.get("fields.cache_subdir", "fields_v3")
+        self.orientation_dir = settings.path("paths.cache_dir") / "fields" / "_orientation"   # shared with v2
         self.orientation: dict[str, dict] = {}
         self.reviews = None                                    # fields.review.ReviewKnowledge, set by run()
 
@@ -79,7 +81,7 @@ class FieldsRun:
 
         if not self.settings.get("fields.orientation.enabled", True):
             return {img: {"rotation": 0, "scores": {}} for img in images}
-        folder = self.cache_root / "_orientation"
+        folder = self.orientation_dir
         folder.mkdir(parents=True, exist_ok=True)
         orienter, out = None, {}
         for img in tqdm(images, unit="img", desc="orientation"):
@@ -108,8 +110,8 @@ class FieldsRun:
         from .reader import PROMPT_VERSION, FieldReader
 
         (self.cache_root / model).mkdir(parents=True, exist_ok=True)
-        reader, done = None, {}
-        for img in tqdm(images, unit="img", desc=model):
+        reader, done, todo = None, {}, []
+        for img in images:
             cache = self._cache_file(model, Path(img))
             rotation = int(self.orientation.get(img, {}).get("rotation", 0))
             if use_cache and cache.exists():
@@ -118,18 +120,30 @@ class FieldsRun:
                 if cached.get("rotation", 0) == rotation and cached.get("prompt_version") == PROMPT_VERSION:
                     done[img] = cached
                     continue
+            todo.append(img)
+        log.info("%s: %d cached, %d to read", model, len(done), len(todo))
+        bar = tqdm(total=len(todo), unit="img", desc=model)
+        i = 0
+        while i < len(todo):
             reader = reader or FieldReader(self.settings, model)
-            res = reader.read(Path(img), rotation=rotation)
-            if reader.load_seconds is not None:
-                res["model_load_seconds"] = reader.load_seconds
-            if not (res.get("error") or "").startswith(("OutOfMemoryError", "RuntimeError: CUDA")):
-                cache.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
-            done[img] = res
+            chunk = todo[i:i + reader.batch_size]                  # batch size can drop after an OOM
+            rotations = [int(self.orientation.get(img, {}).get("rotation", 0)) for img in chunk]
+            for img, res in zip(chunk, reader.read_many([Path(p) for p in chunk], rotations)):
+                if reader.load_seconds is not None:
+                    res["model_load_seconds"] = reader.load_seconds
+                if not (res.get("error") or "").startswith(("OutOfMemoryError", "RuntimeError: CUDA")):
+                    self._cache_file(model, Path(img)).write_text(json.dumps(res, ensure_ascii=False),
+                                                                  encoding="utf-8")
+                done[img] = res
+            bar.update(len(chunk))
+            i += len(chunk)
+        bar.close()
         if reader is not None:
             reader.close()
-        secs = [r["seconds"] for r in done.values() if r.get("seconds") is not None]
-        log.info("%s: %d photos, median %.1f s/photo", model, len(done),
-                 statistics.median(secs) if secs else 0)
+        secs = [r["seconds"] for img, r in done.items() if img in set(todo) and r.get("seconds") is not None]
+        log.info("%s: %d photos read now, median %.1f s/photo (batch %s)", model, len(secs),
+                 statistics.median(secs) if secs else 0, reader.batch_size if reader else "-")
+        print(f"{model}: {len(secs)} photos read, median {statistics.median(secs) if secs else 0:.1f} s/photo")
         return done
 
     def read_all(self, df: pd.DataFrame, use_cache: bool = True) -> dict[str, dict[str, dict]]:
