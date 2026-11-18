@@ -36,25 +36,27 @@ from .parse import is_degenerate, parse_json_answer
 log = logging.getLogger(__name__)
 
 # bump when PROMPT changes: cached answers of an older prompt are read again
-PROMPT_VERSION = "v3-short-1"
+PROMPT_VERSION = "v3-short-2"   # 2026-11-18: amounts as digits only; bilty no is not bill no
 
 PROMPT = """This photo should be an Indian Lorry Receipt (LR / bilty / GR / GC note / consignment note) issued by a road transporter. Most numbers on it are handwritten.
 Read ONLY the transporter's receipt. The photo often also shows other papers - a ULink / AgroStar tax invoice, an e-way bill, a keyboard, other slips: ignore them completely. Never take the invoice grand total, the declared / goods / invoice value, the weight, a phone number or a circled side note as an amount.
 Amounts come ONLY from the freight / किराया / भाड़ा / hamali / total column or boxes. A number written in the goods description (माल का विवरण / said to contain) or weight column is NOT an amount, even if it looks like one. If the freight and total boxes are empty, use null.
 A code like "UIMHP2-27-7743" (UI + letters + digits) is an AgroStar order / invoice code, never the lr_number. A chat or screen screenshot is not a lorry receipt.
+The LR number is the BILTY number (बिल्टी नं / बिल्टी नंबर / Bilty No), NOT the BILL number (बिल नं / बिल नंबर / Bill No / Invoice No): बिल नं is usually our invoice number written on the LR. When both are on the receipt, give the बिल्टी नं.
+Amounts are DIGITS ONLY: write just the rupee figure, e.g. "290" for 290/-, "110" for 110=00, "1315" for 1315/-, "1250" for 1,250/-. The marks "/-", "=", "=00", "-" and "Rs" written after or before an amount are NOT digits - never turn "/-" into "7", "0" or "1".
 Return ONE JSON object on a single line with exactly these keys:
 {
   "is_lorry_receipt": true|false,        // false for a tax invoice, e-way bill or any other document
-  "lr_number": string|null,              // the receipt's own number: "LR No", "G.R. No", "C.N. No", "AWB No", "Docket No", "Bilty No", "बिल्टी नं", "क्रमांक"; often printed (red or black) at the top. NOT the invoice no, e-way bill, phone, GSTIN or vehicle number
+  "lr_number": string|null,              // the receipt's own number: "LR No", "G.R. No", "C.N. No", "AWB No", "Docket No", "Bilty No", "बिल्टी नं", "क्रमांक"; often printed (red or black) at the top. NOT the bill no (बिल नं), invoice no, e-way bill, phone, GSTIN or vehicle number
   "lr_date": string|null,                // the LR date as written, e.g. "12/10/26"
   "boxes": string|null,                  // number of packages / articles / nag / cartons
-  "freight": string|null,                // the freight (भाड़ा / किराया) charge of this receipt as written
-  "other_charges": string|null,          // hamali + GC/bilty charge + other charges added together, as written
-  "total_amount": string|null,           // the final total / grand total as written (often the last, underlined figure of a small sum like 195 + 50 = 245/-)
+  "freight": string|null,                // the freight (भाड़ा / किराया) charge of this receipt, digits only
+  "other_charges": string|null,          // hamali + GC/bilty charge + other charges added together, digits only
+  "total_amount": string|null,           // the final total / grand total, digits only (often the last, underlined figure of a small sum like 195 + 50 = 245/- -> "245")
   "transporter_name": string|null,
   "confidence": number                   // 0..1, how sure you are of lr_number and total_amount
 }
-Copy numbers exactly as written (keep commas, "/-", "=00"). Use null when a field is missing or unreadable - never guess. Compact JSON on one line, no comments, no markdown."""
+Copy the LR number and date exactly as written; amounts digits only (see above). Use null when a field is missing or unreadable - never guess. Compact JSON on one line, no comments, no markdown."""
 
 
 class FieldReader:
