@@ -129,10 +129,10 @@ fields:
   max_image_side_px: 1600              # handwriting needs pixels; 1600 px ~ 1,900 vision tokens
   retry_image_side_px: 1024            # second try when the answer is garbled ('!!!' fp16 overflow)
   max_new_tokens: 400
-  # v3 speed (branch v3-speed): photos per generate() call on the GPU (1 = one by one, as v2).
-  # T4 + 8B nf4: start at 4; an out-of-memory batch halves it automatically.
+  # v3 (daily run from 2026-11-19): photos per generate() call on the GPU (1 = one by one, as v2).
+  # T4 + 8B nf4: 4 (~7 s/photo vs ~16 s one by one); an out-of-memory batch halves it automatically.
   batch_size: 4
-  cache_subdir: fields_v3              # v3 answers, kept apart from the daily v2 cache/fields/
+  cache_subdir: fields_v3              # v3 answers (short prompt); old v2 answers stay in cache/fields/
   attn_implementation: null            # null = transformers default (sdpa); "eager" if '!!!' persists
   orientation:                         # many LR photos are taken sideways: turn them upright first
     enabled: true                      # EasyOCR (en) reads each angle, the most readable angle wins

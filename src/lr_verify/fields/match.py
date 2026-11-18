@@ -2,7 +2,7 @@
 
 Reading the photo is the main job; this module is the cross-check that ops act on:
 
-    LR No check  : match | one digit off | different | missing in system | not read
+    LR No check  : match | match (last digits) | one digit off | different | missing in system | not read
     Amount check : match | match (LR covers N manifests) | freight matches, LR adds charges |
                    LR higher / LR lower (+ difference in Rs) | not read | no system amount
                    The photo amount is compared with the LR amount the team entered at upload
@@ -131,7 +131,8 @@ def group_totals(full: pd.DataFrame, groups: pd.Series) -> pd.DataFrame:
 
 
 def lr_check(score: Any) -> str:
-    return {"exact": "match", "digits": "match", "close": "one digit off", "wrong": "different",
+    return {"exact": "match", "digits": "match", "short": "match (last digits)", "short_close": "one digit off",
+            "close": "one digit off", "wrong": "different",
             "not_read": "not read", "no_system": "missing in system"}.get(score, "not read")
 
 

@@ -21,6 +21,7 @@ from typing import Any
 import pandas as pd
 
 from .match import ACTIONS, REVIEW_COLUMNS
+from .parse import lr_digits
 
 FILLS = {"Re-upload photo": "F4B6B6", "Check LR number": "F8CBAD", "Check amount": "FFE699",
          "Check transporter": "D9C3E9", "Fill LR number": "BDD7EE", "Review": "E2EFDA"}
@@ -58,6 +59,13 @@ def _reference(r: pd.Series, n: int) -> tuple[str, Any]:
 
 def reason(r: pd.Series) -> str:
     """One sentence a reviewer can act on."""
+    text = _reason(r)
+    if r["LR No check"] == "match (last digits)" and text.startswith("OK"):
+        text += f" (system has the last {len(lr_digits(r['System LR No']))} digits of LR {r['Photo LR No']})"
+    return text
+
+
+def _reason(r: pd.Series) -> str:
     act, photo, lr, amt = r["Action"], r["Photo check"], r["LR No check"], str(r["Amount check"])
     p_lr, s_lr, n = r["Photo LR No"], r["System LR No"], int(r.get("Manifests on this LR") or 1)
     diff = r.get("Difference (Rs)")

@@ -182,7 +182,7 @@ def clean_reading(data: dict[str, Any] | None) -> dict[str, Any]:
 
 # ---- scoring against the system (bake-off only; v2 matching comes later) ----
 def score_lr(read: Any, system: Any) -> str:
-    """exact | digits | close (one digit off) | wrong | not_read | no_system
+    """exact | digits | short (system = last digits) | short_close | close (one digit off) | wrong | not_read | no_system
 
     System values look like '16868', 'GNT/5802', 'BLY95445-3', 'FOUR WAY TRANS 101923' or
     only a transporter name ('Maharaj Transport' = no LR number in the system)."""
@@ -196,6 +196,14 @@ def score_lr(read: Any, system: Any) -> str:
     read_digits = lr_digits(read)
     if read_digits and read_digits == sys_digits:
         return "digits"
+    # the ground team enters only the last 4 (or 2) digits of a 6-7 digit LR number, often with the
+    # transporter name ('4287', 'Meena 42'): system digits = the end of the photo number is a match
+    if read_digits and len(sys_digits) >= 2 and len(read_digits) > len(sys_digits):
+        tail = read_digits[-len(sys_digits):]
+        if tail == sys_digits:
+            return "short"
+        if len(sys_digits) >= 4 and _edit_distance(tail, sys_digits) == 1:
+            return "short_close"
     if read_digits and sys_digits and _edit_distance(read_digits, sys_digits) == 1:
         return "close"
     return "wrong"

@@ -32,6 +32,13 @@ def test_lr_numbers():
     assert score_lr("123", "Maharaj Transport") == "no_system"
     assert score_lr(norm_lr("5802"), "GNT/5802") == "digits"
     assert score_lr("95445-3", "BLY95445-3") == "digits"
+    # ground team enters only the last 4 / 2 digits (2026-11-18)
+    assert score_lr("6164287", "4287") == "short"
+    assert score_lr("6165242", "Devnarayan 42") == "short"
+    assert score_lr("6164288", "4287") == "short_close"
+    assert score_lr("6164287", "1234") == "wrong"
+    assert score_lr("6164287", "88") == "wrong"
+    assert score_lr("287", "6164287") == "wrong"
 
 
 def test_dates():

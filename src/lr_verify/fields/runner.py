@@ -320,8 +320,8 @@ class FieldsRun:
                 "Model": {"Final": f"Final ({self.models[0]} + {self.fallback} fallback)",
                           self.fallback: f"{self.fallback} (fallback rows only)"}.get(model, model),
                 "Photos": int(len(report)),
-                "LR No exact %": _pct((lr_scored == "exact") | (lr_scored == "digits"), lr_scored),
-                "LR No one digit off %": _pct(lr_scored == "close", lr_scored),
+                "LR No exact %": _pct(lr_scored.isin(["exact", "digits", "short"]), lr_scored),
+                "LR No one digit off %": _pct(lr_scored.isin(["close", "short_close"]), lr_scored),
                 "LR No not read %": _pct(lr_scored == "not_read", lr_scored),
                 "Amount = system LR amount %": _pct(la_scored == "equal", la_scored),
                 "Amount = Freight %": _pct(fr_scored == "equal", fr_scored),
@@ -343,7 +343,7 @@ class FieldsRun:
                 # is the confidence flag worth trusting? accuracy per confidence level
                 for label in ("agreed", "disagree", "single read"):
                     part = lr_scored[report.loc[lr_scored.index, p + "LR No confidence"] == label]
-                    out[-1][f"LR No exact % when '{label}' ({len(part)})"] = _pct(part.isin(["exact", "digits"]), part)
+                    out[-1][f"LR No exact % when '{label}' ({len(part)})"] = _pct(part.isin(["exact", "digits", "short"]), part)
                 conf = report[p + "Amount confidence"]
                 hit = (fr == "equal") | (cn == "equal")
                 for label in ("sum checked", "agreed", "disagree", "single read"):
