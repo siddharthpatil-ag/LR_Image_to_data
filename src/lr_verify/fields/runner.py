@@ -111,16 +111,33 @@ class FieldsRun:
 
         (self.cache_root / model).mkdir(parents=True, exist_ok=True)
         reader, done, todo = None, {}, []
-        for img in images:
+
+        def cached_answer(img: str) -> dict | None:
+            """The saved answer when it is still valid, else None (read the photo again)."""
             cache = self._cache_file(model, Path(img))
-            rotation = int(self.orientation.get(img, {}).get("rotation", 0))
-            if use_cache and cache.exists():
+            try:
                 cached = json.loads(cache.read_text(encoding="utf-8"))
-                # an answer read sideways or with an older prompt is read again
-                if cached.get("rotation", 0) == rotation and cached.get("prompt_version") == PROMPT_VERSION:
-                    done[img] = cached
-                    continue
-            todo.append(img)
+            except (FileNotFoundError, ValueError):
+                return None
+            # an answer read sideways or with an older prompt is read again
+            rotation = int(self.orientation.get(img, {}).get("rotation", 0))
+            if cached.get("rotation", 0) == rotation and cached.get("prompt_version") == PROMPT_VERSION:
+                return cached
+            return None
+
+        if use_cache:
+            # Drive in Colab is slow per small file: check the saved answers in parallel, with a bar
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=16) as pool:
+                answers = list(tqdm(pool.map(cached_answer, images), total=len(images), unit="img",
+                                    desc=f"{model} saved answers"))
+        else:
+            answers = [None] * len(images)
+        for img, cached in zip(images, answers):
+            if cached is not None:
+                done[img] = cached
+            else:
+                todo.append(img)
         log.info("%s: %d cached, %d to read", model, len(done), len(todo))
         bar = tqdm(total=len(todo), unit="img", desc=model)
         i = 0
