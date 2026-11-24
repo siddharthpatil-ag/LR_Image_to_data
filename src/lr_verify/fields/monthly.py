@@ -28,6 +28,14 @@ def with_day(history: pd.DataFrame) -> pd.DataFrame:
     return h
 
 
+def last_day_with_data(history: pd.DataFrame, month: str) -> int | None:
+    """Last upload day of the month seen so far: the report stops there instead of showing
+    future days as 0. None (= whole month) when the month has no data."""
+    days = with_day(history)["Day"]
+    days = days[days.str[:7] == month]
+    return int(days.max()[8:10]) if len(days) else None
+
+
 def _bool(s: pd.Series) -> pd.Series:
     return s if s.dtype == bool else s.astype(str).str.lower().eq("true")
 

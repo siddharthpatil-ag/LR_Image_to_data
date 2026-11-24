@@ -299,13 +299,14 @@ def write_month_reports(history: pd.DataFrame, folder: Path, months: list[str]) 
     """The standard mail file: LR_month_report_<YYYY-MM>.xlsx (states x days, LR / name / LR No)."""
     import logging
 
-    from .monthly import write_month_report
+    from .monthly import last_day_with_data, write_month_report
 
     for month in months:
         if not month or month < "2026-11":
             continue
         try:
-            write_month_report(history, month, Path(folder) / f"LR_month_report_{month}.xlsx")
+            write_month_report(history, month, Path(folder) / f"LR_month_report_{month}.xlsx",
+                               last_day_with_data(history, month))
         except PermissionError:
             logging.getLogger(__name__).warning("LR_month_report_%s.xlsx is open - close it; rebuilt next run", month)
 
