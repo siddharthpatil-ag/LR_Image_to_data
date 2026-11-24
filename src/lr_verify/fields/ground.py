@@ -287,7 +287,23 @@ def update_master(flags: pd.DataFrame, folder: Path, stamp: str) -> Path:
     except PermissionError:                                    # open in Excel: history is saved, rebuild next run
         import logging
         logging.getLogger(__name__).warning("%s is open - close it; it is rebuilt on the next run", path)
+    write_month_reports(new, folder, sorted(set(flags["Date"].dropna().str[:7])))
     return path
+
+
+def write_month_reports(history: pd.DataFrame, folder: Path, months: list[str]) -> None:
+    """The standard mail file: LR_month_report_<YYYY-MM>.xlsx (states x days, LR / name / LR No)."""
+    import logging
+
+    from .monthly import write_month_report
+
+    for month in months:
+        if not month or month < "2026-11":
+            continue
+        try:
+            write_month_report(history, month, Path(folder) / f"LR_month_report_{month}.xlsx")
+        except PermissionError:
+            logging.getLogger(__name__).warning("LR_month_report_%s.xlsx is open - close it; rebuilt next run", month)
 
 
 HOW_TO = [
