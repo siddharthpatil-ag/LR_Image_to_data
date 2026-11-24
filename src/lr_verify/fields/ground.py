@@ -207,8 +207,11 @@ def lr_flags(checks: pd.DataFrame, full: pd.DataFrame, run_date: str | None = No
             n = pd.to_numeric(get(mid, "package_count"), errors="coerce")
             codes = [f"{mid}#{i}" for i in range(int(n) if pd.notna(n) and n > 0 else 1)]
         packages.append(",".join(codes))
+    upload = pd.to_datetime(pd.Series([get(mid, "lr_update_date") for mid in checks["manifest_id"]]),
+                            errors="coerce", utc=True).dt.tz_localize(None).dt.strftime("%Y-%m-%d").fillna("")
     return pd.DataFrame({
         "Date": day.dt.strftime("%Y-%m-%d"),
+        "upload_date": upload.values,                          # LR entered/updated in the system (month report)
         "State": checks["state"].fillna("-").astype(str).values,
         "manifest_id": checks["manifest_id"].astype(str).values,
         "lr_group": (checks["lr_group"] if "lr_group" in checks.columns else checks["manifest_id"]).astype(str).values,
@@ -255,6 +258,7 @@ def update_master(flags: pd.DataFrame, folder: Path, stamp: str) -> Path:
         for c in ("name_mismatch", "lr_mismatch", "amount_mismatch"):
             old[c] = old[c].str.lower() == "true"
         new = pd.concat([old[~old["manifest_id"].isin(set(new["manifest_id"]))], new], ignore_index=True)
+        new["upload_date"] = new["upload_date"].fillna("")
     new = new.sort_values(["Date", "State", "manifest_id"], kind="stable").reset_index(drop=True)
     new.to_csv(hist_path, index=False, encoding="utf-8")
 
@@ -287,7 +291,7 @@ def update_master(flags: pd.DataFrame, folder: Path, stamp: str) -> Path:
     except PermissionError:                                    # open in Excel: history is saved, rebuild next run
         import logging
         logging.getLogger(__name__).warning("%s is open - close it; it is rebuilt on the next run", path)
-    write_month_reports(new, folder, sorted(set(flags["Date"].dropna().str[:7])))
+    write_month_reports(new, folder, sorted(set(flags["upload_date"].str[:7]) | set(flags["Date"].dropna().str[:7])))
     return path
 
 

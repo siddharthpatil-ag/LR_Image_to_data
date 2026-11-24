@@ -3,7 +3,8 @@
     State | 1 Nov 2026                          | 2 Nov 2026 | ... | Month total
           | Unique LR | Name mismatch | LR No mismatch | ...
 
-Day = dispatch date of the manifest. Built from LR_check_history.csv (one row per manifest, the
+Day = upload date: the day the LR was entered / last updated in the system (lr_update_date),
+whatever the dispatch date; rows saved before 2026-11-24 without it fall back to the dispatch date. Built from LR_check_history.csv (one row per manifest, the
 latest run wins), so re-runs and overlapping CSVs never double count. An LR that covers several
 manifests is counted once and is a mismatch when any of its manifests is. The LR amount is not part
 of this report. Days with no run (holiday / code not run) show 0.
@@ -19,22 +20,31 @@ METRICS = ["Unique LR uploaded", "Name mismatch", "LR No mismatch"]
 FLAGS = {"Name mismatch": "name_mismatch", "LR No mismatch": "lr_mismatch"}
 
 
+def with_day(history: pd.DataFrame) -> pd.DataFrame:
+    """Add 'Day' = upload date, or the dispatch date when the upload date is missing."""
+    h = history.copy()
+    up = h["upload_date"].fillna("").astype(str) if "upload_date" in h.columns else pd.Series("", index=h.index)
+    h["Day"] = up.where(up.str.len() >= 10, h["Date"].astype(str)).str[:10]
+    return h
+
+
 def _bool(s: pd.Series) -> pd.Series:
     return s if s.dtype == bool else s.astype(str).str.lower().eq("true")
 
 
 def month_counts(history: pd.DataFrame, month: str) -> pd.DataFrame:
     """Long table Date x State with the three counts for one month ('2026-11')."""
-    h = history[history["Date"].astype(str).str[:7] == month].copy()
+    h = with_day(history)
+    h = h[h["Day"].str[:7] == month].copy()
     for c in FLAGS.values():
         h[c] = _bool(h[c])
     if h.empty:
         return pd.DataFrame(columns=["Date", "State"] + METRICS)
-    lr = h.groupby(["Date", "State", "lr_group"])[list(FLAGS.values())].any().reset_index()
-    out = lr.groupby(["Date", "State"]).agg(**{
+    lr = h.groupby(["Day", "State", "lr_group"])[list(FLAGS.values())].any().reset_index()
+    out = lr.groupby(["Day", "State"]).agg(**{
         "Unique LR uploaded": ("lr_group", "size"),
         "Name mismatch": ("name_mismatch", "sum"),
-        "LR No mismatch": ("lr_mismatch", "sum")}).reset_index()
+        "LR No mismatch": ("lr_mismatch", "sum")}).reset_index().rename(columns={"Day": "Date"})
     return out
 
 
@@ -47,7 +57,8 @@ def write_month_report(history: pd.DataFrame, month: str, path: Path, last_day: 
     n_days = last_day or calendar.monthrange(year, mon)[1]
     days = [f"{month}-{d:02d}" for d in range(1, n_days + 1)]
     counts = month_counts(history, month)
-    month_hist = history[history["Date"].astype(str).str[:7] == month]
+    dated = with_day(history)
+    month_hist = dated[dated["Day"].str[:7] == month]
     states = sorted(s for s in month_hist["State"].dropna().astype(str).unique() if s not in ("", "-")) \
         + (["-"] if (month_hist["State"].astype(str) == "-").any() else [])
     cell = {(r.Date, r.State, m): int(getattr(r, m.replace(" ", "_"))) for r in
@@ -66,9 +77,9 @@ def write_month_report(history: pd.DataFrame, month: str, path: Path, last_day: 
     white_bold = Font(bold=True, color="FFFFFF")
     center = Alignment(horizontal="center", vertical="center", wrap_text=True)
 
-    ws.cell(1, 1, f"LR photo check - {calendar.month_name[mon]} {year} - state-wise, day-wise (by dispatch date)")
+    ws.cell(1, 1, f"LR photo check - {calendar.month_name[mon]} {year} - state-wise, day-wise (by LR upload date)")
     ws.cell(1, 1).font = Font(bold=True, size=13)
-    ws.cell(2, 1, "Name mismatch = transporter on the LR photo is not the one entered in the system (or none "
+    ws.cell(2, 1, "Day = date the LR was uploaded / entered in the system, whatever the dispatch date. Name mismatch = transporter on the LR photo is not the one entered in the system (or none "
                   "entered). LR No mismatch = LR number on the photo is not the one entered (or not filled). "
                   "Bad photos are not counted as mismatches. LR amount not included. 0 = no run that day / holiday.")
     ws.cell(2, 1).font = Font(italic=True, color="595959")
@@ -124,11 +135,11 @@ def write_month_report(history: pd.DataFrame, month: str, path: Path, last_day: 
 
     # plain long table for filters / pivots
     lt = wb.create_sheet("Data (long)")
-    grid = pd.MultiIndex.from_product([days, states], names=["Date", "State"]).to_frame(index=False)
-    long = grid.merge(counts, on=["Date", "State"], how="left").fillna(0)
+    grid = pd.MultiIndex.from_product([days, states], names=["Upload date", "State"]).to_frame(index=False)
+    long = grid.merge(counts.rename(columns={"Date": "Upload date"}), on=["Upload date", "State"], how="left").fillna(0)
     for m in METRICS:
         long[m] = long[m].astype(int)
-    lt.append(["Date", "State"] + METRICS)
+    lt.append(["Upload date", "State"] + METRICS)
     for row in long.itertuples(index=False):
         lt.append(list(row))
     for cl in lt[1]:

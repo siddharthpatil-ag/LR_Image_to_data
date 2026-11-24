@@ -49,6 +49,23 @@ def rescore(history: pd.DataFrame, folder: Path) -> pd.DataFrame:
     return h
 
 
+def fill_upload_dates(history: pd.DataFrame, csv_dir: Path) -> pd.DataFrame:
+    """Fill upload_date (lr_update_date) of history rows from the run CSVs (latest date per manifest)."""
+    frames = [pd.read_csv(f, dtype=str, usecols=lambda c: c in ("manifest_id", "lr_update_date"))
+              for f in sorted(Path(csv_dir).glob("*.csv"))]
+    frames = [f for f in frames if "lr_update_date" in f.columns]
+    if not frames:
+        return history
+    up = pd.concat(frames).dropna().groupby("manifest_id")["lr_update_date"].max().str[:10]
+    h = history.copy()
+    if "upload_date" not in h.columns:
+        h["upload_date"] = ""
+    blank = h["upload_date"].fillna("").str.len() < 10
+    h.loc[blank, "upload_date"] = h.loc[blank, "manifest_id"].map(up).fillna("")
+    print(f"upload date filled for {int((h['upload_date'].str.len() >= 10).sum())} of {len(h)} history rows")
+    return h
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--folder", required=True, type=Path)
@@ -56,6 +73,8 @@ def main() -> None:
     ap.add_argument("--last-day", type=int, default=None, help="last day of the month to show (default: month end)")
     ap.add_argument("--rescore", action="store_true")
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--csv-dir", type=Path, default=None, help="run CSVs, to fill missing upload dates")
+    ap.add_argument("--save-history", type=Path, default=None, help="write the completed history here")
     a = ap.parse_args()
 
     hist = pd.read_csv(a.folder / HISTORY_FILE, dtype=str, keep_default_na=False)
@@ -67,6 +86,10 @@ def main() -> None:
         after = hist[["name_mismatch", "lr_mismatch"]].sum()
         print(f"rescored: name {before['name_mismatch']} -> {after['name_mismatch']}, "
               f"LR no {before['lr_mismatch']} -> {after['lr_mismatch']} (all months)")
+    if a.csv_dir:
+        hist = fill_upload_dates(hist, a.csv_dir)
+    if a.save_history:
+        hist.to_csv(a.save_history, index=False, encoding="utf-8")
     out = a.out or a.folder / f"LR_month_report_{a.month}.xlsx"
     print(write_month_report(hist, a.month, out, a.last_day))
 
