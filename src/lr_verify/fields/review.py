@@ -162,6 +162,52 @@ class ReviewKnowledge:
         return (memory_key(str(system_name)), photo_name.lower()) in self.aliases
 
 
+_ACTION_FLAG = {"Check transporter": ("name_mismatch",), "Check LR number": ("lr_mismatch",),
+                "Fill LR number": ("lr_mismatch",), "Check amount": ("amount_mismatch",),
+                "Review": ("name_mismatch", "lr_mismatch", "amount_mismatch")}
+
+
+def apply_to_flags(flags: pd.DataFrame, knowledge: ReviewKnowledge, names=None) -> pd.DataFrame:
+    """Mismatch flags (history / Summary rows, one per manifest) after the ground team's verdicts,
+    so a model misread the reviewers already corrected is not reported as a mismatch:
+
+        Flag not needed  -> the flag of the reviewed Action is cleared
+        Photo read wrong -> each field with a correction is compared again: corrected value vs system
+        System wrong     -> kept: it was a real mismatch (fixed in the system afterwards)
+    """
+    if flags.empty or not knowledge.by_manifest:
+        return flags
+    from .ground import LR_MISMATCH, NAME_MISMATCH
+    from .match import lr_check
+    from .parse import score_lr
+    if names is None:
+        from .name_check import NameChecker
+        names = NameChecker(reviews=knowledge)
+    out = flags.copy()
+    for col in ("name_mismatch", "lr_mismatch", "amount_mismatch"):
+        if col in out.columns and out[col].dtype != bool:       # history read back as text
+            out[col] = out[col].astype(str).str.lower().eq("true")
+    mids =pd.to_numeric(out["manifest_id"], errors="coerce")
+    for i in out.index[mids.isin(set(knowledge.by_manifest))]:
+        r = knowledge.by_manifest[int(mids[i])]
+        if r["verdict"] == NOT_NEEDED:
+            for col in _ACTION_FLAG.get(str(r.get("action")), ()):
+                out.at[i, col] = False
+        elif r["verdict"] == PHOTO_WRONG:
+            name, lr, amt = _text(r.get("correct_transporter")), _text(r.get("correct_lr_no")), \
+                parse_amount(r.get("correct_amount"))
+            if name:
+                out.at[i, "name_mismatch"] = names.check(name, r.get("system_transporter"))[0] in NAME_MISMATCH
+            if lr:
+                sys_lr = _text(r.get("system_lr_no")) or ""
+                out.at[i, "lr_mismatch"] = "missing in system" in LR_MISMATCH if sys_lr.lower().startswith(
+                    "not filled") else lr_check(score_lr(lr, sys_lr)) in LR_MISMATCH
+            if amt is not None and "amount_mismatch" in out.columns:
+                ref = parse_amount(r.get("system_lr_amount"))
+                out.at[i, "amount_mismatch"] = ref is None or (abs(amt - ref) > 50 and abs(amt - ref) > 0.1 * ref)
+    return out
+
+
 def _int(v: Any) -> int | None:
     try:
         return int(float(v))

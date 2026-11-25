@@ -209,11 +209,12 @@ class FieldsRun:
         if checks is not None:                                 # the reviewers' file, next to the detail
             from . import ground
             now = datetime.now()
-            ground_path = ground.write(checks, full, path.parent, now.strftime("%Y%m%d_%H%M"))
+            ground_path = ground.write(checks, full, path.parent, now.strftime("%Y%m%d_%H%M"),
+                                       reviews=self.reviews)
             log.info("ground-team workbook -> %s", ground_path)
             print(f"ground-team workbook: {ground_path}")
             master = ground.update_master(ground.lr_flags(checks, full, now.strftime("%Y-%m-%d")),
-                                          path.parent, now.strftime("%Y%m%d_%H%M"))
+                                          path.parent, now.strftime("%Y%m%d_%H%M"), reviews=self.reviews)
             print(f"day-wise master: {master}")
         if not self.settings.get("storage.keep_images", False):
             for p in df["image_path"].dropna().unique():

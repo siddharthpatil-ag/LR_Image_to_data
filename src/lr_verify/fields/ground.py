@@ -245,7 +245,7 @@ def summary_sheet(flags: pd.DataFrame) -> pd.DataFrame:
     return count_by(flags, ["State"])
 
 
-def update_master(flags: pd.DataFrame, folder: Path, stamp: str) -> Path:
+def update_master(flags: pd.DataFrame, folder: Path, stamp: str, reviews=None) -> Path:
     """Append this run to the history (a manifest seen again replaces its older row, so re-runs
     and overlapping CSVs never double count) and rebuild the master workbook from it."""
     from openpyxl.styles import Alignment, Font
@@ -260,7 +260,10 @@ def update_master(flags: pd.DataFrame, folder: Path, stamp: str) -> Path:
         new = pd.concat([old[~old["manifest_id"].isin(set(new["manifest_id"]))], new], ignore_index=True)
         new["upload_date"] = new["upload_date"].fillna("")
     new = new.sort_values(["Date", "State", "manifest_id"], kind="stable").reset_index(drop=True)
-    new.to_csv(hist_path, index=False, encoding="utf-8")
+    new.to_csv(hist_path, index=False, encoding="utf-8")        # raw flags; the reviews apply to the counts
+    if reviews is not None:
+        from .review import apply_to_flags
+        new = apply_to_flags(new, reviews)
 
     daily = count_by(new, ["Date", "State"], total=False)
     day_all = count_by(new, ["Date"], total=False).assign(State="All")
@@ -343,12 +346,16 @@ HOW_TO = [
 ]
 
 
-def write(checks: pd.DataFrame, full: pd.DataFrame, folder: Path, stamp: str) -> Path:
+def write(checks: pd.DataFrame, full: pd.DataFrame, folder: Path, stamp: str, reviews=None) -> Path:
     from openpyxl.styles import Alignment, Font, PatternFill
 
     lrs = lr_sheet(checks, full)
     path = Path(folder) / f"LR_check_{stamp}.xlsx"
-    sheets = [("Summary", summary_sheet(lr_flags(checks, full)), "B2"),
+    flags = lr_flags(checks, full)
+    if reviews is not None:                                    # misreads already corrected by the reviewers
+        from .review import apply_to_flags
+        flags = apply_to_flags(flags, reviews)
+    sheets = [("Summary", summary_sheet(flags), "B2"),
               ("LR check", lrs, "C2"),
               ("Packages", package_sheet(lrs), "B2"),
               ("How to use", pd.DataFrame(HOW_TO, columns=["Column / Action", "Meaning"]), None)]

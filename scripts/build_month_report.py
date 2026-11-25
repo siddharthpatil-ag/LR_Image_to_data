@@ -66,6 +66,26 @@ def fill_upload_dates(history: pd.DataFrame, csv_dir: Path) -> pd.DataFrame:
     return h
 
 
+def apply_labels(history: pd.DataFrame, sources: list[Path]) -> pd.DataFrame:
+    """Name / LR no flags after the ground team's verdicts (fields.review.apply_to_flags)."""
+    from lr_verify.fields import review
+    frames = []
+    for p in sources:                                          # later sources win per manifest
+        if p.suffix.lower() == ".csv":
+            frames.append(pd.read_csv(p, dtype=object, keep_default_na=False).replace("", None))
+        else:
+            frames.append(review.parse_review(p))
+    labels = pd.concat(frames, ignore_index=True)
+    labels["manifest_id"] = pd.to_numeric(labels["manifest_id"]).astype(int)
+    labels = labels.drop_duplicates("manifest_id", keep="last")
+    before = history[["name_mismatch", "lr_mismatch"]].sum()
+    out = review.apply_to_flags(history, review.ReviewKnowledge(labels))
+    after = out[["name_mismatch", "lr_mismatch"]].sum()
+    print(f"after reviews: name {before['name_mismatch']} -> {after['name_mismatch']}, "
+          f"LR no {before['lr_mismatch']} -> {after['lr_mismatch']}")
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--folder", required=True, type=Path)
@@ -74,6 +94,8 @@ def main() -> None:
     ap.add_argument("--rescore", action="store_true")
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--csv-dir", type=Path, default=None, help="run CSVs, to fill missing upload dates")
+    ap.add_argument("--labels", type=Path, nargs="*", default=None,
+                    help="v2_labels.csv and/or reviewed LR_check xlsx: counts follow the reviewers' verdicts")
     ap.add_argument("--save-history", type=Path, default=None, help="write the completed history here")
     a = ap.parse_args()
 
@@ -90,6 +112,8 @@ def main() -> None:
         hist = fill_upload_dates(hist, a.csv_dir)
     if a.save_history:
         hist.to_csv(a.save_history, index=False, encoding="utf-8")
+    if a.labels:
+        hist = apply_labels(hist, a.labels)
     out = a.out or a.folder / f"LR_month_report_{a.month}.xlsx"
     print(write_month_report(hist, a.month, out, a.last_day))
 
